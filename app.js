@@ -122,11 +122,13 @@ function home() {
     </div>
   </div></section>
 
+  ${window.CHEER ? CHEER.settings() : ''}
   <section class="band dark"><div class="wrap">
     <h2>選一科開始</h2>
     <div class="subjgrid">${ORDER.map(id => { const s = SUB[id]; return `<a class="subjcard" href="#${id}"><b>${NAMES[id]}</b><span class="mute">${s ? esc(s.format || '') : '題庫準備中'}</span><div class="best">我的成績：${best(id)}</div></a>`; }).join('')}</div>
   </div></section>
   <footer>所有模擬題皆依近年學測風格原創，非歷屆原題。級分換算為依近年級分對照表的約略估計，僅供參考。作答紀錄只存在這台裝置的瀏覽器裡。</footer>`;
+  if (window.CHEER) CHEER.bind(app, () => { const y = scrollY; home(); scrollTo(0, y); }, ask);
 }
 
 function cardArt() {
@@ -183,6 +185,7 @@ function subject(id, view) {
   <section class="band shead ${id}"><div class="wrap">
     <h1>${esc(s.name)}</h1>
     <p class="mute">${esc(s.format || '')}・作答 ${s.minutes} 分鐘${/滿分/.test(s.format || '') ? '' : `・滿分 ${totalOf(s)} 分`}</p>
+    ${window.CHEER ? CHEER.banner() : ''}
     ${s.fit ? `<p class="fitline"><b>${s.fit.title}</b>${s.fit.groups ? '：' + s.fit.groups.join('、') : ''}</p>` : ''}
     <nav class="tabs scroll">${tabs.map(([v, t]) => `<a href="#${id}${v ? '-' + v : ''}" class="${(view || '') === v ? 'on' : ''}">${t}</a>`).join('')}</nav>
   </div></section><div class="tabline"></div>
@@ -277,7 +280,7 @@ function examView(s, box) {
       html += `<div class="passage"><h4>${p.title || '閱讀下文，回答問題'}</h4>${p.html || ''}</div>`;
     }
     lastP = q.passage || null;
-    html += qHTML(q, i, st, done);
+    html += qHTML(q, i, st, done, !done && typ(q) === 'open' && (q.essay || s.id === 'english' || s.id === 'essay'));
   });
   const sheetCls = (q, i) => {
     if (!done) return answered(q, i, st) ? 'done' : '';
@@ -303,6 +306,15 @@ function examView(s, box) {
   update();
   const qs = box.querySelector('#qs');
   qs.addEventListener('click', e => {
+    const wd = e.target.closest('[data-wdone]');
+    if (wd) {
+      const i = +wd.dataset.wdone, txt = (st.open[i] || '').trim();
+      const en = /[a-z]/i.test(txt) && !/[\u4e00-\u9fff]/.test(txt);
+      const n = en ? txt.split(/\s+/).filter(Boolean).length : txt.replace(/\s/g, '').length;
+      if (!n) { ask('稿紙還是空的，要先寫一點嗎？', () => {}); return; }
+      if (window.CHEER) CHEER.pop(`第 ${i + 1} 題寫了 ${n} ${en ? '個單詞' : '字'}，交卷後記得對照評分原則自評。`);
+      return;
+    }
     const b = e.target.closest('.opt');
     if (!b || done) return;
     const i = +b.dataset.q, k = +b.dataset.k, q = ex.qs[i];
@@ -329,7 +341,8 @@ function examView(s, box) {
     const j = e.target.closest('[data-jump]'); if (j) { box.querySelector('#sheet').classList.remove('open'); document.getElementById('q' + j.dataset.jump).scrollIntoView({behavior:'smooth'}); }
     if (e.target.id === 'sheetClose') box.querySelector('#sheet').classList.remove('open');
   });
-  const finish = () => { st.done = true; clearInterval(timerId); save(); examView(s, box); scrollTo(0, 0); };
+  const finish = () => { st.done = true; clearInterval(timerId); save(); examView(s, box); scrollTo(0, 0);
+    if (window.CHEER) { const g = grade(ex); CHEER.pop(`${esc(ex.title)}：選擇（填）全對 ${g.right} / ${g.auto} 題，原始分數 ${g.raw} / ${g.max}${g.pending ? `（還有 ${g.pending} 題非選待自評）` : `，約 ${g.level} 級分`}。`); } };
   const sub = box.querySelector('#submit');
   if (sub) sub.onclick = () => {
     const left = ex.qs.filter((q, i) => !answered(q, i, st)).length;
@@ -376,7 +389,7 @@ const yourText = (q, i, st) => {
   }
 };
 
-function qHTML(q, i, st, done) {
+function qHTML(q, i, st, done, wbtn) {
   const t = typ(q), a = st.ans[i], P = pts(q);
   const sc = done ? scoreQ(q, i, st) : null;
   const tag = `<span class="qt t-${t}">${TYPE[t]}・${P} 分</span>`;
@@ -394,7 +407,8 @@ function qHTML(q, i, st, done) {
   } else {
     body = `${q.tips ? `<details class="tips"><summary>下筆前想一想</summary><ul>${q.tips.map(x => `<li>${x}</li>`).join('')}</ul></details>` : ''}
       <div class="wrow"><span class="small mute">${q.essay ? '稿紙' : '作答區'}${q.limit ? `（${q.limit}）` : ''}</span><span class="small mute" id="wc${i}">${(st.open[i] || '').replace(/\s/g, '').length} 字</span></div>
-      <textarea class="${q.essay ? 'essay' : ''}" id="open-${i}" data-o="${i}" ${done ? 'readonly' : ''} placeholder="${q.essay ? '在稿紙上寫作，會自動存在這台裝置。' : '寫下答案與理由'}">${esc(st.open[i] || '')}</textarea>`;
+      <textarea class="${q.essay ? 'essay' : ''}" id="open-${i}" data-o="${i}" ${done ? 'readonly' : ''} placeholder="${q.essay ? '在稿紙上寫作，會自動存在這台裝置。' : '寫下答案與理由'}">${esc(st.open[i] || '')}</textarea>
+      ${wbtn ? `<button class="ghost wdone" data-wdone="${i}" id="wdone-${i}">完成寫作</button>` : ''}`;
   }
   let exp = '';
   if (done) {
@@ -482,6 +496,7 @@ function route() {
   if (ORDER.includes(id)) subject(id, ['notes', 'exam', 'print'].includes(view) ? view : '');
   else home();
   scrollTo(0, 0);
+  if (h === 'home-cheer') document.getElementById('cheerset')?.scrollIntoView();
 }
 
 const topEl = document.querySelector('.top');
