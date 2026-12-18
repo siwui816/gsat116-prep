@@ -309,3 +309,8 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mute);border-top:1p
 
 .wdone{margin:10px 0 0 2.6em}@media(max-width:600px){.wdone{margin-left:0}}
 @media print{.wdone{display:none!important}}
+/* 進科目前的加油卡：藍黃配色 */
+.cheerpop.enter .box{border-color:var(--blue)}
+.cheerpop.enter .popwords{background:var(--blue);transform:rotate(2deg)}
+.cheerpop.enter .burst i{color:var(--yellow)}
+.cheerpop.enter .popclose{background:var(--blue);border-color:var(--blue)}
