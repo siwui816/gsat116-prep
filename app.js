@@ -73,23 +73,183 @@ function grade(ex) {
   return {raw, max:r2(max), pending, right, auto, level:lv ? lv.g : '—', per};
 }
 
-/* ---------- home ---------- */
+/* ---------- activity: 每天練了什麼、連續天數 ---------- */
+const dkey = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const today = () => dkey(new Date());
+function touch(kind, n = 1) {
+  const d = today();
+  const days = (state._days ||= []);
+  if (!days.includes(d)) { days.push(d); if (days.length > 400) days.splice(0, days.length - 400); }
+  const log = (state._log ||= {});
+  (log[d] ||= {})[kind] = (log[d][kind] || 0) + n;
+  const ks = Object.keys(log).sort(); while (ks.length > 14) delete log[ks.shift()];
+  save();
+}
+const todayLog = () => (state._log || {})[today()] || {};
+function streak() {
+  const set = new Set(state._days || []);
+  const d = new Date(); let n = 0;
+  if (!set.has(dkey(d))) d.setDate(d.getDate() - 1);
+  while (set.has(dkey(d))) { n++; d.setDate(d.getDate() - 1); }
+  return n;
+}
+
+/* ---------- 各科進度、最弱單元、錯題 ---------- */
+function subjStats(id) {
+  const list = exams(id);
+  let done = 0, best = null, prog = false;
+  list.forEach(ex => {
+    const st = state[ex.key]; if (!st) return;
+    if (st.done) {
+      done++;
+      const g = grade(ex);
+      if (typeof g.level === 'number' && (best == null || g.level > best)) best = g.level;
+    } else if (st.end) prog = true;
+  });
+  return {total: list.length, done, best, prog};
+}
+function inProgress() {
+  let best = null;
+  ORDER.forEach(id => exams(id).forEach((ex, i) => {
+    const st = state[ex.key];
+    if (st && st.end && !st.done) { const t = st.t || 1; if (!best || t > best.t) best = {id, ex, i, st, t}; }
+  }));
+  return best;
+}
+function suggestNext() {
+  let pick = null;
+  ORDER.forEach(id => { if (!exams(id).length) return; const s = subjStats(id); const r = s.done / Math.max(1, s.total); if (!pick || r < pick.r) pick = {id, r}; });
+  const list = exams(pick.id);
+  const i = Math.max(0, list.findIndex(ex => !state[ex.key]?.done));
+  return {id: pick.id, i, ex: list[i]};
+}
+/* 已交卷各單元得分率（非選題自評後才算） */
+function weakTopics() {
+  const agg = {};
+  ORDER.forEach(id => exams(id).forEach(ex => {
+    const st = state[ex.key]; if (!st?.done) return;
+    ex.qs.forEach((q, i) => {
+      const sc = scoreQ(q, i, st); if (sc == null) return;
+      const t = q.topic || '其他', a = (agg[id + '|' + t] ||= {id, t, r: 0, n: 0});
+      a.n++; a.r += sc / pts(q);
+    });
+  }));
+  return Object.values(agg).filter(a => a.n >= 3).map(a => ({...a, p: a.r / a.n})).filter(a => a.p < 0.85).sort((a, b) => a.p - b.p).slice(0, 3);
+}
+/* 錯題：已交卷、非選以外沒拿滿分的題目 */
+function wrongItems() {
+  const out = [];
+  ORDER.forEach(id => exams(id).forEach(ex => {
+    const st = state[ex.key]; if (!st?.done) return;
+    ex.qs.forEach((q, i) => { if (typ(q) !== 'open' && scoreQ(q, i, st) < pts(q)) out.push({id, ex, i, q, k: ex.key + ':' + i, fixed: !!state._fixed?.[ex.key + ':' + i]}); });
+  }));
+  return out;
+}
+/* 跳到某一科的某一份卷 */
+function goExam(id, i) { (state._pick ||= {})[id] = i; save(); if (location.hash === `#${id}-exam`) route(); else location.hash = `#${id}-exam`; }
+function bindGo(root) {
+  root.querySelectorAll('[data-go]').forEach(a => a.onclick = e => { e.preventDefault(); const [id, i] = a.dataset.go.split(':'); goExam(id, +i); });
+}
+
+/* ---------- home：我的儀表板 ---------- */
 function home() {
   const H = window.HOME || {};
-  const target = new Date(H.date || '2027-01-15T00:00:00');
+  const target = new Date(H.date || '2027-01-22T00:00:00');
   const now = new Date(); now.setHours(0, 0, 0, 0);
   const days = Math.max(0, Math.round((target - now) / 864e5));
-  const best = id => exams(id).map(ex => {
-    const st = state[ex.key]; if (!st || !st.done) return '';
-    const g = grade(ex); return `${ex.title} 約 ${g.level} 級分`;
-  }).filter(Boolean).join('・') || '還沒考過';
+  const name = (window.CHEER?.name?.() || '').trim();
+  const wk = '日一二三四五六'[now.getDay()];
+  const sk = streak();
+  const ip = inProgress();
+  const nx = ip ? null : suggestNext();
+  const cont = ip
+    ? (() => { const n = ip.ex.qs.filter((q, k) => answered(q, k, ip.st)).length, tot = ip.ex.qs.length, over = ip.st.timed && ip.st.end > 0 && ip.st.end < Date.now();
+        return `<a class="cont" data-s="${ip.id}" href="#${ip.id}-exam" data-go="${ip.id}:${ip.i}">
+          <span class="cic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+          <span class="ctx"><small>繼續上次進度</small><b>${NAMES[ip.id]}・${esc(ip.ex.title)}，${over ? '時間到了，去看成績' : n ? `已作答 ${n} / ${tot} 題` : '剛開始'}</b>
+          <span class="pbar"><i style="width:${n / tot * 100}%"></i></span></span>
+          <span class="btn">${over ? '看成績' : '繼續作答'}</span></a>`; })()
+    : `<a class="cont" data-s="${nx.id}" href="#${nx.id}-exam" data-go="${nx.id}:${nx.i}">
+        <span class="cic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+        <span class="ctx"><small>建議下一份</small><b>${NAMES[nx.id]}・${esc(nx.ex.title)}</b><span class="small mute">${nx.ex.qs.length} 題・${nx.ex.minutes} 分鐘</span></span>
+        <span class="btn">開始</span></a>`;
+
+  const cards = ORDER.map(id => {
+    const s = subjStats(id);
+    const status = s.prog && !s.done ? '進行中' : s.done ? `${s.done} / ${s.total} 份${s.best != null ? `・約 ${s.best} 級分` : ''}` : '還沒開始';
+    return `<a class="scard" data-s="${id}" href="#${id}"><b>${NAMES[id]}</b><small>${status}</small><span class="pbar"><i style="width:${s.done / Math.max(1, s.total) * 100}%"></i></span></a>`;
+  }).join('');
+
+  const lg = todayLog();
+  const weak = weakTopics();
+  const readSubj = weak[0]?.id || (ip ? ip.id : nx.id);
+  const wr = wrongItems().filter(x => !x.fixed).length;
+  const tg = ip || nx;
+  const tasks = [
+    {ok: (lg.read || 0) >= 2, t: `讀 2 張${NAMES[readSubj]}重點卡`, href: `#${readSubj}-notes`, sub: `今天 ${Math.min(lg.read || 0, 2)} / 2`},
+    {ok: (lg.exam || 0) >= 1, t: ip ? `把${NAMES[ip.id]}・${ip.ex.title}寫完` : `完成${NAMES[nx.id]}・${nx.ex.title}`, go: `${tg.id}:${tg.i}`, sub: (lg.exam || 0) >= 1 ? '今天已交卷' : ''},
+    wr ? {ok: (lg.redo || 0) >= 5, t: '訂正 5 題錯題', href: '#wrong', sub: `今天 ${Math.min(lg.redo || 0, 5)} / 5`}
+       : {ok: (lg.write || 0) >= 1, t: '寫一篇國寫或英文作文', href: '#essay-exam', sub: '寫完按「完成寫作」就打勾'}
+  ];
+  const tick = ok => `<span class="tk ${ok ? 'ok' : ''}" aria-hidden="true">${ok ? '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>' : ''}</span>`;
+
+  const more = ORDER.filter(id => exams(id).length > 1);
+  const strip = more.length ? `<div class="strip">
+      <b>更多練習卷</b>
+      <span class="chips">${more.map(id => exams(id).slice(1).map((ex, k) => `<a data-s="${id}" href="#${id}-exam" data-go="${id}:${k + 1}">${NAMES[id]}・${esc(ex.title)}</a>`).join('')).join('')}</span></div>` : '';
+
+  app.innerHTML = `
+  <section class="band dash"><div class="wrap">
+    <div class="dhead">
+      <div class="hello">
+        <p class="mute small">${now.getMonth() + 1} 月 ${now.getDate()} 日・星期${wk}</p>
+        <h1>${name ? esc(name) : '同學'}，今天想練哪一科？</h1>
+        <p class="mute">${sk ? `已經連續練習 ${sk} 天，今天也來一點` : '今天開始第一天，練一題就算數'}${name ? '' : `・<a href="#settings">設定名字</a>`}</p>
+        ${cont}
+      </div>
+      <div class="cdown">
+        ${window.MASCOTS ? MASCOTS.duo('mcd') : ''}
+        <div><small>距離學測</small><b>${days}<span>天</span></b><small>${target.getFullYear()}/${target.getMonth() + 1}/${target.getDate()} 第一天</small></div>
+      </div>
+    </div>
+
+    <h2 class="dh2">我的七科</h2>
+    <div class="scards">${cards}</div>
+    ${strip}
+
+    <div class="dgrid">
+      <div class="dcard">
+        <h3><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16 M9 3v4 M15 3v4"/></svg>今日任務</h3>
+        <ul class="tasks">${tasks.map(x => `<li class="${x.ok ? 'ok' : ''}"><a href="${x.href || '#'}" ${x.go ? `data-go="${x.go}"` : ''}>${tick(x.ok)}<span>${esc(x.t)}${x.sub ? `<small>${x.sub}</small>` : ''}</span></a></li>`).join('')}</ul>
+      </div>
+      <div class="dcard">
+        <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10 M12 20V4 M19 20v-7"/></svg>最需要加強</h3>
+        ${weak.length ? weak.map(w => `<a class="wk" href="#${w.id}-notes" data-q="${esc(w.t)}">
+            <span class="row" style="justify-content:space-between"><span>${NAMES[w.id]}・${esc(w.t)}</span><b class="${w.p < 0.5 ? 'bad' : 'mid'}">${Math.round(w.p * 100)}%</b></span>
+            <span class="pbar ${w.p < 0.5 ? 'bad' : 'mid'}"><i style="width:${Math.max(w.p * 100, 3)}%"></i></span></a>`).join('')
+          + `<p class="small" style="margin:8px 0 0"><a href="#${weak[0].id}-notes" data-q="${esc(weak[0].t)}">看${esc(weak[0].t)}的重點卡 →</a></p>`
+          : `<p class="mute small" style="margin:0">交第一份卷之後，這裡會列出得分率最低的單元，點一下就能去看重點卡。</p>`}
+      </div>
+    </div>
+  </div></section>
+  <footer>所有模擬題皆依近年學測風格原創，非歷屆原題。級分換算為依近年級分對照表的約略估計，僅供參考。作答紀錄只存在這台裝置的瀏覽器裡。</footer>`;
+  bindGo(app);
+  app.querySelectorAll('[data-q]').forEach(a => a.addEventListener('click', () => { state._nq = a.dataset.q; save(); }));
+}
+
+/* ---------- 考試資訊 ---------- */
+function info() {
+  const H = window.HOME || {};
   app.innerHTML = `
   <section class="band hero"><div class="wrap">
     <div>
-      <h1>116 學測衝刺站</h1>
-      <p class="lead">七個考科近五年考點一次看懂，重點整理用笑的記，再用仿真模擬卷練手感。多選題照大考中心規則部分給分、選填題直接輸入答案，交卷後換算約略級分。</p>
-      <div class="count"><b>${days}</b><span>天<br><span class="mute small">${H.dateNote || '距 116 學測（2027 年 1 月，日期以大考中心公告為準）'}</span></span></div>
-      <div class="subjects">${ORDER.map(id => `<a href="#${id}">${NAMES[id]}<small>${SUB[id] ? (SUB[id].questions || []).length + ' 題' : '準備中'}</small></a>`).join('')}</div>
+      <h1>學測長這樣</h1>
+      <p class="lead">${H.dateNote || '116 學測（2027 年 1 月，日期以大考中心公告為準）'}</p>
+      <p class="mute">${H.schedNote || '以 115 學年度題型為參考，116 學年度以大考中心公告為準。'}</p>
+      <div class="scroll"><table class="sched"><thead><tr><th>科目</th><th>時間</th><th>題型</th></tr></thead><tbody>
+        ${ORDER.map(id => SUB[id] ? `<tr><td><b>${NAMES[id]}</b></td><td>${SUB[id].minutes} 分</td><td>${esc(SUB[id].format || '')}${/滿分/.test(SUB[id].format || '') ? '' : `・滿分 ${totalOf(SUB[id])}`}</td></tr>` : '').join('')}
+      </tbody></table></div>
+      <p class="small mute">各科成績以 1–15 級分呈現；級距約為「該科前 1% 考生平均原始分數 ÷ 15」，每年都會變。</p>
     </div>
     <div class="card-art">${cardArt()}</div>
   </div></section>
@@ -97,7 +257,7 @@ function home() {
   <section class="band mathab"><div class="wrap">
     <h2>數學 A 還是數學 B？先選對再衝</h2>
     <div class="grid2">
-      ${['matha','mathb'].map(id => { const f = SUB[id]?.fit || {}; return `<a class="fitcard ${id}" href="#${id}">
+      ${['matha','mathb'].map(id => { const f = SUB[id]?.fit || {}; return `<a class="fitcard ${id}" data-s="${id}" href="#${id}">
         <b>${NAMES[id]}</b><span class="tagline">${f.title || ''}</span>
         <p>${f.body || ''}</p>
         ${f.groups ? `<div class="chips">${f.groups.map(g => `<span>${g}</span>`).join('')}</div>` : ''}
@@ -106,29 +266,91 @@ function home() {
     <p class="small" style="margin-top:14px">${H.mathNote || '兩科可以都報考；各校系採計哪一科，請以當年度大學招生簡章為準。'}</p>
   </div></section>
 
-  <section class="band"><div class="wrap grid2">
-    <div>
-      <h2>學測長這樣</h2>
-      <p class="mute">${H.schedNote || '以 115 學年度題型為參考，116 學年度以大考中心公告為準。'}</p>
-      <div class="scroll"><table class="sched"><thead><tr><th>科目</th><th>時間</th><th>題型</th></tr></thead><tbody>
-        ${ORDER.map(id => SUB[id] ? `<tr><td><b>${NAMES[id]}</b></td><td>${SUB[id].minutes} 分</td><td>${esc(SUB[id].format || '')}${/滿分/.test(SUB[id].format || '') ? '' : `・滿分 ${totalOf(SUB[id])}`}</td></tr>` : '').join('')}
-      </tbody></table></div>
-      <p class="small mute">各科成績以 1–15 級分呈現；級距約為「該科前 1% 考生平均原始分數 ÷ 15」，每年都會變。</p>
-    </div>
-    <div>
-      <h2>近五年的命題方向</h2>
-      ${(H.trends || []).map(([t, b]) => `<div class="trend"><b>${t}</b>${b}</div>`).join('')}
-      ${H.trendsNote ? `<p class="small mute">${H.trendsNote}</p>` : ''}
-    </div>
+  <section class="band"><div class="wrap">
+    <h2>近五年的命題方向</h2>
+    <div class="grid2">${(H.trends || []).map(([t, b]) => `<div class="trend"><b>${t}</b>${b}</div>`).join('')}</div>
+    ${H.trendsNote ? `<p class="small mute">${H.trendsNote}</p>` : ''}
   </div></section>
+  <footer>所有模擬題皆依近年學測風格原創，非歷屆原題。級分換算為依近年級分對照表的約略估計，僅供參考。</footer>`;
+}
 
-  ${window.CHEER ? CHEER.settings() : ''}
-  <section class="band dark"><div class="wrap">
-    <h2>選一科開始</h2>
-    <div class="subjgrid">${ORDER.map(id => { const s = SUB[id]; return `<a class="subjcard" href="#${id}"><b>${NAMES[id]}</b><span class="mute">${s ? esc(s.format || '') : '題庫準備中'}</span><div class="best">我的成績：${best(id)}</div></a>`; }).join('')}</div>
+/* ---------- 錯題本 ---------- */
+function wrongBook() {
+  const f = state._wf || 'all', hideFixed = state._wh !== false;
+  const all = wrongItems();
+  const list = all.filter(x => (f === 'all' || x.id === f) && !(hideFixed && x.fixed));
+  const left = all.filter(x => !x.fixed).length;
+  const counts = id => all.filter(x => x.id === id && !x.fixed).length;
+  const body = (x, k0) => {
+    const t = typ(x.q);
+    if (t === 'fill') {
+      const labels = x.q.blanks || x.q.answer.map((_, j) => x.q.answer.length > 1 ? `第 ${j + 1} 格` : '答');
+      return `<div class="fills" style="margin-left:0">${x.q.answer.map((_, j) => `<label class="fill"><span>${labels[j]}</span><input data-wf="${j}" autocomplete="off" placeholder="例如 -3/4"></label>`).join('')}${x.q.unit ? `<span class="mute">${x.q.unit}</span>` : ''}</div>
+        <button class="wcheck" style="margin-top:10px">對答案</button>`;
+    }
+    return `<div class="opts ${x.q.options.length > 5 ? 'compact' : ''} ${t === 'multi' ? 'multi' : ''}" style="margin-left:0">${x.q.options.map((o, k) => `<button class="opt" data-k="${k}"><span class="bub">${L[k]}</span><span>${o}</span></button>`).join('')}</div>
+      ${t === 'multi' ? '<p class="small mute" style="margin:6px 0 0">多選題：選好全部答案再按「對答案」，全對才算訂正。</p><button class="wcheck" style="margin-top:8px">對答案</button>' : ''}`;
+  };
+  app.innerHTML = `
+  <section class="band shead wb"><div class="wrap">
+    <h1>錯題本</h1>
+    <p class="mute">交卷後沒拿滿分的單選、多選、選填題都會收進來（非選題請在試卷裡對照評分原則）。重新作答一次，全對就算訂正。${all.length ? `還有 <b>${left}</b> 題待訂正。` : ''}</p>
+    <div class="chips" style="margin-top:14px"><a href="#wrong" data-f="all" class="${f === 'all' ? 'on' : ''}">全部 ${left}</a>${ORDER.map(id => `<a href="#wrong" data-f="${id}" data-s="${id}" class="${f === id ? 'on' : ''}">${NAMES[id]} ${counts(id)}</a>`).join('')}</div>
+    <label class="row small" style="margin-top:10px;min-height:40px"><input type="checkbox" id="wh" ${hideFixed ? 'checked' : ''} style="width:20px;height:20px"> 隱藏已訂正的題目</label>
   </div></section>
-  <footer>所有模擬題皆依近年學測風格原創，非歷屆原題。級分換算為依近年級分對照表的約略估計，僅供參考。作答紀錄只存在這台裝置的瀏覽器裡。</footer>`;
-  if (window.CHEER) CHEER.bind(app, () => { const y = scrollY; home(); scrollTo(0, y); }, ask);
+  <section class="band"><div class="wrap wlist">
+    ${!all.length ? `<div class="empty">${window.MASCOTS ? MASCOTS.duo('mempty', 'fist') : ''}<h2>錯題本還是空的</h2><p class="mute">先交一份模擬考，沒拿滿分的題目會自動收進來，之後在這裡一題一題訂正。</p><a class="btn" href="#home">回首頁選一份卷</a></div>`
+      : !list.length ? `<div class="empty">${window.MASCOTS ? MASCOTS.duo('mempty', 'heart') : ''}<h2>這裡都訂正完了</h2><p class="mute">換一科看看，或回首頁再挑一份卷。</p></div>`
+      : list.map(x => {
+        const p = x.q.passage && x.ex.passages[x.q.passage];
+        return `<article class="wq" data-s="${x.id}" data-k="${x.k}">
+          <p class="wmeta"><span class="tag2">${NAMES[x.id]}</span>${esc(x.ex.title)}・第 ${x.i + 1} 題・${TYPE[typ(x.q)]}・${esc(x.q.topic || '')}${x.fixed ? '<span class="fixed">已訂正</span>' : ''}</p>
+          ${p ? `<details class="passage"><summary>先看題組文章</summary><div>${p.title ? `<h4>${p.title}</h4>` : ''}${p.html || ''}</div></details>` : ''}
+          <div class="stem"><div>${x.q.stem || ''}</div></div>
+          ${x.q.fig ? `<div class="fig" style="margin-left:0">${x.q.fig}</div>` : ''}
+          <p class="small mute" style="margin:6px 0">當時答：${yourText(x.q, x.i, state[x.ex.key])}</p>
+          ${body(x)}
+          <div class="explain" hidden style="margin-left:0"></div>
+        </article>`; }).join('')}
+  </div></section>`;
+  app.querySelectorAll('[data-f]').forEach(a => a.onclick = e => { e.preventDefault(); state._wf = a.dataset.f; save(); wrongBook(); });
+  const wh = app.querySelector('#wh'); if (wh) wh.onchange = () => { state._wh = wh.checked; save(); wrongBook(); };
+  app.querySelectorAll('.wq').forEach(card => {
+    const x = all.find(y => y.k === card.dataset.k), t = typ(x.q);
+    let pickd = [];
+    const check = a => {
+      if (card.dataset.answered) return;
+      card.dataset.answered = '1';
+      const ok = scoreQ(x.q, 0, {ans: {0: a}}) >= pts(x.q);
+      if (t !== 'fill') {
+        const right = t === 'multi' ? x.q.answer : [x.q.answer], mine = t === 'multi' ? a : [a];
+        card.querySelectorAll('.opt').forEach(o => { const kk = +o.dataset.k; o.classList.toggle('right', right.includes(kk)); o.classList.toggle('wrong', mine.includes(kk) && !right.includes(kk)); o.tabIndex = -1; });
+      } else card.querySelectorAll('[data-wf]').forEach(i => i.readOnly = true);
+      card.querySelector('.wcheck')?.remove();
+      const ex = card.querySelector('.explain'); ex.hidden = false;
+      ex.innerHTML = `<b class="tag">${ok ? '答對了，訂正完成' : `還不對喔，正解是 ${ansText(x.q)}`}</b><div>${x.q.explain || ''}</div>`;
+      if (ok && !x.fixed) { (state._fixed ||= {})[x.k] = true; touch('redo'); }
+      else touch('try');
+    };
+    card.addEventListener('click', e => {
+      if (card.dataset.answered) return;
+      const b = e.target.closest('.opt');
+      if (b && t === 'single') return check(+b.dataset.k);
+      if (b && t === 'multi') { const k = +b.dataset.k; pickd = pickd.includes(k) ? pickd.filter(v => v !== k) : [...pickd, k].sort((p, q) => p - q); b.classList.toggle('sel', pickd.includes(k)); return; }
+      if (e.target.closest('.wcheck')) {
+        if (t === 'multi') { if (!pickd.length) return; check(pickd); }
+        else check([...card.querySelectorAll('[data-wf]')].map(i => i.value));
+      }
+    });
+  });
+}
+
+/* ---------- 設定 ---------- */
+function settingsPage() {
+  app.innerHTML = `<section class="band shead"><div class="wrap"><h1>設定</h1><p class="mute">名字、加油卡照片和角色都只存在這台裝置。</p></div></section>
+    ${window.CHEER ? CHEER.settings() : ''}
+    <section class="band"><div class="wrap"><h2>作答紀錄</h2><p class="mute">所有成績、錯題、連續天數都存在這台裝置的瀏覽器裡，清除瀏覽器資料就會不見。</p></div></section>`;
+  if (window.CHEER) CHEER.bind(app, () => { const y = scrollY; settingsPage(); scrollTo(0, y); }, ask);
 }
 
 function cardArt() {
@@ -178,6 +400,7 @@ function cardArt() {
 /* ---------- subject page ---------- */
 const totalOf = s => r2((s.questions || []).reduce((a, q) => a + pts(q), 0));
 function subject(id, view) {
+  document.body.dataset.s = id;
   const s = SUB[id];
   if (!s) { app.innerHTML = `<section class="band"><div class="wrap"><h1>${NAMES[id]}</h1><p>這一科的題庫還在準備中。</p></div></section>`; return; }
   const tabs = [['', '出題趨勢'], ['notes', '重點整理'], ['exam', '模擬考'], ['print', '紙本試卷']];
@@ -218,6 +441,7 @@ function trends(s, box) {
 function notes(s, box) {
   box.innerHTML = `<section class="band"><div class="wrap">
     <div class="row noprint" style="margin-bottom:18px"><input id="nq" placeholder="搜尋單元" style="flex:1;min-width:200px"><button id="rand">隨機抽一張</button></div>
+    <p class="readbar noprint"><span>已讀 <b id="rc">0</b> / ${(s.notes || []).length} 張</span><span class="pbar"><i id="rb"></i></span></p>
     <div class="notes" id="notes">${(s.notes || []).map((n, i) => `<article class="note" id="n${i}" data-k="${esc(n.topic + (n.points || []).join(''))}">
       <h3>${n.topic}</h3>
       ${n.hook ? `<p class="hook">${n.hook}</p>` : ''}
@@ -226,9 +450,22 @@ function notes(s, box) {
       ${n.mnemonic ? `<div class="mn"><small>口訣</small>${n.mnemonic}</div>` : ''}
       ${n.trap ? `<div class="trap"><small>學測陷阱</small>${n.trap}</div>` : ''}
       ${n.joke ? `<div class="joke"><small>老師碎碎念</small>${n.joke}</div>` : ''}
+      <label class="readme noprint"><input type="checkbox" data-read="${i}" ${state._read?.[s.id]?.[i] ? 'checked' : ''}> 讀完了</label>
     </article>`).join('')}</div></div></section>`;
+  const rd = () => { const r = state._read?.[s.id] || {}, n = Object.values(r).filter(Boolean).length, t = (s.notes || []).length; box.querySelector('#rc').textContent = n; box.querySelector('#rb').style.width = n / Math.max(1, t) * 100 + '%'; };
+  rd();
+  box.addEventListener('change', e => { const i = e.target.dataset.read; if (i == null) return; const r = ((state._read ||= {})[s.id] ||= {}); const was = !!r[i]; r[i] = e.target.checked; if (e.target.checked && !was) touch('read'); else save(); rd(); });
   const cards = [...box.querySelectorAll('.note')];
-  box.querySelector('#nq').addEventListener('input', e => { const q = e.target.value.trim(); cards.forEach(c => c.hidden = q && !c.dataset.k.includes(q)); });
+  const nq = box.querySelector('#nq');
+  const filt = q => { const hit = cards.filter(c => !q || c.dataset.k.includes(q)); cards.forEach(c => c.hidden = hit.length ? !hit.includes(c) : false); };
+  nq.addEventListener('input', e => filt(e.target.value.trim()));
+  if (state._nq) {
+    /* 從首頁「最需要加強」點進來：找最接近的重點卡，捲過去並閃一下 */
+    const ch = [...new Set(state._nq.replace(/[與和及、，：・\s]/g, ''))]; delete state._nq; save();
+    let best = null, top = 0;
+    cards.forEach(c => { const t = c.querySelector('h3').textContent; const n = ch.filter(x => t.includes(x)).length; if (n > top) { top = n; best = c; } });
+    if (best && top >= Math.min(2, ch.length)) setTimeout(() => { best.classList.add('flash'); best.scrollIntoView({block:'start'}); }, 60);
+  }
   box.querySelector('#rand').addEventListener('click', () => {
     const vis = cards.filter(c => !c.hidden); if (!vis.length) return;
     const c = vis[Math.floor(Math.random() * vis.length)];
@@ -265,7 +502,7 @@ function examView(s, box) {
       <div class="row"><button id="go">開始限時作答</button><button id="free" class="ghost">練習模式（不計時）</button></div>
     </div></section>`;
     bindPick(box, s);
-    const start = timed => { st.timed = timed; st.end = timed ? Date.now() + ex.minutes * 6e4 : -1; st.ans = {}; st.open = {}; st.oscore = {}; save(); examView(s, box); };
+    const start = timed => { st.t = Date.now(); st.touched = 0; st.timed = timed; st.end = timed ? Date.now() + ex.minutes * 6e4 : -1; st.ans = {}; st.open = {}; st.oscore = {}; save(); examView(s, box); };
     box.querySelector('#go').onclick = () => start(true);
     box.querySelector('#free').onclick = () => start(false);
     return;
@@ -302,6 +539,8 @@ function examView(s, box) {
     const p = box.querySelector('#prog'); if (p) p.style.width = n / ex.qs.length * 100 + '%';
     const c = box.querySelector('#cnt'); if (c) c.textContent = `已作答 ${n}/${ex.qs.length}`;
   };
+  /* 作答時記下時間；這份卷第一次作答算今天有練習 */
+  const act = () => { st.t = Date.now(); if (!st.touched) { st.touched = 1; touch('ans'); } else save(); };
   const mark = i => { if (done) return; const b = box.querySelector(`[data-jump="${i}"]`); if (b) b.classList.toggle('done', answered(ex.qs[i], i, st)); update(); };
   update();
   const qs = box.querySelector('#qs');
@@ -312,6 +551,7 @@ function examView(s, box) {
       const en = /[a-z]/i.test(txt) && !/[\u4e00-\u9fff]/.test(txt);
       const n = en ? txt.split(/\s+/).filter(Boolean).length : txt.replace(/\s/g, '').length;
       if (!n) { ask('稿紙還是空的，要先寫一點嗎？', () => {}); return; }
+      touch('write');
       if (window.CHEER) CHEER.pop(`第 ${i + 1} 題寫了 ${n} ${en ? '個單詞' : '字'}，交卷後記得對照評分原則自評。`);
       return;
     }
@@ -327,12 +567,12 @@ function examView(s, box) {
       st.ans[i] = k;
       b.parentElement.querySelectorAll('.opt').forEach(o => { o.classList.toggle('sel', o === b); o.setAttribute('aria-pressed', o === b); });
     }
-    save(); mark(i);
+    act(); mark(i);
   });
   qs.addEventListener('input', e => {
     const t = e.target;
-    if (t.dataset.o != null) { st.open[t.dataset.o] = t.value; save(); mark(+t.dataset.o); const c = box.querySelector('#wc' + t.dataset.o); if (c) c.textContent = `${t.value.replace(/\s/g, '').length} 字`; }
-    if (t.dataset.f != null) { const i = +t.dataset.f; (st.ans[i] = Array.isArray(st.ans[i]) ? st.ans[i] : [])[+t.dataset.b] = t.value; save(); mark(i); }
+    if (t.dataset.o != null) { st.open[t.dataset.o] = t.value; act(); mark(+t.dataset.o); const c = box.querySelector('#wc' + t.dataset.o); if (c) c.textContent = `${t.value.replace(/\s/g, '').length} 字`; }
+    if (t.dataset.f != null) { const i = +t.dataset.f; (st.ans[i] = Array.isArray(st.ans[i]) ? st.ans[i] : [])[+t.dataset.b] = t.value; act(); mark(i); }
   });
   qs.addEventListener('change', e => {
     if (e.target.dataset.os != null) { st.oscore[e.target.dataset.os] = +e.target.value; save(); const y = scrollY; examView(s, box); scrollTo(0, y); }
@@ -341,7 +581,7 @@ function examView(s, box) {
     const j = e.target.closest('[data-jump]'); if (j) { box.querySelector('#sheet').classList.remove('open'); document.getElementById('q' + j.dataset.jump).scrollIntoView({behavior:'smooth'}); }
     if (e.target.id === 'sheetClose') box.querySelector('#sheet').classList.remove('open');
   });
-  const finish = () => { st.done = true; clearInterval(timerId); save(); examView(s, box); scrollTo(0, 0);
+  const finish = () => { st.done = true; st.t = Date.now(); clearInterval(timerId); touch('exam'); examView(s, box); scrollTo(0, 0);
     if (window.CHEER) { const g = grade(ex); CHEER.pop(`${esc(ex.title)}：選擇（填）全對 ${g.right} / ${g.auto} 題，原始分數 ${g.raw} / ${g.max}${g.pending ? `（還有 ${g.pending} 題非選待自評）` : `，約 ${g.level} 級分`}。`); } };
   const sub = box.querySelector('#submit');
   if (sub) sub.onclick = () => {
@@ -493,15 +733,19 @@ function route() {
   clearInterval(timerId);
   const h = (location.hash || '#home').slice(1);
   const [id, view] = h.split('-');
-  document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + (ORDER.includes(id) ? id : 'home')));
+  delete document.body.dataset.s;
+  const navKey = ORDER.includes(id) ? id : h === 'home-cheer' ? 'settings' : ['wrong', 'info', 'settings'].includes(id) ? id : 'home';
+  document.querySelectorAll('#nav a, #tools a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + navKey));
   if (ORDER.includes(id)) subject(id, ['notes', 'exam', 'print'].includes(view) ? view : '');
+  else if (id === 'wrong') wrongBook();
+  else if (id === 'info') info();
+  else if (id === 'settings' || h === 'home-cheer') settingsPage();
   else home();
   scrollTo(0, 0);
   /* 從別的地方進到某一科時，跳出進場加油卡（同一科切換分頁不跳） */
   const now = ORDER.includes(id) ? id : null;
   if (now && now !== lastSubj && window.CHEER?.enter) CHEER.enter(NAMES[now]);
   lastSubj = now;
-  if (h === 'home-cheer') document.getElementById('cheerset')?.scrollIntoView();
 }
 
 const topEl = document.querySelector('.top');
