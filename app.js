@@ -840,12 +840,30 @@ const topEl = document.querySelector('.top');
 const setTop = () => document.documentElement.style.setProperty('--toph', topEl.offsetHeight + 'px');
 if (window.ResizeObserver) new ResizeObserver(setTop).observe(topEl); else setTop();
 
+/* 正解位置重排後，把舊作答紀錄的選項位置換到新位置（每個版本只套用一次） */
+function migrate() {
+  const R = (window.REMAP || []).slice().sort((a, b) => a.v - b.v);
+  const latest = R.length ? R[R.length - 1].v : 0;
+  if ((state._remap || 0) >= latest) return;
+  const used = Object.keys(state).some(k => k[0] !== '_' && state[k]?.ans);
+  /* 沒有版本紀錄、但已有回報（29ade9e 之後才有）＝已經是 v1 的位置 */
+  let cur = state._remap || (state._flags ? 1 : 0);
+  if (used) R.filter(r => r.v > cur).forEach(r => Object.entries(r.map).forEach(([k, perm]) => {
+    const c = k.lastIndexOf(':'), st = state[k.slice(0, c)], i = +k.slice(c + 1);
+    if (!st?.ans || st.ans[i] == null) return;
+    const a = st.ans[i];
+    st.ans[i] = Array.isArray(a) ? a.map(x => perm[x] ?? x).sort((x, y) => x - y) : (perm[a] ?? a);
+  }));
+  state._remap = latest; save();
+}
+
 function start(data) {
   state = Object.keys(data || {}).length ? data : load();
+  migrate();
   window.claude?.hot?.snapshot?.(() => state);
   addEventListener('hashchange', route);
   route();
 }
-window.GSAT = {scoreQ, grade, exams, norm};
+window.GSAT = {scoreQ, grade, exams, norm, migrate};
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
 }

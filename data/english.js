@@ -309,8 +309,8 @@
       sectionNote: "說明：第 1 題至第 10 題，每題有 4 個選項，其中只有一個是正確或最適當的選項，請畫記在答題卷之「選擇題答案區」。各題答對者，得 1 分；答錯、未作答或畫記多於一個選項者，該題以零分計算。",
       points: 1, topic: "詞彙", level: "中",
       stem: "Because the instructions were written in such ______ language, half of the students misunderstood what the teacher wanted them to do.",
-      options: ["fluent", "vivid", "ambiguous", "generous"],
-      answer: 2,
+      options: ["fluent", "ambiguous", "vivid", "generous"],
+      answer: 1,
       explain: "ambiguous（模稜兩可的）語言才會讓一半學生誤解。fluent 流利的、vivid 生動的、generous 慷慨的，都不會造成誤解。"
     },
     {
@@ -383,8 +383,8 @@
       sectionNote: "說明：第 11 題至第 20 題，每題一個空格，請依文意選出最適當的一個選項，請畫記在答題卷之「選擇題答案區」。各題答對者，得 1 分；答錯、未作答或畫記多於一個選項者，該題以零分計算。",
       passage: "c1", points: 1, topic: "綜合測驗", level: "中",
       stem: "第 11 格",
-      options: ["concerned", "associated", "provided", "compared"],
-      answer: 1,
+      options: ["concerned", "provided", "associated", "compared"],
+      answer: 2,
       explain: "be associated with（與⋯有關聯）：傘常和身分地位連在一起，冒號後說明只有國王、貴族能站在傘下。be concerned with 是「關心、涉及」，provided with 是「被提供」，compared with 是「與⋯相比」，都不合。"
     },
     {
@@ -418,15 +418,15 @@
     {
       passage: "c2", points: 1, topic: "綜合測驗", level: "中",
       stem: "第 16 格",
-      options: ["after", "until", "because", "whether"],
-      answer: 1,
+      options: ["until", "after", "because", "whether"],
+      answer: 0,
       explain: "服務生記得點單「直到」結帳為止，下一句說客人一離開細節就消失，所以用 until。after 會變成結帳後才記得，與下文矛盾。because、whether 語意不通。"
     },
     {
       passage: "c2", points: 1, topic: "綜合測驗", level: "易",
       stem: "第 17 格",
-      options: ["designed", "received", "refused", "recovered"],
-      answer: 0,
+      options: ["recovered", "received", "refused", "designed"],
+      answer: 3,
       explain: "感到好奇，所以在實驗室 designed（設計）一個實驗，下句描述實驗內容。received 收到、refused 拒絕、recovered 恢復，都不合。"
     },
     {
@@ -671,13 +671,13 @@
       passage: "r3", points: 2, topic: "閱讀測驗", level: "中",
       stem: "According to the passage, why does the spotlight effect occur?",
       options: [
-        "People secretly enjoy being the center of attention.",
-        "Most people are poor at remembering other people's faces.",
         "We are so focused on ourselves that we forget others are equally self-focused.",
+        "Most people are poor at remembering other people's faces.",
+        "People secretly enjoy being the center of attention.",
         "Other people actually judge us more harshly than we expect."
       ],
-      answer: 2,
-      explain: "第三段：Because we are so aware of our own actions, we find it hard to ... realize that other people are equally busy thinking about themselves。(A)(B) 文中未提；(D) 與研究結果相反，別人其實沒那麼注意我們。"
+      answer: 0,
+      explain: "第三段：Because we are so aware of our own actions, we find it hard to ... realize that other people are equally busy thinking about themselves。(C)(B) 文中未提；(D) 與研究結果相反，別人其實沒那麼注意我們。"
     },
     {
       passage: "r3", points: 2, topic: "閱讀測驗", level: "中",
@@ -695,13 +695,13 @@
       passage: "r4", points: 2, topic: "閱讀測驗", level: "中",
       stem: "What is the main purpose of the second paragraph?",
       options: [
-        "To explain how fireflies communicate and why artificial light disrupts their communication.",
-        "To compare fireflies with other insects that produce light.",
         "To describe how scientists count firefly flashes.",
+        "To compare fireflies with other insects that produce light.",
+        "To explain how fireflies communicate and why artificial light disrupts their communication.",
         "To argue that all streetlights near forests should be removed."
       ],
-      answer: 0,
-      explain: "第二段先說螢火蟲用閃光求偶（light is a language），再說人造光讓微弱訊號難以辨識，像在搖滾演唱會聽悄悄話。(B) 未比較其他昆蟲；(C) 是第三段；(D) 作者只建議減少、調整燈光，並未主張全部拆除。"
+      answer: 2,
+      explain: "第二段先說螢火蟲用閃光求偶（light is a language），再說人造光讓微弱訊號難以辨識，像在搖滾演唱會聽悄悄話。(B) 未比較其他昆蟲；(A) 是第三段；(D) 作者只建議減少、調整燈光，並未主張全部拆除。"
     },
     {
       passage: "r4", points: 2, topic: "閱讀測驗", level: "難",

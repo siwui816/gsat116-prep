@@ -312,8 +312,8 @@
       topic: "多項式",
       level: "易",
       stem: "設多項式 f(x) 除以 x − 1 的餘式為 3，除以 x − 2 的餘式為 5。則 f(x) 除以 (x − 1)(x − 2) 的餘式為下列哪一個？",
-      options: ["2x + 1", "2x − 1", "x + 2", "3x", "5x − 2"],
-      answer: 0,
+      options: ["x + 2", "2x − 1", "2x + 1", "3x", "5x − 2"],
+      answer: 2,
       explain: "除式為二次，設餘式 ax + b。由餘式定理 f(1) = a + b = 3、f(2) = 2a + b = 5，得 a = 2、b = 1，餘式為 <b>2x + 1</b>。驗算其他選項：x + 2 在 x = 2 時為 4 ≠ 5；3x 在 x = 1 時為 3 但在 x = 2 時為 6 ≠ 5。"
     },
     {
@@ -502,8 +502,8 @@
       level: "易",
       stem: "根據表中 5 筆資料（散布圖如下），x 與 y 的相關係數 r 落在下列哪一個範圍？",
       fig: "<svg viewBox='0 0 340 200' width='340' role='img' aria-label='最高氣溫與冰咖啡銷量散布圖，5 點呈正相關但不完全共線'><line x1='40' y1='180' x2='325' y2='180' stroke='var(--ink)' stroke-width='1.3'/><line x1='40' y1='20' x2='40' y2='180' stroke='var(--ink)' stroke-width='1.3'/><g stroke='var(--line)'><line x1='80' y1='176' x2='80' y2='184'/><line x1='120' y1='176' x2='120' y2='184'/><line x1='180' y1='176' x2='180' y2='184'/><line x1='240' y1='176' x2='240' y2='184'/><line x1='280' y1='176' x2='280' y2='184'/><line x1='36' y1='150' x2='44' y2='150'/><line x1='36' y1='120' x2='44' y2='120'/><line x1='36' y1='90' x2='44' y2='90'/><line x1='36' y1='60' x2='44' y2='60'/><line x1='36' y1='30' x2='44' y2='30'/></g><g font-size='11' fill='var(--mute)' text-anchor='middle'><text x='80' y='196'>20</text><text x='120' y='196'>22</text><text x='180' y='196'>25</text><text x='240' y='196'>28</text><text x='280' y='196'>30</text></g><g font-size='11' fill='var(--mute)' text-anchor='end'><text x='32' y='154'>40</text><text x='32' y='124'>50</text><text x='32' y='94'>60</text><text x='32' y='64'>70</text><text x='32' y='34'>80</text></g><g fill='var(--blue)'><circle cx='80' cy='144' r='5'/><circle cx='120' cy='132' r='5'/><circle cx='180' cy='102' r='5'/><circle cx='240' cy='78' r='5'/><circle cx='280' cy='54' r='5'/></g><path d='M50,176 L54,184 M56,176 L60,184' stroke='var(--ink)' stroke-width='1.3'/><path d='M36,170 L44,166 M36,164 L44,160' stroke='var(--ink)' stroke-width='1.3'/><text x='320' y='172' font-size='11' fill='var(--mute)' text-anchor='end'>x（°C）</text><text x='48' y='18' font-size='11' fill='var(--mute)'>y（杯）</text></svg>",
-      options: ["r < 0", "r = 0", "0 < r ≤ 0.5", "0.9 < r < 1", "r = 1"],
-      answer: 3,
+      options: ["r < 0", "0.9 < r < 1", "0 < r ≤ 0.5", "r = 0", "r = 1"],
+      answer: 1,
       explain: "x̄ = 125/5 = 25，ȳ = 280/5 = 56。x − x̄：−5, −3, 0, 3, 5；y − ȳ：−14, −10, 0, 8, 16。Σ(x − x̄)(y − ȳ) = 70 + 30 + 0 + 24 + 80 = 204，Σ(x − x̄)² = 68，Σ(y − ȳ)² = 196 + 100 + 0 + 64 + 256 = 616。r = 204/√(68 × 616) = 204/√41888 ≈ 204/204.67 ≈ 0.997。5 點不完全共線（例如 x = 20 時 3x − 19 = 41 ≠ 42），所以 r ≠ 1，答案 <b>0.9 < r < 1</b>。"
     },
     {

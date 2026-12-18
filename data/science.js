@@ -273,9 +273,9 @@
     {
       type: "single", points: 2, topic: "物理｜運動、力與能量", level: "中",
       stem: "太陽每秒向外輻射的能量約為 3.8×10<sup>26</sup> J，這些能量來自核心的核融合反應，使太陽的質量逐漸減少。依質能互換關係 E＝mc<sup>2</sup>（c＝3.0×10<sup>8</sup> m/s），太陽每秒減少的質量約為多少？",
-      options: ["1.3×10<sup>9</sup> kg", "4.2×10<sup>9</sup> kg", "1.3×10<sup>18</sup> kg", "4.2×10<sup>18</sup> kg", "1.1×10<sup>35</sup> kg"],
-      answer: 1,
-      explain: "Δm＝E/c²＝3.8×10<sup>26</sup> ÷ (9.0×10<sup>16</sup>) ≈ 4.2×10<sup>9</sup> kg，選 (B)。(C) 是只除以 c 一次的錯誤結果；(E) 是誤乘 c。"
+      options: ["4.2×10<sup>9</sup> kg", "1.3×10<sup>9</sup> kg", "1.3×10<sup>18</sup> kg", "4.2×10<sup>18</sup> kg", "1.1×10<sup>35</sup> kg"],
+      answer: 0,
+      explain: "Δm＝E/c²＝3.8×10<sup>26</sup> ÷ (9.0×10<sup>16</sup>) ≈ 4.2×10<sup>9</sup> kg，選 (A)。(C) 是只除以 c 一次的錯誤結果；(E) 是誤乘 c。"
     },
     {
       type: "single", points: 2, topic: "化學｜原子結構與週期表", level: "易",
@@ -359,9 +359,9 @@
       type: "single", points: 2, topic: "生物｜細胞與能量", level: "中",
       stem: "研究者分別從人體與某種細菌取得可分解澱粉的酵素 X 與 Y，在不同溫度下測定其相對活性，結果如圖。下列推論何者最合理？",
       fig: "<svg viewBox='0 0 330 200' width='330' role='img' aria-label='酵素X在37度活性最高，酵素Y在70度活性最高'><line x1='40' y1='160' x2='315' y2='160' style='stroke:var(--ink);stroke-width:1.5'/><line x1='40' y1='160' x2='40' y2='28' style='stroke:var(--ink);stroke-width:1.5'/><polyline points='70,136 100,106 130,64 151,40 175,76 205,142 220,160' style='fill:none;stroke:var(--blue);stroke-width:2.5'/><polyline points='130,154 160,136 190,106 220,64 250,40 274,88 295,148' style='fill:none;stroke:var(--red);stroke-width:2.5;stroke-dasharray:6 3'/><text x='140' y='34' font-size='12' style='fill:var(--blue)'>X</text><text x='256' y='36' font-size='12' style='fill:var(--red)'>Y</text><g style='fill:var(--ink)' font-size='10' text-anchor='middle'><text x='40' y='174'>0</text><text x='100' y='174'>20</text><text x='160' y='174'>40</text><text x='220' y='174'>60</text><text x='280' y='174'>80</text></g><text x='312' y='190' font-size='11' text-anchor='end' style='fill:var(--mute)'>溫度（℃）</text><text x='34' y='44' font-size='10' text-anchor='end' style='fill:var(--ink)'>1.0</text><text x='34' y='164' font-size='10' text-anchor='end' style='fill:var(--ink)'>0</text><text x='46' y='22' font-size='11' style='fill:var(--mute)'>相對活性</text></svg>",
-      options: ["Y 可能來自生活在溫泉中的細菌", "在 37 ℃ 時，Y 的活性高於 X", "X 的最適溫度約為 70 ℃", "X 在 60 ℃ 處理後再降回 37 ℃，活性必能恢復到最高", "對任何酵素而言，溫度越高活性一定越高"],
-      answer: 0,
-      explain: "Y 的最適溫度約 70 ℃，在高溫下仍有活性，可能來自溫泉中的嗜熱細菌，選 (A)。(B) 錯：37 ℃ 時 X 約 1.0，Y 只約 0.15。(C) 錯：X 約 37 ℃。(D) 錯：X 在 60 ℃ 已失去活性，高溫造成變性通常無法恢復。(E) 錯：超過最適溫度後活性下降。"
+      options: ["X 的最適溫度約為 70 ℃", "在 37 ℃ 時，Y 的活性高於 X", "Y 可能來自生活在溫泉中的細菌", "X 在 60 ℃ 處理後再降回 37 ℃，活性必能恢復到最高", "對任何酵素而言，溫度越高活性一定越高"],
+      answer: 2,
+      explain: "Y 的最適溫度約 70 ℃，在高溫下仍有活性，可能來自溫泉中的嗜熱細菌，選 (C)。(B) 錯：37 ℃ 時 X 約 1.0，Y 只約 0.15。(A) 錯：X 約 37 ℃。(D) 錯：X 在 60 ℃ 已失去活性，高溫造成變性通常無法恢復。(E) 錯：超過最適溫度後活性下降。"
     },
     {
       type: "single", points: 2, topic: "生物｜遺傳", level: "中",
@@ -416,9 +416,9 @@
     {
       type: "single", points: 2, topic: "地科｜固體地球", level: "易",
       stem: "臺灣地震頻繁、山脈高聳。關於臺灣的地體構造，下列敘述何者正確？",
-      options: ["菲律賓海板塊與歐亞板塊在臺灣附近聚合，造成造山運動", "臺灣位於張裂型板塊邊界，岩漿持續湧出形成新地殼", "中央山脈主要由火山噴發的熔岩堆積而成", "臺灣附近的地震大多是震源深度超過 300 km 的深源地震", "高山上發現海洋生物化石，表示當地海平面曾比現在高出數千公尺"],
-      answer: 0,
-      explain: "臺灣位於菲律賓海板塊與歐亞板塊的聚合邊界，板塊擠壓造山，選 (A)。(B) 臺灣不是張裂邊界；(C) 中央山脈主要由沉積岩、變質岩受擠壓抬升形成；(D) 臺灣地震多為淺源；(E) 海洋化石出現在高山，是地殼被抬升的結果，不是海平面高出數千公尺。"
+      options: ["臺灣附近的地震大多是震源深度超過 300 km 的深源地震", "臺灣位於張裂型板塊邊界，岩漿持續湧出形成新地殼", "中央山脈主要由火山噴發的熔岩堆積而成", "菲律賓海板塊與歐亞板塊在臺灣附近聚合，造成造山運動", "高山上發現海洋生物化石，表示當地海平面曾比現在高出數千公尺"],
+      answer: 3,
+      explain: "臺灣位於菲律賓海板塊與歐亞板塊的聚合邊界，板塊擠壓造山，選 (D)。(B) 臺灣不是張裂邊界；(C) 中央山脈主要由沉積岩、變質岩受擠壓抬升形成；(A) 臺灣地震多為淺源；(E) 海洋化石出現在高山，是地殼被抬升的結果，不是海平面高出數千公尺。"
     },
     {
       type: "multi", points: 2, topic: "地科｜固體地球", level: "中",
