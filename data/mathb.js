@@ -123,7 +123,7 @@
         "解題工具就是相似三角形與直線方程式：先求兩條線的交點（消失點），再用比例。"
       ],
       mnemonic: "往遠方的線，都去 V 報到。",
-      trap: "近大遠小不是「距離每增加一倍，高度就減半」的線性縮小；畫面上的高度和真實距離成反比，等間距的樹在畫面上會越來越擠。",
+      trap: "近大遠小是「反比」不是「線性」：畫面上的高度和真實距離成反比（距離變 2 倍，高度變一半），不是每遠一段就少同樣的高度，所以等間距的樹在畫面上會越來越擠。",
       joke: "消失點是全畫面最有存在感的點，偏偏名字叫「消失」，跟期末考前的你一樣。"
     },
     {
@@ -275,7 +275,7 @@
       ],
       mnemonic: "內積同向正，垂直剛好零。",
       trap: "正射影是向量，正射影長才是數；別把 a·b/|a| 和 a·b/|a|² 搞混。",
-      joke: "兩個人合力推車卻一個往東一個往北，內積是 0，車子依然原地不動，友情也是。"
+      joke: "兩個人合力推車卻一個往東一個往北，內積是 0，誰的力都沒幫到對方的方向，車子只好斜斜地走，友情也是。"
     }
   ],
 
@@ -346,7 +346,7 @@
       topic: "圓錐截痕・透視",
       level: "中",
       stem: "小安用單點透視法畫一條筆直道路與路旁的行道樹，畫面上取坐標（單位：公分）。道路左邊線由 (−6, 0) 畫向消失點 V(0, 10)。路邊第一棵樹的樹根在 (−6, 0)、樹頂在 (−6, 6)。另一棵和它<b>一樣高</b>的樹也種在道路左邊線上，畫面中樹根位於左邊線上縱坐標為 4 的點。依單點透視法，這棵樹在畫面中應畫多高（公分）？",
-      fig: "<svg viewBox='0 0 340 200' width='340' role='img' aria-label='單點透視畫面：道路左邊線從 (-6,0) 到 V(0,10)，第一棵樹高 6'><line x1='10' y1='40' x2='330' y2='40' stroke='var(--mute)' stroke-dasharray='6 4'/><text x='326' y='34' font-size='11' fill='var(--mute)' text-anchor='end'>地平線 y = 10</text><line x1='50' y1='190' x2='170' y2='40' stroke='var(--ink)' stroke-width='1.8'/><line x1='290' y1='190' x2='170' y2='40' stroke='var(--ink)' stroke-width='1.8'/><circle cx='170' cy='40' r='4' fill='var(--red)'/><text x='178' y='56' font-size='12' fill='var(--red)'>V(0, 10)</text><line x1='50' y1='190' x2='50' y2='100' stroke='var(--green)' stroke-width='4' stroke-linecap='round'/><text x='56' y='104' font-size='12' fill='var(--green)'>(−6, 6)</text><text x='56' y='186' font-size='12' fill='var(--ink)'>(−6, 0)</text><circle cx='98' cy='130' r='4' fill='var(--green)'/><line x1='98' y1='126' x2='98' y2='100' stroke='var(--green)' stroke-dasharray='3 3'/><text x='104' y='112' font-size='13' fill='var(--green)' font-weight='700'>?</text><text x='104' y='140' font-size='11' fill='var(--ink)'>樹根（縱坐標 4）</text></svg>",
+      fig: "<svg viewBox='0 0 340 200' width='340' role='img' aria-label='單點透視畫面：道路左邊線從 (-6,0) 到 V(0,10)，第一棵樹高 6'><line x1='10' y1='40' x2='330' y2='40' stroke='var(--mute)' stroke-dasharray='6 4'/><text x='326' y='34' font-size='11' fill='var(--mute)' text-anchor='end'>地平線 y = 10</text><line x1='50' y1='190' x2='170' y2='40' stroke='var(--ink)' stroke-width='1.8'/><line x1='290' y1='190' x2='170' y2='40' stroke='var(--ink)' stroke-width='1.8'/><circle cx='170' cy='40' r='4' fill='var(--red)'/><text x='178' y='56' font-size='12' fill='var(--red)'>V(0, 10)</text><line x1='50' y1='190' x2='50' y2='100' stroke='var(--green)' stroke-width='4' stroke-linecap='round'/><text x='56' y='104' font-size='12' fill='var(--green)'>(−6, 6)</text><text x='56' y='186' font-size='12' fill='var(--ink)'>(−6, 0)</text><circle cx='98' cy='130' r='4' fill='var(--green)'/><line x1='98' y1='126' x2='98' y2='76' stroke='var(--green)' stroke-dasharray='3 3'/><text x='104' y='112' font-size='13' fill='var(--green)' font-weight='700'>?</text><text x='104' y='140' font-size='11' fill='var(--ink)'>樹根（縱坐標 4）</text></svg>",
       options: ["2.4", "3", "3.6", "4", "4.8"],
       answer: 2,
       explain: "同高的樹排在同一條往遠方的直線上，樹頂的連線也通過消失點 V。左邊線：由 (−6,0) 到 (0,10)，縱坐標 4 處 x = −6 + 6 × 0.4 = −3.6。樹頂線：由 (−6,6) 到 (0,10)，在 x = −3.6 時參數 0.4，y = 6 + 4 × 0.4 = 7.6。樹高 = 7.6 − 4 = <b>3.6</b>。也可用比例：樹高與樹根到地平線的距離成正比，6 × (10 − 4)/10 = 3.6。(A) 2.4 是誤用 6 × 4/10。"
@@ -451,7 +451,7 @@
       topic: "直線與圓",
       level: "中",
       stem: "某公園的圓形步道在坐標平面上可表示為 x<sup>2</sup> + y<sup>2</sup> − 6x + 8y = 0，原點 O 恰在步道上。小華從 O 沿著與步道<b>相切</b>的直線方向走出去，則這條切線的斜率為＿＿＿。（化為最簡分數）",
-      answer: ["3/4"],
+      answer: ["3/4|0.75"],
       explain: "配方：(x − 3)<sup>2</sup> + (y + 4)<sup>2</sup> = 25，圓心 C(3, −4)、半徑 5，O 代入為 0，確實在圓上。半徑 CO 的斜率 = (0 − (−4))/(0 − 3) = −4/3；切線垂直於半徑，斜率 = <b>3/4</b>（切線方程式 3x − 4y = 0）。"
     },
     {
@@ -530,7 +530,7 @@
       topic: "數據分析",
       level: "難",
       stem: "(1) 依第 19 題的迴歸直線，預測當日最高氣溫 32°C 時的冰咖啡銷量。(2) 店長的國外合夥人習慣用華氏溫度，將每筆氣溫改記為 F = 1.8x + 32（°F）。求 y 對 F 的迴歸直線方程式（寫成 y = aF + b，a、b 化為最簡分數），並說明 y 與 F 的相關係數和 y 與 x 的相關係數是否相同、理由為何。（非選擇題，6 分）",
-      tips: ["F 是 x 的正斜率一次函數：F̄ 與 σ<sub>F</sub> 怎麼變？", "也可以直接把 x = (F − 32)/1.8 代入 y = 3x − 19。"],
+      tips: ["F 是 x 的正斜率一次函數：F̄ 與 σ<sub>F</sub> 怎麼變？", "也可以直接把 x = (F − 32)/1.8 代入第 19 題求出的迴歸直線。"],
       rubric: [
         "本題分三部分累加計分，滿分 6 分：",
         "(1) 預測銷量 2 分：寫出代入 y = 3 × 32 − 19 並得 77 杯，2 分；只寫 77 沒有代入過程，0 分。",

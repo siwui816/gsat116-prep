@@ -695,7 +695,7 @@
       passage: "r4", points: 2, topic: "閱讀測驗", level: "中",
       stem: "What is the main purpose of the second paragraph?",
       options: [
-        "To explain how fireflies communicate and why artificial light disrupts it.",
+        "To explain how fireflies communicate and why artificial light disrupts their communication.",
         "To compare fireflies with other insects that produce light.",
         "To describe how scientists count firefly flashes.",
         "To argue that all streetlights near forests should be removed."

@@ -470,3 +470,20 @@ body[data-s] #app button:not(.ghost):not(.opt):not([data-jump]),body[data-s] #ap
 body[data-s] .fitbox{background:var(--scsoft);border-color:var(--sc)}
 body[data-s] .shead .fitline b{color:var(--sc)}
 .wcheck:disabled{opacity:.5}
+
+/* ===== 「這題怪怪的」回報 ===== */
+.flag{margin:10px 0 0 2.6em}
+#app .flag button{min-height:36px;font-size:14px;font-weight:700;border-radius:999px;padding:4px 12px;background:transparent;border:1.5px solid var(--line);color:var(--mute);box-shadow:none}
+#app .flag .flagbtn{border-color:transparent;padding:4px 6px;text-decoration:underline;text-underline-offset:3px}
+#app .flag .flagbtn.on{color:var(--ok);text-decoration:none}
+.flagbox{margin-top:6px;padding:12px 14px;border-radius:12px;background:var(--paper);border:1.5px solid var(--line);max-width:560px}
+.flagr{display:flex;flex-wrap:wrap;gap:6px}
+#app .flag .fr.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.flagn{width:100%;margin-top:8px;min-height:40px}
+#app .flag .flagsend{background:var(--red);border-color:var(--red);color:light-dark(#fff,#14161a)}
+.flagmsg{color:var(--red)}
+.flaglist{padding-left:1.4em;display:grid;gap:12px;margin:12px 0 16px}
+.flaglist li{padding:10px 12px;border-radius:12px;border:1.5px solid var(--scline,var(--line))}
+.flaglist .flagrm{min-height:32px;padding:2px 10px;margin-left:6px}
+@media(max-width:600px){.flag{margin-left:0}}
+@media print{.flag{display:none!important}}

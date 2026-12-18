@@ -311,6 +311,7 @@ function wrongBook() {
           <p class="small mute" style="margin:6px 0">當時答：${yourText(x.q, x.i, state[x.ex.key])}</p>
           ${body(x)}
           <div class="explain" hidden style="margin-left:0"></div>
+          ${flagHTML(x.k)}
         </article>`; }).join('')}
   </div></section>`;
   app.querySelectorAll('[data-f]').forEach(a => a.onclick = e => { e.preventDefault(); state._wf = a.dataset.f; save(); wrongBook(); });
@@ -345,12 +346,98 @@ function wrongBook() {
   });
 }
 
+/* ---------- 「這題怪怪的」回報（只存在這台裝置，不送到任何網址） ---------- */
+const FLAG_R = ['答案好像錯了', '題目看不懂或有錯字', '圖表有問題', '其他'];
+function flagHTML(key, open) {
+  const f = state._flags?.[key];
+  return `<div class="flag noprint" data-fk="${esc(key)}">
+    <button type="button" class="ghost flagbtn ${f ? 'on' : ''}" aria-expanded="${open ? 'true' : 'false'}">${f ? '已回報 ✓' : '這題怪怪的'}</button>
+    ${open ? `<div class="flagbox">
+      <p class="small" style="margin:0 0 8px">${f ? '修改回報，或取消這筆回報：' : '哪裡怪怪的？選一個：'}</p>
+      <div class="flagr" role="radiogroup" aria-label="回報原因">${FLAG_R.map(r => `<button type="button" role="radio" class="ghost fr ${f?.r === r ? 'on' : ''}" aria-checked="${f?.r === r}" data-r="${r}">${r}</button>`).join('')}</div>
+      <input class="flagn" maxlength="200" placeholder="想補充的話（可不填）" value="${esc(f?.n || '')}">
+      <div class="row" style="margin-top:8px">
+        <button type="button" class="ghost flagsend">${f ? '更新回報' : '送出回報'}</button>
+        ${f ? '<button type="button" class="ghost flagdel">取消回報</button>' : ''}
+        <button type="button" class="ghost flagx">收起來</button>
+        <span class="small flagmsg" aria-live="polite"></span>
+      </div>
+      <p class="small mute" style="margin:6px 0 0">回報只存在這台裝置，可到「設定」複製或分享給老師。</p>
+    </div>` : ''}
+  </div>`;
+}
+/* 整頁共用：點按鈕展開、選原因、送出、取消 */
+app.addEventListener('click', e => {
+  const box = e.target.closest('.flag'); if (!box) return;
+  e.stopPropagation();
+  const key = box.dataset.fk, redraw = open => { box.outerHTML = flagHTML(key, open); };
+  if (e.target.closest('.flagbtn')) return redraw(box.querySelector('.flagbox') == null);
+  if (e.target.closest('.flagx')) return redraw(false);
+  const fr = e.target.closest('.fr');
+  if (fr) { box.querySelectorAll('.fr').forEach(b => { b.classList.toggle('on', b === fr); b.setAttribute('aria-checked', b === fr); }); return; }
+  if (e.target.closest('.flagsend')) {
+    const r = box.querySelector('.fr.on')?.dataset.r;
+    if (!r) { box.querySelector('.flagmsg').textContent = '先選一個原因喔'; return; }
+    (state._flags ||= {})[key] = {r, n: box.querySelector('.flagn').value.trim(), t: Date.now()}; save();
+    return redraw(false);
+  }
+  if (e.target.closest('.flagdel')) { delete state._flags?.[key]; save(); return redraw(false); }
+}, true);
+function flagList() {
+  const out = [];
+  Object.entries(state._flags || {}).forEach(([k, f]) => {
+    const c = k.lastIndexOf(':'), ek = k.slice(0, c), i = +k.slice(c + 1);
+    let hit = null;
+    ORDER.forEach(id => exams(id).forEach(ex => { if (ex.key === ek) hit = {id, ex}; }));
+    if (!hit || !hit.ex.qs[i]) return;
+    const d = document.createElement('div'); d.innerHTML = hit.ex.qs[i].stem || '';
+    const txt = d.textContent.replace(/\s+/g, ' ').trim();
+    out.push({k, id: hit.id, title: hit.ex.title, no: i + 1, stem: txt.length > 30 ? txt.slice(0, 30) + '…' : txt, ...f});
+  });
+  return out.sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id) || a.title.localeCompare(b.title) || a.no - b.no);
+}
+function flagText(list) {
+  return `116 學測衝刺站・題目回報（共 ${list.length} 題）\n` + list.map((x, n) =>
+    `${n + 1}. ${NAMES[x.id]}・${x.title}・第 ${x.no} 題「${x.stem}」\n   原因：${x.r}${x.n ? `\n   說明：${x.n}` : ''}`).join('\n');
+}
+function flagSection() {
+  const list = flagList();
+  return `<section class="band" id="flags"><div class="wrap">
+    <h2>我回報的題目</h2>
+    ${list.length ? `<p class="mute">在題目下按「這題怪怪的」的紀錄。可以複製整段文字，或分享給老師。</p>
+      <ol class="flaglist">${list.map(x => `<li data-s="${x.id}"><p class="wmeta" style="margin:0 0 4px"><span class="tag2">${NAMES[x.id]}</span>${esc(x.title)}・第 ${x.no} 題</p>
+        <p style="margin:0">${esc(x.stem)}</p>
+        <p class="small" style="margin:4px 0 0"><b>${esc(x.r)}</b>${x.n ? `：${esc(x.n)}` : ''} <button type="button" class="ghost small flagrm" data-k="${esc(x.k)}">刪除</button></p></li>`).join('')}</ol>
+      <div class="row"><button type="button" id="flagCopy">複製回報內容</button>${navigator.share ? '<button type="button" class="ghost" id="flagShare">分享給老師</button>' : ''}<span class="small" id="flagMsg" aria-live="polite"></span></div>`
+    : `<p class="mute">還沒有回報。作答時或看詳解時，覺得哪一題怪怪的，按題目下方的「這題怪怪的」就會記在這裡。</p>`}
+  </div></section>`;
+}
+function bindFlags(root, rerender) {
+  const msg = t => { const m = root.querySelector('#flagMsg'); if (m) m.textContent = t; };
+  root.querySelectorAll('.flagrm').forEach(b => b.onclick = () => { delete state._flags[b.dataset.k]; save(); rerender(); });
+  const cp = root.querySelector('#flagCopy');
+  if (cp) cp.onclick = async () => {
+    const text = flagText(flagList());
+    try { await navigator.clipboard.writeText(text); msg('已複製，可以貼到 LINE 或訊息給老師'); }
+    catch (e) {
+      const t = document.createElement('textarea'); t.value = text; t.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(t); t.select();
+      let ok = false; try { ok = document.execCommand('copy'); } catch (e2) {} t.remove();
+      msg(ok ? '已複製，可以貼到 LINE 或訊息給老師' : '這個瀏覽器不讓網頁複製，請長按上面的清單自己選取複製');
+    }
+  };
+  const sh = root.querySelector('#flagShare');
+  if (sh) sh.onclick = () => navigator.share({title: '學測衝刺站題目回報', text: flagText(flagList())}).catch(() => {});
+}
+
 /* ---------- 設定 ---------- */
 function settingsPage() {
   app.innerHTML = `<section class="band shead"><div class="wrap"><h1>設定</h1><p class="mute">名字、加油卡照片和角色都只存在這台裝置。</p></div></section>
     ${window.CHEER ? CHEER.settings() : ''}
+    ${flagSection()}
     <section class="band"><div class="wrap"><h2>作答紀錄</h2><p class="mute">所有成績、錯題、連續天數都存在這台裝置的瀏覽器裡，清除瀏覽器資料就會不見。</p></div></section>`;
-  if (window.CHEER) CHEER.bind(app, () => { const y = scrollY; settingsPage(); scrollTo(0, y); }, ask);
+  const re = () => { const y = scrollY; settingsPage(); scrollTo(0, y); };
+  if (window.CHEER) CHEER.bind(app, re, ask);
+  bindFlags(app, re);
 }
 
 function cardArt() {
@@ -517,7 +604,7 @@ function examView(s, box) {
       html += `<div class="passage"><h4>${p.title || '閱讀下文，回答問題'}</h4>${p.html || ''}</div>`;
     }
     lastP = q.passage || null;
-    html += qHTML(q, i, st, done, !done && typ(q) === 'open' && (q.essay || s.id === 'english' || s.id === 'essay'));
+    html += qHTML(q, i, st, done, !done && typ(q) === 'open' && (q.essay || s.id === 'english' || s.id === 'essay'), ex.key + ':' + i);
   });
   const sheetCls = (q, i) => {
     if (!done) return answered(q, i, st) ? 'done' : '';
@@ -629,7 +716,7 @@ const yourText = (q, i, st) => {
   }
 };
 
-function qHTML(q, i, st, done, wbtn) {
+function qHTML(q, i, st, done, wbtn, fk) {
   const t = typ(q), a = st.ans[i], P = pts(q);
   const sc = done ? scoreQ(q, i, st) : null;
   const tag = `<span class="qt t-${t}">${TYPE[t]}・${P} 分</span>`;
@@ -666,6 +753,7 @@ function qHTML(q, i, st, done, wbtn) {
     <div class="stem"><span class="no">${i + 1}.</span><div>${tag}${q.stem || ''}</div></div>
     ${q.fig ? `<div class="fig">${q.fig}</div>` : ''}
     ${body}${exp}
+    ${fk ? flagHTML(fk) : ''}
   </div>`;
 }
 
