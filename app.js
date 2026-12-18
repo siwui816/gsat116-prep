@@ -1,0 +1,499 @@
+{
+const SUB = window.SUBJECTS || {};
+const ORDER = ['chinese','essay','english','matha','mathb','social','science'];
+const NAMES = {chinese:'國綜',essay:'國寫',english:'英文',matha:'數學A',mathb:'數學B',social:'社會',science:'自然'};
+const KEY = 'gsat116-v1';
+const L = 'ABCDEFGHIJ';
+const TYPE = {single:'單選', multi:'多選', fill:'選填', open:'非選'};
+const app = document.getElementById('app');
+let state = {};
+let timerId = null;
+
+const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } };
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const typ = q => q.type || 'single';
+const pts = q => q.points ?? (typ(q) === 'multi' ? 4 : 2);
+const r2 = x => Math.round(x * 100) / 100;
+
+/* ---------- exams per subject ---------- */
+function sets(id) {
+  const s = SUB[id]; if (!s) return [];
+  const base = {key:'1', title:'第一回', scope:s.scope || '', questions:s.questions || [], passages:s.passages || {}};
+  return [base, ...(window.SETS || []).filter(x => x.subject === id)];
+}
+function exams(id) {
+  const s = SUB[id]; if (!s) return [];
+  return sets(id).map(set => ({set, key:set.key === '1' ? id : `${id}~${set.key}`, title:set.title, minutes:s.minutes, qs:set.questions || [], passages:set.passages || {}, scale:s.scale || []}));
+}
+const exState = k => (state[k] ||= {ans:{}, open:{}, oscore:{}, end:null, done:false, timed:true});
+
+/* ---------- scoring ---------- */
+const norm = v => String(v ?? '').replace(/[\s　]/g, '').replace(/[－−–—]/g, '-').replace(/[０-９]/g, c => String.fromCharCode(c.charCodeAt(0) - 65248)).replace(/／/g, '/').replace(/．/g, '.').toLowerCase();
+function answered(q, i, st) {
+  const a = st.ans[i];
+  switch (typ(q)) {
+    case 'multi': return Array.isArray(a) && a.length > 0;
+    case 'fill': return Array.isArray(a) && a.some(x => norm(x));
+    case 'open': return !!(st.open[i] || '').trim();
+    default: return a != null;
+  }
+}
+// 回傳本題得分；open 題回傳自評分數（未自評為 null）
+function scoreQ(q, i, st) {
+  const a = st.ans[i], P = pts(q);
+  switch (typ(q)) {
+    case 'multi': {
+      if (!Array.isArray(a) || !a.length) return 0;
+      const n = q.options.length, right = new Set(q.answer);
+      let k = 0;
+      for (let j = 0; j < n; j++) if (a.includes(j) !== right.has(j)) k++;
+      return r2(Math.max(0, (n - 2 * k) / n) * P);
+    }
+    case 'fill': {
+      if (!Array.isArray(a)) return 0;
+      return q.answer.every((ans, j) => String(ans).split('|').map(norm).includes(norm(a[j]))) ? P : 0;
+    }
+    case 'open': return st.oscore[i] == null ? null : Math.min(P, +st.oscore[i]);
+    default: return a === q.answer ? P : 0;
+  }
+}
+function grade(ex) {
+  const st = exState(ex.key);
+  let raw = 0, max = 0, pending = 0, right = 0, auto = 0; const per = {};
+  ex.qs.forEach((q, i) => {
+    const P = pts(q), sc = scoreQ(q, i, st), t = q.topic || '其他';
+    max += P; per[t] ||= [0, 0]; per[t][1] += P;
+    if (sc == null) { pending++; return; }
+    raw += sc; per[t][0] += sc;
+    if (typ(q) !== 'open') { auto++; if (sc === P) right++; }
+  });
+  raw = r2(raw);
+  const lv = (ex.scale || []).find(l => raw >= l.min);
+  return {raw, max:r2(max), pending, right, auto, level:lv ? lv.g : '—', per};
+}
+
+/* ---------- home ---------- */
+function home() {
+  const H = window.HOME || {};
+  const target = new Date(H.date || '2027-01-15T00:00:00');
+  const now = new Date(); now.setHours(0, 0, 0, 0);
+  const days = Math.max(0, Math.round((target - now) / 864e5));
+  const best = id => exams(id).map(ex => {
+    const st = state[ex.key]; if (!st || !st.done) return '';
+    const g = grade(ex); return `${ex.title} 約 ${g.level} 級分`;
+  }).filter(Boolean).join('・') || '還沒考過';
+  app.innerHTML = `
+  <section class="band hero"><div class="wrap">
+    <div>
+      <h1>116 學測衝刺站</h1>
+      <p class="lead">七個考科近五年考點一次看懂，重點整理用笑的記，再用仿真模擬卷練手感。多選題照大考中心規則部分給分、選填題直接輸入答案，交卷後換算約略級分。</p>
+      <div class="count"><b>${days}</b><span>天<br><span class="mute small">${H.dateNote || '距 116 學測（2027 年 1 月，日期以大考中心公告為準）'}</span></span></div>
+      <div class="subjects">${ORDER.map(id => `<a href="#${id}">${NAMES[id]}<small>${SUB[id] ? (SUB[id].questions || []).length + ' 題' : '準備中'}</small></a>`).join('')}</div>
+    </div>
+    <div class="card-art">${cardArt()}</div>
+  </div></section>
+
+  <section class="band mathab"><div class="wrap">
+    <h2>數學 A 還是數學 B？先選對再衝</h2>
+    <div class="grid2">
+      ${['matha','mathb'].map(id => { const f = SUB[id]?.fit || {}; return `<a class="fitcard ${id}" href="#${id}">
+        <b>${NAMES[id]}</b><span class="tagline">${f.title || ''}</span>
+        <p>${f.body || ''}</p>
+        ${f.groups ? `<div class="chips">${f.groups.map(g => `<span>${g}</span>`).join('')}</div>` : ''}
+      </a>`; }).join('')}
+    </div>
+    <p class="small" style="margin-top:14px">${H.mathNote || '兩科可以都報考；各校系採計哪一科，請以當年度大學招生簡章為準。'}</p>
+  </div></section>
+
+  <section class="band"><div class="wrap grid2">
+    <div>
+      <h2>學測長這樣</h2>
+      <p class="mute">${H.schedNote || '以 115 學年度題型為參考，116 學年度以大考中心公告為準。'}</p>
+      <div class="scroll"><table class="sched"><thead><tr><th>科目</th><th>時間</th><th>題型</th></tr></thead><tbody>
+        ${ORDER.map(id => SUB[id] ? `<tr><td><b>${NAMES[id]}</b></td><td>${SUB[id].minutes} 分</td><td>${esc(SUB[id].format || '')}${/滿分/.test(SUB[id].format || '') ? '' : `・滿分 ${totalOf(SUB[id])}`}</td></tr>` : '').join('')}
+      </tbody></table></div>
+      <p class="small mute">各科成績以 1–15 級分呈現；級距約為「該科前 1% 考生平均原始分數 ÷ 15」，每年都會變。</p>
+    </div>
+    <div>
+      <h2>近五年的命題方向</h2>
+      ${(H.trends || []).map(([t, b]) => `<div class="trend"><b>${t}</b>${b}</div>`).join('')}
+      ${H.trendsNote ? `<p class="small mute">${H.trendsNote}</p>` : ''}
+    </div>
+  </div></section>
+
+  <section class="band dark"><div class="wrap">
+    <h2>選一科開始</h2>
+    <div class="subjgrid">${ORDER.map(id => { const s = SUB[id]; return `<a class="subjcard" href="#${id}"><b>${NAMES[id]}</b><span class="mute">${s ? esc(s.format || '') : '題庫準備中'}</span><div class="best">我的成績：${best(id)}</div></a>`; }).join('')}</div>
+  </div></section>
+  <footer>所有模擬題皆依近年學測風格原創，非歷屆原題。級分換算為依近年級分對照表的約略估計，僅供參考。作答紀錄只存在這台裝置的瀏覽器裡。</footer>`;
+}
+
+function cardArt() {
+  const fills = [[1],[3],[0,2,4],[2],[4],[0],[1,3],[3],[2],[0,4]];
+  let rows = '';
+  for (let r = 0; r < 10; r++) {
+    const y = 128 + r * 30;
+    rows += `<text x="44" y="${y + 5}" font-size="14" fill="var(--red)" font-weight="700" text-anchor="end">${r + 1}</text>`;
+    for (let c = 0; c < 5; c++) {
+      const x = 68 + c * 38;
+      rows += r < 8 && fills[r].includes(c)
+        ? `<rect x="${x - 13}" y="${y - 8}" width="26" height="16" rx="3" fill="var(--pencil)"/>`
+        : `<rect x="${x - 13}" y="${y - 8}" width="26" height="16" rx="3" fill="none" stroke="var(--red)" stroke-width="1.5"/><text x="${x}" y="${y + 4}" font-size="11" fill="var(--red)" text-anchor="middle">${L[c]}</text>`;
+    }
+  }
+  let grid = '';
+  const digits = ['−','0','1','2','3','4','5','6','7','8','9'];
+  for (let c = 0; c < 2; c++) {
+    const x = 300 + c * 50;
+    grid += `<text x="${x}" y="126" font-size="12" fill="var(--red)" text-anchor="middle" font-weight="700">13-${c + 1}</text>`;
+    digits.forEach((d, k) => {
+      const y = 146 + k * 22;
+      const on = (c === 0 && d === '−') || (c === 1 && d === '7');
+      grid += on ? `<rect x="${x - 14}" y="${y - 8}" width="28" height="15" rx="3" fill="var(--pencil)"/>` : `<rect x="${x - 14}" y="${y - 8}" width="28" height="15" rx="3" fill="none" stroke="var(--red)" stroke-width="1.3"/><text x="${x}" y="${y + 4}" font-size="10" fill="var(--red)" text-anchor="middle">${d}</text>`;
+    });
+  }
+  return `<svg viewBox="0 0 420 470" role="img" aria-label="學測答題卷，選擇題區有單選與多選的塗卡，右邊是選填題的數字格">
+    <path d="M14 10h360l32 32v418H14z" fill="var(--bg)" stroke="var(--red)" stroke-width="3"/>
+    <rect x="14" y="10" width="392" height="62" fill="var(--red)"/>
+    <text x="34" y="50" font-size="22" font-weight="900" fill="#fff">學科能力測驗　答題卷</text>
+    <text x="34" y="98" font-size="13" fill="var(--red)">選擇題區</text>
+    <text x="300" y="98" font-size="13" fill="var(--red)">選填題區</text>
+    <line x1="262" y1="110" x2="262" y2="430" stroke="var(--line)" stroke-width="2"/>
+    ${rows}${grid}
+    <text x="34" y="452" font-size="12" fill="var(--mute)">第 3、7 題是多選：可以塗好幾格</text>
+    <g transform="translate(232 352) rotate(-38)">
+      <rect x="0" y="0" width="180" height="22" rx="3" fill="#f2c230"/>
+      <rect x="0" y="0" width="180" height="7" fill="#f7d76a"/>
+      <rect x="140" y="0" width="22" height="22" fill="#b9bcc2"/>
+      <rect x="162" y="0" width="20" height="22" rx="4" fill="#e88a9a"/>
+      <path d="M0 0 L-34 11 L0 22 Z" fill="#e9c9a0"/>
+      <path d="M-24 7.7 L-34 11 L-24 14.3 Z" fill="#222"/>
+    </g>
+  </svg>`;
+}
+
+/* ---------- subject page ---------- */
+const totalOf = s => r2((s.questions || []).reduce((a, q) => a + pts(q), 0));
+function subject(id, view) {
+  const s = SUB[id];
+  if (!s) { app.innerHTML = `<section class="band"><div class="wrap"><h1>${NAMES[id]}</h1><p>這一科的題庫還在準備中。</p></div></section>`; return; }
+  const tabs = [['', '出題趨勢'], ['notes', '重點整理'], ['exam', '模擬考'], ['print', '紙本試卷']];
+  app.innerHTML = `
+  <section class="band shead ${id}"><div class="wrap">
+    <h1>${esc(s.name)}</h1>
+    <p class="mute">${esc(s.format || '')}・作答 ${s.minutes} 分鐘${/滿分/.test(s.format || '') ? '' : `・滿分 ${totalOf(s)} 分`}</p>
+    ${s.fit ? `<p class="fitline"><b>${s.fit.title}</b>${s.fit.groups ? '：' + s.fit.groups.join('、') : ''}</p>` : ''}
+    <nav class="tabs scroll">${tabs.map(([v, t]) => `<a href="#${id}${v ? '-' + v : ''}" class="${(view || '') === v ? 'on' : ''}">${t}</a>`).join('')}</nav>
+  </div></section><div class="tabline"></div>
+  <div id="view"></div>`;
+  const box = document.getElementById('view');
+  ({'': trends, notes, exam: examView, print: paper})[view || ''](s, box);
+}
+
+function trends(s, box) {
+  const max = Math.max(...(s.blueprint || []).map(b => b.count), 1);
+  box.innerHTML = `<section class="band"><div class="wrap grid2">
+    <div>
+      ${s.fit ? `<div class="fitbox"><h2>${s.fit.title}</h2><p>${s.fit.body}</p>${s.fit.groups ? `<div class="chips">${s.fit.groups.map(g => `<span>${g}</span>`).join('')}</div>` : ''}${s.fit.range ? `<p class="small"><b>範圍</b>　${s.fit.range}</p>` : ''}</div>` : ''}
+      <h2>近五年怎麼考</h2>${(s.trends || []).map(t => `<div class="trend"><b>${t.title}</b>${t.body}</div>`).join('')}
+      ${s.formatTable ? `<h2 style="margin-top:28px">題型與配分</h2><div class="scroll fmt">${s.formatTable}</div>` : ''}
+    </div>
+    <div>
+      <h2>單元出題量</h2><p class="mute small">一份試卷中各單元大約幾題</p>
+      <div class="bars">${(s.blueprint || []).map(b => `<div class="bar"><span>${b.topic}</span><span><i style="width:${b.count / max * 100}%"></i></span><span>${b.count}</span></div>`).join('')}</div>
+      <h2 style="margin-top:32px">級分對照（原始分數下限）</h2>
+      <div class="levels">${(s.scale || []).map(l => `<span>${l.g} 級 <em>≥ ${l.min}</em></span>`).join('')}</div>
+      <p class="small mute">${s.scaleNote || ''}</p>
+      ${s.scoring ? `<h3 style="margin-top:22px">計分規則</h3><ul class="small">${s.scoring.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}
+      <p style="margin-top:24px"><a class="btn" href="#${s.id}-notes">看重點整理</a> <a class="btn ghost" href="#${s.id}-exam">直接模擬考</a></p>
+    </div>
+  </div></section>
+  <section class="band" style="padding-top:0"><div class="wrap"><h3>資料來源</h3><ul class="small">${(s.sources || []).map(x => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a></li>`).join('')}</ul></div></section>`;
+}
+
+function notes(s, box) {
+  box.innerHTML = `<section class="band"><div class="wrap">
+    <div class="row noprint" style="margin-bottom:18px"><input id="nq" placeholder="搜尋單元" style="flex:1;min-width:200px"><button id="rand">隨機抽一張</button></div>
+    <div class="notes" id="notes">${(s.notes || []).map((n, i) => `<article class="note" id="n${i}" data-k="${esc(n.topic + (n.points || []).join(''))}">
+      <h3>${n.topic}</h3>
+      ${n.hook ? `<p class="hook">${n.hook}</p>` : ''}
+      ${n.fig ? `<figure class="nfig">${n.fig}${n.figcap ? `<figcaption>${n.figcap}</figcaption>` : ''}</figure>` : ''}
+      <ul>${(n.points || []).map(p => `<li>${p}</li>`).join('')}</ul>
+      ${n.mnemonic ? `<div class="mn"><small>口訣</small>${n.mnemonic}</div>` : ''}
+      ${n.trap ? `<div class="trap"><small>學測陷阱</small>${n.trap}</div>` : ''}
+      ${n.joke ? `<div class="joke"><small>老師碎碎念</small>${n.joke}</div>` : ''}
+    </article>`).join('')}</div></div></section>`;
+  const cards = [...box.querySelectorAll('.note')];
+  box.querySelector('#nq').addEventListener('input', e => { const q = e.target.value.trim(); cards.forEach(c => c.hidden = q && !c.dataset.k.includes(q)); });
+  box.querySelector('#rand').addEventListener('click', () => {
+    const vis = cards.filter(c => !c.hidden); if (!vis.length) return;
+    const c = vis[Math.floor(Math.random() * vis.length)];
+    cards.forEach(x => x.classList.remove('flash')); c.classList.add('flash');
+    c.scrollIntoView({behavior:'smooth', block:'start'});
+  });
+}
+
+/* ---------- exam ---------- */
+function countTypes(qs) {
+  const c = {}; qs.forEach(q => c[typ(q)] = (c[typ(q)] || 0) + 1);
+  return Object.entries(TYPE).filter(([k]) => c[k]).map(([k, n]) => `${k === 'open' ? '混合／非選作答' : n} ${c[k]} 題`).join('、');
+}
+function examView(s, box) {
+  const list = exams(s.id);
+  const pick = Math.min(state._pick?.[s.id] ?? 0, list.length - 1);
+  const ex = list[pick];
+  const st = exState(ex.key);
+  const chooser = list.length > 1 ? `<div class="row noprint" style="margin-bottom:16px">${list.map((e, i) => `<button class="${i === pick ? '' : 'ghost'}" data-pick="${i}">${e.title}</button>`).join('')}</div>` : '';
+  const has = t => ex.qs.some(q => typ(q) === t);
+  if (!st.end && !st.done) {
+    box.innerHTML = `<section class="band"><div class="wrap startbox">${chooser}
+      <h2>${s.name}・${ex.title}</h2>
+      ${ex.set.scope ? `<p class="mute">範圍：${ex.set.scope}</p>` : ''}
+      <p>${countTypes(ex.qs)}，滿分 ${totalOf({questions:ex.qs})} 分，作答時間 ${ex.minutes} 分鐘。</p>
+      <ul class="rules">
+        ${has('single') ? '<li><b>單選題</b>：點選項就像塗答題卷，再點別的選項可以改。</li>' : ''}
+        ${has('multi') ? '<li><b>多選題</b>：可以選好幾個，再點一次取消。照大考中心規則部分給分：每題 n 個選項，答錯 k 個選項得 (n − 2k)/n 的分數，低於零以零分計；完全沒作答也是零分。</li>' : ''}
+        ${has('fill') ? '<li><b>選填題</b>：在框內輸入答案（負號打 -，分數打 3/4 並化為最簡）。每格都對才得分，沒有部分分數。</li>' : ''}
+        ${has('open') ? '<li><b>混合題／非選擇題</b>：寫在框裡。交卷後對照評分原則與參考答案自己給分，系統再算總分。</li>' : ''}
+        <li>右邊（手機在最下面）是答題卡，可以看哪些還沒寫、點號碼跳過去。時間到會自動交卷。</li>
+        <li>交卷後換算「約略級分」，依近年級分對照表估計，<b>僅供參考</b>。</li>
+      </ul>
+      <div class="row"><button id="go">開始限時作答</button><button id="free" class="ghost">練習模式（不計時）</button></div>
+    </div></section>`;
+    bindPick(box, s);
+    const start = timed => { st.timed = timed; st.end = timed ? Date.now() + ex.minutes * 6e4 : -1; st.ans = {}; st.open = {}; st.oscore = {}; save(); examView(s, box); };
+    box.querySelector('#go').onclick = () => start(true);
+    box.querySelector('#free').onclick = () => start(false);
+    return;
+  }
+  const done = st.done;
+  const g = done ? grade(ex) : null;
+  let html = '', lastP = null, lastS = null;
+  ex.qs.forEach((q, i) => {
+    if (q.section && q.section !== lastS) { html += `<h3 class="secthead">${q.section}</h3>${q.sectionNote ? `<p class="small mute sectnote">${q.sectionNote}</p>` : ''}`; lastS = q.section; }
+    if (q.passage && q.passage !== lastP && ex.passages[q.passage]) {
+      const p = ex.passages[q.passage];
+      html += `<div class="passage"><h4>${p.title || '閱讀下文，回答問題'}</h4>${p.html || ''}</div>`;
+    }
+    lastP = q.passage || null;
+    html += qHTML(q, i, st, done);
+  });
+  const sheetCls = (q, i) => {
+    if (!done) return answered(q, i, st) ? 'done' : '';
+    const sc = scoreQ(q, i, st);
+    if (sc == null) return 'self';
+    return sc >= pts(q) ? 'good' : sc > 0 ? 'part' : 'bad';
+  };
+  box.innerHTML = `${done ? '' : `<div class="exambar"><span class="timer" id="timer">${st.timed ? '' : '練習模式'}</span><span class="prog"><i id="prog"></i></span><span id="cnt" class="small mute"></span><button id="submit">交卷</button></div>`}
+  <section class="band"><div class="wrap">${chooser}${done ? resultHTML(ex, g, s) : ''}
+    <div class="examlayout"><div id="qs">${html}</div>
+    <aside class="sheet" id="sheet"><div class="row sheethead"><h4>答題卡</h4><button class="ghost sheetclose" id="sheetClose" aria-label="關閉答題卡">關閉</button></div><div class="sheetgrid">${ex.qs.map((q, i) => `<button data-jump="${i}" class="${sheetCls(q, i)} t-${typ(q)}" aria-label="第 ${i + 1} 題（${TYPE[typ(q)]}）">${i + 1}</button>`).join('')}</div>
+    <p class="small mute" style="margin:8px 0 0">${done ? '綠：全對　黃：部分給分　紅：0 分　藍：待自評' : '虛線框：多選　圓框：選填　粗框：非選'}</p>
+    ${done ? `<button class="ghost" id="redo" style="width:100%;margin-top:8px">重新作答</button>` : ''}</aside></div>
+  </div></section><button class="fab" id="sheetBtn">答題卡</button>`;
+  bindPick(box, s);
+  box.querySelector('#sheetBtn').onclick = () => box.querySelector('#sheet').classList.toggle('open');
+  const update = () => {
+    const n = ex.qs.filter((q, i) => answered(q, i, st)).length;
+    const p = box.querySelector('#prog'); if (p) p.style.width = n / ex.qs.length * 100 + '%';
+    const c = box.querySelector('#cnt'); if (c) c.textContent = `已作答 ${n}/${ex.qs.length}`;
+  };
+  const mark = i => { if (done) return; const b = box.querySelector(`[data-jump="${i}"]`); if (b) b.classList.toggle('done', answered(ex.qs[i], i, st)); update(); };
+  update();
+  const qs = box.querySelector('#qs');
+  qs.addEventListener('click', e => {
+    const b = e.target.closest('.opt');
+    if (!b || done) return;
+    const i = +b.dataset.q, k = +b.dataset.k, q = ex.qs[i];
+    if (typ(q) === 'multi') {
+      const a = Array.isArray(st.ans[i]) ? st.ans[i] : [];
+      st.ans[i] = a.includes(k) ? a.filter(x => x !== k) : [...a, k].sort((x, y) => x - y);
+      b.classList.toggle('sel', st.ans[i].includes(k));
+      b.setAttribute('aria-pressed', st.ans[i].includes(k));
+    } else {
+      st.ans[i] = k;
+      b.parentElement.querySelectorAll('.opt').forEach(o => { o.classList.toggle('sel', o === b); o.setAttribute('aria-pressed', o === b); });
+    }
+    save(); mark(i);
+  });
+  qs.addEventListener('input', e => {
+    const t = e.target;
+    if (t.dataset.o != null) { st.open[t.dataset.o] = t.value; save(); mark(+t.dataset.o); const c = box.querySelector('#wc' + t.dataset.o); if (c) c.textContent = `${t.value.replace(/\s/g, '').length} 字`; }
+    if (t.dataset.f != null) { const i = +t.dataset.f; (st.ans[i] = Array.isArray(st.ans[i]) ? st.ans[i] : [])[+t.dataset.b] = t.value; save(); mark(i); }
+  });
+  qs.addEventListener('change', e => {
+    if (e.target.dataset.os != null) { st.oscore[e.target.dataset.os] = +e.target.value; save(); const y = scrollY; examView(s, box); scrollTo(0, y); }
+  });
+  box.querySelector('.sheet').addEventListener('click', e => {
+    const j = e.target.closest('[data-jump]'); if (j) { box.querySelector('#sheet').classList.remove('open'); document.getElementById('q' + j.dataset.jump).scrollIntoView({behavior:'smooth'}); }
+    if (e.target.id === 'sheetClose') box.querySelector('#sheet').classList.remove('open');
+  });
+  const finish = () => { st.done = true; clearInterval(timerId); save(); examView(s, box); scrollTo(0, 0); };
+  const sub = box.querySelector('#submit');
+  if (sub) sub.onclick = () => {
+    const left = ex.qs.filter((q, i) => !answered(q, i, st)).length;
+    ask(left ? `還有 ${left} 題沒作答，確定要交卷嗎？` : '全部都作答了，確定交卷？', finish);
+  };
+  const redo = box.querySelector('#redo');
+  if (redo) redo.onclick = () => ask('要清除這份的作答紀錄、重新開始嗎？', () => { state[ex.key] = {ans:{}, open:{}, oscore:{}, end:null, done:false, timed:true}; save(); examView(s, box); });
+  box.querySelectorAll('[data-wrongonly]').forEach(b => b.onclick = () => {
+    const on = b.dataset.wrongonly === '1';
+    box.querySelectorAll('#qs .q[data-ok="1"]').forEach(q => q.hidden = on);
+    box.querySelectorAll('#qs .passage, #qs .secthead, #qs .sectnote').forEach(p => p.hidden = on);
+  });
+  clearInterval(timerId);
+  if (!done && st.timed) {
+    const tick = () => {
+      const left = Math.max(0, st.end - Date.now());
+      const t = document.getElementById('timer'); if (!t) { clearInterval(timerId); return; }
+      t.textContent = `${String(Math.floor(left / 6e4)).padStart(2, '0')}:${String(Math.floor(left / 1e3) % 60).padStart(2, '0')}`;
+      t.classList.toggle('low', left < 5 * 6e4);
+      if (!left) finish();
+    };
+    tick(); timerId = setInterval(tick, 1000);
+  }
+}
+
+function bindPick(box, s) {
+  box.querySelectorAll('[data-pick]').forEach(b => b.onclick = () => { (state._pick ||= {})[s.id] = +b.dataset.pick; save(); clearInterval(timerId); examView(s, box); });
+}
+
+const ansText = q => {
+  switch (typ(q)) {
+    case 'multi': return q.answer.map(k => `(${L[k]})`).join('');
+    case 'fill': return q.answer.map(a => String(a).split('|')[0]).join('；');
+    case 'open': return '見參考答案';
+    default: return `(${L[q.answer]})`;
+  }
+};
+const yourText = (q, i, st) => {
+  const a = st.ans[i];
+  switch (typ(q)) {
+    case 'multi': return Array.isArray(a) && a.length ? a.map(k => `(${L[k]})`).join('') : '沒作答';
+    case 'fill': return Array.isArray(a) && a.some(x => norm(x)) ? q.answer.map((_, j) => esc(a[j] || '空白')).join('；') : '沒作答';
+    default: return a == null ? '沒作答' : `(${L[a]})`;
+  }
+};
+
+function qHTML(q, i, st, done) {
+  const t = typ(q), a = st.ans[i], P = pts(q);
+  const sc = done ? scoreQ(q, i, st) : null;
+  const tag = `<span class="qt t-${t}">${TYPE[t]}・${P} 分</span>`;
+  let body = '';
+  if (t === 'single' || t === 'multi') {
+    const right = t === 'multi' ? q.answer : [q.answer];
+    const sel = k => t === 'multi' ? Array.isArray(a) && a.includes(k) : a === k;
+    body = `<div class="opts ${q.options.length > 5 ? 'compact' : ''} ${t === 'multi' ? 'multi' : ''}" role="group">${q.options.map((o, k) => {
+      const cls = [sel(k) ? 'sel' : '', done && right.includes(k) ? 'right' : '', done && sel(k) && !right.includes(k) ? 'wrong' : ''].join(' ');
+      return `<button class="opt ${cls}" data-q="${i}" data-k="${k}" aria-pressed="${sel(k)}" ${done ? 'tabindex="-1"' : ''}><span class="bub">${L[k]}</span><span>${o}</span></button>`;
+    }).join('')}</div>`;
+  } else if (t === 'fill') {
+    const labels = q.blanks || q.answer.map((_, j) => q.answer.length > 1 ? `第 ${j + 1} 格` : '答');
+    body = `<div class="fills">${q.answer.map((_, j) => `<label class="fill"><span>${labels[j]}</span><input id="f-${i}-${j}" data-f="${i}" data-b="${j}" autocomplete="off" value="${esc(Array.isArray(a) ? a[j] || '' : '')}" ${done ? 'readonly' : ''} placeholder="例如 -3/4"></label>`).join('')}${q.unit ? `<span class="mute">${q.unit}</span>` : ''}</div>`;
+  } else {
+    body = `${q.tips ? `<details class="tips"><summary>下筆前想一想</summary><ul>${q.tips.map(x => `<li>${x}</li>`).join('')}</ul></details>` : ''}
+      <div class="wrow"><span class="small mute">${q.essay ? '稿紙' : '作答區'}${q.limit ? `（${q.limit}）` : ''}</span><span class="small mute" id="wc${i}">${(st.open[i] || '').replace(/\s/g, '').length} 字</span></div>
+      <textarea class="${q.essay ? 'essay' : ''}" id="open-${i}" data-o="${i}" ${done ? 'readonly' : ''} placeholder="${q.essay ? '在稿紙上寫作，會自動存在這台裝置。' : '寫下答案與理由'}">${esc(st.open[i] || '')}</textarea>`;
+  }
+  let exp = '';
+  if (done) {
+    if (t === 'open') {
+      const steps = []; for (let v = 0; v <= P + 1e-9; v += (q.step || 1)) steps.push(r2(v));
+      exp = `<div class="explain"><b class="tag">評分原則</b><ul>${(q.rubric || []).map(r => `<li>${r}</li>`).join('')}</ul><b class="tag">參考答案</b><div>${q.sample || ''}</div>${q.explain ? `<div style="margin-top:8px">${q.explain}</div>` : ''}
+        <p class="row selfscore">我給自己：<select data-os="${i}" id="os-${i}" aria-label="第 ${i + 1} 題自評分數"><option value="" ${sc == null ? 'selected' : ''} disabled>請選</option>${steps.map(v => `<option value="${v}" ${sc === v ? 'selected' : ''}>${v}</option>`).join('')}</select> / ${P} 分</p></div>`;
+    } else {
+      const label = sc >= P ? '答對了' : !answered(q, i, st) ? '沒作答' : sc > 0 ? `部分給分 ${sc} 分` : '0 分';
+      exp = `<div class="explain"><b class="tag">${label}・你答 ${yourText(q, i, st)}・正解 ${ansText(q)}</b>　<span class="small mute">${q.topic || ''}・${q.level || ''}</span><div>${q.explain || ''}</div></div>`;
+    }
+  }
+  const ok = done && sc != null && sc >= P;
+  return `<div class="q t-${t}" id="q${i}" data-ok="${ok ? 1 : 0}">
+    <div class="stem"><span class="no">${i + 1}.</span><div>${tag}${q.stem || ''}</div></div>
+    ${q.fig ? `<div class="fig">${q.fig}</div>` : ''}
+    ${body}${exp}
+  </div>`;
+}
+
+function resultHTML(ex, g, s) {
+  const per = Object.entries(g.per).map(([t, [r, n]]) => ({t, r:r2(r), n:r2(n), p:n ? r / n : 0})).sort((a, b) => a.p - b.p);
+  const weak = per.filter(x => x.p < 0.7).slice(0, 3).map(x => x.t);
+  return `<h2>成績單</h2>
+  <div class="score">
+    <div><small>約略級分（僅供參考）</small><b>${g.level}</b><small>${g.pending ? `還有 ${g.pending} 題非選沒自評，自評後會更新` : '依近年級分對照表估計'}</small></div>
+    <div><small>原始分數</small><b>${g.raw}</b><small>滿分 ${g.max}・選擇（填）全對 ${g.right}/${g.auto} 題</small></div>
+    <div><small>先補這裡</small><p style="font-size:18px;font-weight:700;margin:.3em 0 0">${weak.length ? weak.join('、') : '各單元都在七成以上，保持！'}</p></div>
+  </div>
+  <p class="small mute">級分換算：${s.scaleNote || '依近年級分對照表估算'}　實際級分由當年度考生表現決定，這裡僅供參考。</p>
+  <h3>各單元得分率</h3>
+  <div class="bars" style="margin-bottom:24px">${per.map(x => `<div class="bar"><span>${x.t}</span><span><i style="width:${Math.max(x.p * 100, 2)}%;${x.p < 0.7 ? '' : 'background:var(--ok)'}"></i></span><span>${x.r}/${x.n}</span></div>`).join('')}</div>
+  <div class="row noprint" style="margin-bottom:10px"><button data-wrongonly="1">只看沒拿滿分的題目</button><button class="ghost" data-wrongonly="0">看全部詳解</button></div>`;
+}
+
+/* ---------- paper ---------- */
+function paper(s, box) {
+  const all = exams(s.id);
+  const si = Math.min(state._paper?.[s.id] ?? 0, all.length - 1);
+  const ex = all[si];
+  const pchooser = all.length > 1 ? `<div class="row noprint" style="margin-bottom:16px">${all.map((x, i) => `<button class="${i === si ? '' : 'ghost'}" data-pp="${i}">${x.title}</button>`).join('')}</div>` : '';
+  let body = `<h2>${s.name}・${ex.title}<span class="mute small">　作答時間 ${ex.minutes} 分鐘・滿分 ${totalOf({questions:ex.qs})} 分</span></h2>`;
+  let lastP = null, lastS = null;
+  ex.qs.forEach((q, i) => {
+    const t = typ(q);
+    if (q.section && q.section !== lastS) { body += `<h3 class="psect">${q.section}</h3>${q.sectionNote ? `<p class="small">${q.sectionNote}</p>` : ''}`; lastS = q.section; }
+    if (q.passage && q.passage !== lastP && ex.passages[q.passage]) { const p = ex.passages[q.passage]; body += `<div class="passage"><h4>${p.title || ''}</h4>${p.html || ''}</div>`; }
+    lastP = q.passage || null;
+    let b = '';
+    if (t === 'single' || t === 'multi') b = `<div class="opts ${q.options.length > 5 ? 'compact' : ''}">${q.options.map((o, k) => `<div class="opt"><span class="bub">${L[k]}</span><span>${o}</span></div>`).join('')}</div>`;
+    else if (t === 'fill') b = `<div class="fills">${q.answer.map((_, j) => `<span class="pbox">${(q.blanks || [])[j] || ''}　＿＿＿＿＿＿</span>`).join('')}</div>`;
+    else b = q.essay ? '<div class="lines tall"></div>' : '<div class="lines"></div>';
+    body += `<div class="q"><div class="stem"><span class="no">${i + 1}.</span><div><span class="qt t-${t}">${TYPE[t]}・${pts(q)} 分</span>${q.stem || ''}</div></div>${q.fig ? `<div class="fig">${q.fig}</div>` : ''}${b}</div>`;
+  });
+  let ans = `<div class="ans">${ex.qs.map((q, i) => typ(q) === 'open' ? '' : `<p><b>${i + 1}. ${ansText(q)}</b> <span class="small">${q.explain || ''}</span></p>`).join('')}</div>`;
+  ex.qs.forEach((q, i) => { if (typ(q) === 'open') ans += `<h3>第 ${i + 1} 題 參考答案與評分原則</h3><div>${q.sample || ''}</div><ul>${(q.rubric || []).map(r => `<li>${r}</li>`).join('')}</ul>`; });
+  box.innerHTML = `<section class="band"><div class="wrap paper">${pchooser}
+    <div class="noprint row" style="margin-bottom:18px"><button id="pr">列印試卷</button><label class="row"><input type="checkbox" id="withAns" style="width:22px;height:22px"> 一起印答案與詳解</label></div>
+    <p class="noprint small mute">如果按了沒反應：在 Claude 網頁裡列印可能被擋，請改用網站版開啟再列印。</p>
+    ${body}
+    <section id="ansbox" class="pagebreak" hidden><h2>答案與詳解</h2>${ans}</section>
+  </div></section>`;
+  const cb = box.querySelector('#withAns');
+  cb.onchange = () => box.querySelector('#ansbox').hidden = !cb.checked;
+  box.querySelector('#pr').onclick = () => { try { window.print(); } catch (e) {} };
+  box.querySelectorAll('[data-pp]').forEach(b => b.onclick = () => { (state._paper ||= {})[s.id] = +b.dataset.pp; save(); paper(s, box); });
+}
+
+/* ---------- modal ---------- */
+function ask(text, yes) {
+  const m = document.getElementById('modal');
+  document.getElementById('modalText').textContent = text;
+  m.hidden = false;
+  document.getElementById('modalYes').onclick = () => { m.hidden = true; yes(); };
+  document.getElementById('modalNo').onclick = () => { m.hidden = true; };
+  document.getElementById('modalYes').focus();
+}
+
+/* ---------- router ---------- */
+function route() {
+  clearInterval(timerId);
+  const h = (location.hash || '#home').slice(1);
+  const [id, view] = h.split('-');
+  document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + (ORDER.includes(id) ? id : 'home')));
+  if (ORDER.includes(id)) subject(id, ['notes', 'exam', 'print'].includes(view) ? view : '');
+  else home();
+  scrollTo(0, 0);
+}
+
+const topEl = document.querySelector('.top');
+const setTop = () => document.documentElement.style.setProperty('--toph', topEl.offsetHeight + 'px');
+if (window.ResizeObserver) new ResizeObserver(setTop).observe(topEl); else setTop();
+
+function start(data) {
+  state = Object.keys(data || {}).length ? data : load();
+  window.claude?.hot?.snapshot?.(() => state);
+  addEventListener('hashchange', route);
+  route();
+}
+window.GSAT = {scoreQ, grade, exams, norm};
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
