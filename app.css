@@ -575,3 +575,5 @@ body[data-s] #app :is(.fig,.passage,.nfig,.stem,.explain) svg{--red:light-dark(#
 @media(max-width:600px){.gsum{grid-template-columns:repeat(3,minmax(0,1fr))}}
 :root{--bad:light-dark(#c62f2f,#ff8a80);--badbg:light-dark(#fde6e6,#4a2323)}.gnow b i{font-style:normal;font-size:18px}
 .gl1>span,.gl2>span:not(.small){display:inline-block;white-space:nowrap}.gmsg a{white-space:nowrap}
+.pst{margin-left:8px;font-size:13px;font-weight:700;opacity:.8}
+@media print{.passage svg rect[style="fill:var(--paper)"]{fill:#fff!important}}

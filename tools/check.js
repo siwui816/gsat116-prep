@@ -1,10 +1,12 @@
-// 用法：node tools/check.js data/matha.js
+// 用法：node tools/check.js data/matha.js（第二回：data/matha2.js，會自動和第一回比對結構）
 const fs = require('fs'), vm = require('vm');
 const file = process.argv[2];
 const ctx = { window: {} }; vm.createContext(ctx);
 try { vm.runInContext(fs.readFileSync(file, 'utf8'), ctx, { filename: file }); }
 catch (e) { console.error('語法錯誤：', e.message); process.exit(1); }
-const subs = ctx.window.SUBJECTS || {}; const s = Object.values(subs)[0];
+const set = (ctx.window.SETS || [])[0]; let base = null;
+if (set) { vm.runInContext(fs.readFileSync(require('path').join(__dirname, '../data', set.subject + '.js'), 'utf8'), ctx); base = ctx.window.SUBJECTS[set.subject]; }
+const subs = ctx.window.SUBJECTS || {}; const s = set ? {...base, notes: [], name: base.name + '・' + set.title, passages: set.passages, questions: set.questions} : Object.values(subs)[0];
 if (!s) { console.error('找不到 window.SUBJECTS'); process.exit(1); }
 const err = [], warn = [];
 const L = 'ABCDEFGHIJ';
@@ -39,6 +41,21 @@ qs.forEach((q, i) => {
     if (!q.sample) err.push(`第 ${n} 題 open 沒有 sample`);
   } else err.push(`第 ${n} 題 type 不認得：${t}`);
 });
+if (base) {
+  const A = base.questions;
+  if (A.length !== qs.length) err.push(`題數 ${qs.length} 和第一回 ${A.length} 不同`);
+  const g = (arr, i) => arr[i].passage ? arr.findIndex(q => q.passage === arr[i].passage) : -1, lv = a => a.reduce((o, q) => (o[q.level] = (o[q.level] || 0) + 1, o), {}), tp = new Set(A.map(q => q.topic));
+  qs.forEach((q, i) => { const b = A[i]; if (!b) return;
+    if ((q.type || 'single') !== (b.type || 'single') || q.points !== b.points) err.push(`第 ${i + 1} 題題型或配分和第一回不同`);
+    if ((q.section || '') !== (b.section || '')) err.push(`第 ${i + 1} 題 section 和第一回不同`);
+    if (g(qs, i) !== g(A, i)) warn.push(`第 ${i + 1} 題題組切法和第一回不同`);
+    if (!tp.has(q.topic)) warn.push(`第 ${i + 1} 題 topic「${q.topic}」第一回沒有`);
+    if ((q.options || []).length !== (b.options || []).length) warn.push(`第 ${i + 1} 題選項數和第一回不同`);
+    if (A.some(x => x.stem === q.stem)) err.push(`第 ${i + 1} 題題幹和第一回相同`); });
+  Object.keys(s.passages || {}).forEach(k => { if (!qs.some(q => q.passage === k)) warn.push(`題組 ${k} 沒有題目使用`); });
+  console.log('難度：第一回', JSON.stringify(lv(A)), '本回', JSON.stringify(lv(qs)));
+}
+const txt = JSON.stringify([s.passages, qs]); const tm = txt.match(/.{0,8}(今年|去年|前年|明年|最近幾年|近年來|現任).{0,8}/g); if (base && tm) warn.push('會過期的說法：' + tm.slice(0, 6).join('／'));
 const scale = s.scale || [];
 for (let i = 1; i < scale.length; i++) if (!(scale[i].min < scale[i - 1].min)) err.push('scale 沒有由高到低遞減');
 if (scale.length && scale[scale.length - 1].min !== 0) err.push('scale 最後一項 min 不是 0');

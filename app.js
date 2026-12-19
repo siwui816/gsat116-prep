@@ -125,6 +125,8 @@ function backfill() { ORDER.forEach(id => exams(id).forEach(ex => { const st = s
 const histOf = id => (state._hist || []).filter(x => x.id === id).sort((a, b) => a.t - b.t || a.h - b.h).map((x, i) => ({...x, no: i + 1}));
 const pct = x => x.v / x.m * 100;
 const exOf = x => exams(x.id).find(e => e.key === x.k);
+/* 曲線下面標這一點是第幾回：一、二… */
+const roundNo = x => ((exOf(x)?.title || '').match(/第(.+)回/) || [])[1] || '';
 const paperName = x => (exOf(x)?.title || '模擬卷') + (x.w ? '（重寫）' : '');
 const md = t => { const d = new Date(t); return `${d.getMonth() + 1}/${d.getDate()}`; };
 const dt = t => { const d = new Date(t); return `${d.getFullYear()}/${d.getMonth() + 1}/${d.getDate()} ${two(d.getHours())}:${two(d.getMinutes())}`; };
@@ -156,7 +158,7 @@ function scoreChart(id, every) {
   const all = every.filter(x => x.v != null);
   if (!all.length) return '<p class="mute gempty">寫完還沒給分。到卷子裡對照評分原則幫自己給分，這裡就會出現曲線。</p>';
   const list = all.slice(-CHARTMAX), n = list.length, max = list[n - 1].m, unit = max <= 50 ? 10 : max <= 100 ? 20 : max <= 130 ? 25 : 30;
-  const W = 340, H = 200, l = 34, rt = 38, tp = 22, b = 42;
+  const W = 340, H = 218, l = 34, rt = 38, tp = 22, b = 60;
   const X = i => n === 1 ? (l + W - rt) / 2 : l + 14 + i * (W - l - rt - 28) / (n - 1), Y = p => tp + (100 - p) * (H - tp - b) / 100;
   const P = list.map((x, i) => [X(i), Y(pct(x))]), step = n > 1 ? P[1][0] - P[0][0] : W - l - rt;
   const lab = i => `<text class="cv" x="${P[i][0] - (n > 1 && i === n - 1 ? Math.max(0, String(list[i].v).length - 3) * 6 : 0)}" y="${P[i][1] - 10 > 12 ? P[i][1] - 10 : P[i][1] + 20}" text-anchor="middle">${list[i].v}</text>`;
@@ -172,6 +174,7 @@ function scoreChart(id, every) {
     ${list.map((x, i) => `<circle class="pt ${x.p ? 'pend' : ''}" cx="${P[i][0]}" cy="${P[i][1]}" r="5"/>`).join('')}
     ${n > 1 ? lab(0) : ''}${lab(n - 1)}
     ${ticks.map(i => `<text class="ax" x="${P[i][0]}" y="${H - b + 18}" text-anchor="middle">${md(list[i].t)}</text>`).join('')}
+    <text class="ax" x="${l - 7}" y="${H - b + 36}" text-anchor="end">回</text>${list.map((x, i) => `<text class="ax rd" x="${P[i][0]}" y="${H - b + 36}" text-anchor="middle">${roundNo(x)}</text>`).join('')}
     <text class="ax" x="${(l + W - rt) / 2}" y="${H - 4}" text-anchor="middle">考試日期（左邊較早，右邊較新）</text>
     ${list.map((x, i) => { const d = `${dt(x.t)}\n${paperName(x)}`; return `<rect class="hit" x="${P[i][0] - step / 2}" y="${tp - 10}" width="${step}" height="${H - tp - b + 34}" tabindex="0" role="img" data-x="${P[i][0] / W * 100}" data-y="${P[i][1] / H * 100}" data-v="${vText(x)}・${gText(x)}" data-d="${esc(d)}" aria-label="第 ${x.no} 次，${esc(d)}，${vText(x)}，${gText(x)}"/>`; }).join('')}
   </svg><div class="tip" hidden><b></b><span></span></div></div>`;
@@ -303,6 +306,8 @@ function wrongItems() {
   }));
   return out;
 }
+/* 這份卷目前的狀態，寫在選回的按鈕上 */
+const paperState = ex => { const st = state[ex.key]; return !st ? '' : st.done ? '已交卷' : st.end ? '作答中' : ''; };
 /* 跳到某一科的某一份卷 */
 function goExam(id, i) { (state._pick ||= {})[id] = i; save(); if (location.hash === `#${id}-exam`) route(); else location.hash = `#${id}-exam`; }
 function bindGo(root) {
@@ -334,7 +339,7 @@ function home() {
 
   const cards = ORDER.map(id => {
     const s = subjStats(id);
-    const status = s.prog && !s.done ? '進行中' : s.done ? `${s.done} / ${s.total} 份${s.best != null ? `・約 ${s.best} 級分` : ''}` : '還沒開始';
+    const status = `${s.done} / ${s.total} 份${s.best != null ? `・約 ${s.best} 級` : s.prog ? '・作答中' : s.done ? '' : '・還沒開始'}`;
     return `<a class="scard" data-s="${id}" href="#${id}"><b>${NAMES[id]}</b><small>${status}</small><span class="pbar"><i style="width:${s.done / Math.max(1, s.total) * 100}%"></i></span></a>`;
   }).join('');
 
@@ -351,10 +356,10 @@ function home() {
   ];
   const tick = ok => `<span class="tk ${ok ? 'ok' : ''}" aria-hidden="true">${ok ? '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>' : ''}</span>`;
 
-  const more = ORDER.filter(id => exams(id).length > 1);
+  const more = ORDER.filter(id => exams(id).slice(1).some(ex => !state[ex.key]?.done));
   const strip = more.length ? `<div class="strip">
       <b>更多練習卷</b>
-      <span class="chips">${more.map(id => exams(id).slice(1).map((ex, k) => `<a data-s="${id}" href="#${id}-exam" data-go="${id}:${k + 1}">${NAMES[id]}・${esc(ex.title)}</a>`).join('')).join('')}</span></div>` : '';
+      <span class="chips">${more.map(id => exams(id).slice(1).map((ex, k) => state[ex.key]?.done ? '' : `<a data-s="${id}" href="#${id}-exam" data-go="${id}:${k + 1}">${NAMES[id]}・${esc(ex.title)}</a>`).join('')).join('')}</span></div>` : '';
 
   app.innerHTML = `
   <section class="band dash"><div class="wrap">
@@ -730,7 +735,7 @@ function examView(s, box) {
   const pick = Math.min(state._pick?.[s.id] ?? 0, list.length - 1);
   const ex = list[pick];
   const st = exState(ex.key);
-  const chooser = list.length > 1 ? `<div class="row noprint" style="margin-bottom:16px">${list.map((e, i) => `<button class="${i === pick ? '' : 'ghost'}" data-pick="${i}">${e.title}</button>`).join('')}</div>` : '';
+  const chooser = list.length > 1 ? `<div class="row noprint" style="margin-bottom:16px">${list.map((e, i) => `<button class="${i === pick ? '' : 'ghost'}" data-pick="${i}" aria-pressed="${i === pick}">${e.title}${paperState(e) ? `<small class="pst">${paperState(e)}</small>` : ''}</button>`).join('')}</div>` : '';
   const has = t => ex.qs.some(q => typ(q) === t);
   if (!st.end && !st.done) {
     box.innerHTML = `<section class="band"><div class="wrap startbox">${chooser}
@@ -1047,6 +1052,7 @@ function glue(s) {
     .replace(/([=<>≤≥≈+−×÷]) (?=[−\d(√A-Za-z|])/g, '$1\u00a0')
     .replace(/([−/＋－×])(?=[(√\d]|$)/g, '$1\u2060')
     .replace(/([\d⁰¹²³⁴-⁹]) (?=(?:%|℃|°C|mm|cm|km|m|s|g|kg|mL|L|M|Hz|J|kJ|W|MW|V|eV|A|N|mol)(?![A-Za-z])|[\u4e00-\u9fff])/g, '$1\u00a0')
+    .replace(/\b(sin|cos|tan|log)([²³]?) (?=[\dθαβγxπ√|(])/g, '$1$2\u00a0')
     .replace(/= (?=[_＿])/g, '=\u00a0')
     .replace(/(\d)([–～：])(?=\d)/g, '$1\u2060$2\u2060')
     .replace(/[A-Za-z\d.,%()＋－×÷＝]{3,14}/g, m => /[＋－＝]/.test(m) ? m.replace(/[＋－×÷＝]/g, '\u2060$&\u2060') : m)
