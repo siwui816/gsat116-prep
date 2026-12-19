@@ -242,7 +242,7 @@
     {
       topic: "混合題簡答作答術：短短幾十字的生存法則",
       hook: "混合題 20 分的非選，是學測國綜最貴的格子，一個格子比你的手搖飲還貴。",
-      fig: "<svg viewBox='0 0 340 210' width='340' role='img' aria-label='簡答題作答四步驟與字數格'><g font-size='13'><rect x='6' y='8' width='160' height='36' rx='8' style='fill:var(--bluesoft);stroke:var(--blue)'/><text x='86' y='31' text-anchor='middle' style='fill:var(--ink)'>1 圈動詞：說明／抄錄</text><rect x='174' y='8' width='160' height='36' rx='8' style='fill:var(--greensoft);stroke:var(--green)'/><text x='254' y='31' text-anchor='middle' style='fill:var(--ink)'>2 找原文證據</text><rect x='6' y='52' width='160' height='36' rx='8' style='fill:var(--yellowsoft);stroke:var(--yellow)'/><text x='86' y='75' text-anchor='middle' style='fill:var(--ink)'>3 關鍵詞放最前面</text><rect x='174' y='52' width='160' height='36' rx='8' style='fill:var(--redsoft);stroke:var(--red)'/><text x='254' y='75' text-anchor='middle' style='fill:var(--ink)'>4 數字數、查錯字</text></g><g style='fill:var(--paper);stroke:var(--line);stroke-width:1'><rect x='20' y='110' width='30' height='30'/><rect x='50' y='110' width='30' height='30'/><rect x='80' y='110' width='30' height='30'/><rect x='110' y='110' width='30' height='30'/><rect x='140' y='110' width='30' height='30'/><rect x='170' y='110' width='30' height='30'/><rect x='200' y='110' width='30' height='30'/><rect x='230' y='110' width='30' height='30'/><rect x='260' y='110' width='30' height='30'/><rect x='290' y='110' width='30' height='30'/></g><g font-size='17' text-anchor='middle' style='fill:var(--ink)'><text x='35' y='132'>兩</text><text x='65' y='132'>板</text><text x='95' y='132'>輪</text><text x='125' y='132'>替</text><text x='155' y='132'>，</text><text x='185' y='132'>排</text><text x='215' y='132'>印</text><text x='245' y='132'>同</text><text x='275' y='132'>時</text><text x='305' y='132'>。</text></g><text x='170' y='166' font-size='12' text-anchor='middle' style='fill:var(--mute)'>標點也算一格；關鍵詞「兩板輪替」先寫，老師一眼看到</text><text x='170' y='190' font-size='12' text-anchor='middle' style='fill:var(--red)'>超過字數限制，寫得再好也可能被扣分</text></svg>",
+      fig: "<svg viewBox='0 0 340 210' width='340' role='img' aria-label='簡答題作答四步驟與字數格'><g font-size='13'><rect x='6' y='8' width='160' height='36' rx='8' style='fill:var(--bluesoft);stroke:var(--blue)'/><text x='86' y='31' text-anchor='middle' style='fill:var(--ink)'>1 圈動詞：說明／抄錄</text><rect x='174' y='8' width='160' height='36' rx='8' style='fill:var(--greensoft);stroke:var(--green)'/><text x='254' y='31' text-anchor='middle' style='fill:var(--ink)'>2 找原文證據</text><rect x='6' y='52' width='160' height='36' rx='8' style='fill:var(--yellowsoft);stroke:var(--yellow)'/><text x='86' y='75' text-anchor='middle' style='fill:var(--ink)'>3 關鍵詞放最前面</text><rect x='174' y='52' width='160' height='36' rx='8' style='fill:var(--redsoft);stroke:var(--red)'/><text x='254' y='75' text-anchor='middle' style='fill:var(--ink)'>4 數字數、查錯字</text></g><g style='fill:var(--paper);stroke:var(--line);stroke-width:1'><rect x='20' y='110' width='30' height='30'/><rect x='50' y='110' width='30' height='30'/><rect x='80' y='110' width='30' height='30'/><rect x='110' y='110' width='30' height='30'/><rect x='140' y='110' width='30' height='30'/><rect x='170' y='110' width='30' height='30'/><rect x='200' y='110' width='30' height='30'/><rect x='230' y='110' width='30' height='30'/><rect x='260' y='110' width='30' height='30'/><rect x='290' y='110' width='30' height='30'/></g><g font-size='17' text-anchor='middle' style='fill:var(--ink)'><text x='35' y='132'>環</text><text x='65' y='132'>保</text><text x='95' y='132'>優</text><text x='125' y='132'>先</text><text x='155' y='132'>，</text><text x='185' y='132'>減</text><text x='215' y='132'>少</text><text x='245' y='132'>浪</text><text x='275' y='132'>費</text><text x='305' y='132'>。</text></g><text x='170' y='166' font-size='12' text-anchor='middle' style='fill:var(--mute)'>標點也算一格；關鍵詞「環保優先」先寫，老師一眼看到</text><text x='170' y='190' font-size='12' text-anchor='middle' style='fill:var(--red)'>超過字數限制，寫得再好也可能被扣分</text></svg>",
       figcap: "簡答像寫推文：字數有限，重點放最前面。",
       points: [
         "<b>看清題目動詞</b>：「抄錄原文」就一字不改地抄；「說明」要用自己的話；「不可抄錄原文」就換句話說。",
@@ -534,17 +534,17 @@
     },
     {
       passage: "p11", points: 2, topic: "混合題", level: "中",
-      stem: "甲文「常作二鐵板，一板印刷，一板已自布字……更互用之，瞬息可就」所說的做法，與乙文哪一處敘述最相近？",
-      options: ["「的」「是」「一」擺在伸手就到的地方", "印完還得「還字」，把每個字放回原來的格子", "冷僻字放在最上層、最角落，要墊腳才拿得到", "同時排兩副版：這副在印，那副在排，印好了立刻換上"],
+      stem: "甲文「如之、也等字，每字有二十餘印，以備一板內有重複者」，這種準備字印的考量，與乙文哪一處敘述最相近？",
+      options: ["第一年不准碰鉛，只准「撿字」", "在幾萬個鉛字的架子之間來回走，把字一個一個撿進字盤", "冷僻字放在最上層、最角落，要墊腳才拿得到", "「的」「是」「一」這類字，一格就塞了好幾百個"],
       answer: 3,
-      explain: "(D) 兩板輪流：一板印刷時另一板排字，印完立刻替換，與甲文「作二鐵板……更互用之」相同，都是讓排版與印刷同時進行，機器不必停下來等。(A)(C) 講的是依使用頻率安排字架位置，屬於撿字的效率，與兩板輪替無關；甲文中與此較接近的是「之、也等字，每字有二十餘印」。(B) 還字是印後歸位，與輪替排印無關。"
+      explain: "(D) 「之」「也」是文言文的常用字，同一板裡會重複出現，所以多做幾個字印；「的」「是」「一」是白話文的常用字，所以一格塞了好幾百個。兩者都是依字的使用頻率決定準備的數量。(C) 也和使用頻率有關，但說的是擺放的位置，不是數量。(B) 幾萬個鉛字是整個字架的總數，描述撿字的過程，沒有說到哪些字要多準備。(A) 是學徒的訓練規矩，與字印數量無關。"
     },
     {
       passage: "p11", type: "open", points: 6, topic: "混合題", level: "中",
       stem: "依據甲文，將活板印刷的流程整理如下表。請完成表中（1）（2）（3）三個空格，用自己的話寫出該步驟的做法。<b>（每格 10 字以內，共 6 分）</b>",
-      fig: "<table><thead><tr><th>步驟</th><th>做法</th></tr></thead><tbody><tr><td>製字</td><td>（1）</td></tr><tr><td>備版</td><td>鐵板上覆蓋松脂、蠟和紙灰</td></tr><tr><td>排字</td><td>（2）</td></tr><tr><td>固定</td><td>（3）</td></tr><tr><td>印刷</td><td>（本題省略）</td></tr><tr><td>拆版</td><td>再加熱使藥熔，以手拂落字印</td></tr></tbody></table>",
+      fig: "<table><thead><tr><th>步驟</th><th>做法</th></tr></thead><tbody><tr><td>製字</td><td>（1）</td></tr><tr><td>備版</td><td>鐵板上覆蓋松脂、蠟和紙灰</td></tr><tr><td>排字</td><td>（2）</td></tr><tr><td>固定</td><td>（3）</td></tr><tr><td>印刷</td><td>（本題省略）</td></tr><tr><td>拆版</td><td>以手拂落字印</td></tr></tbody></table>",
       limit: "每格 10 字以內",
-      tips: ["三個空格都要找到原文對應句：「其法用膠泥刻字……」「欲印，則以一鐵範置鐵板上……」「滿鐵範為一板，持就火煬之……」", "題目要求用自己的話，關鍵動作（刻、燒、放框、排、加熱、壓平）不能漏"],
+      tips: ["先看每一列的步驟名稱，再回甲文找出描述這個步驟的句子", "每一格的做法都不只一個動作，寫完檢查有沒有漏掉；用自己的話濃縮，不要整句照抄"],
       rubric: [
         "（1）2 分：寫出「用膠泥刻字」及「用火燒硬」兩個要點；只寫出其中一點得 1 分。",
         "（2）2 分：寫出「把鐵框放在鐵板上」及「把字印緊密排入」兩個要點；只寫出其中一點得 1 分。",
