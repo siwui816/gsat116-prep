@@ -179,7 +179,7 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mute);border-top:1p
 .qt.t-multi{border-style:dashed;border-color:var(--blue);color:var(--blue)}
 .qt.t-fill{border-color:var(--green);color:var(--green);border-radius:20px}
 .qt.t-open{border-color:var(--purple);color:var(--purple);border-width:2.5px}
-.opts.compact{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.opts.compact{grid-template-columns:repeat(auto-fill,minmax(175px,1fr))}
 .opts.multi .bub{border-radius:6px;border-style:dashed}
 .opts.multi .opt.sel .bub{border-style:solid}
 .fills{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0 0 2.6em;align-items:center}
@@ -214,10 +214,9 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mute);border-top:1p
 .fmt table{border-collapse:collapse;width:100%;font-size:15px}
 .fmt td,.fmt th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
 .psect{margin:28px 0 6px;padding-bottom:4px;border-bottom:2px solid var(--ink)}
-.lines{height:150px;margin:10px 0 0 2.6em;background:repeating-linear-gradient(transparent 0 29px,var(--mute) 29px 30px)}
-.lines.tall{height:720px}
+.lines{margin:10px 0 0 2.6em}.lines i{display:block;height:30px;border-bottom:1px solid #999}
 .levels span{font-size:14px}
-@media print{.lines{background:repeating-linear-gradient(transparent 0 29px,#999 29px 30px)}textarea.essay{background:none}}
+@media print{textarea.essay{background:none}}
 
 .fab,.sheetclose{display:none}
 .sheethead{justify-content:space-between;margin-bottom:8px}.sheethead h4{margin:0}
@@ -487,3 +486,43 @@ body[data-s] .shead .fitline b{color:var(--sc)}
 .flaglist .flagrm{min-height:32px;padding:2px 10px;margin-left:6px}
 @media(max-width:600px){.flag{margin-left:0}}
 @media print{.flag{display:none!important}}
+
+/* ===== 題目排版：劃線、上下標、根號、對錯標示 ===== */
+u{text-decoration-thickness:1.5px;text-underline-offset:.2em;text-decoration-skip-ink:none}
+sup,sub{line-height:0;font-size:.75em}
+.rt.nw{white-space:nowrap}
+.rs{position:relative;display:inline;-webkit-text-fill-color:transparent;letter-spacing:-.28em}
+.rs::before,.ra{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.rs::before{content:"";position:absolute;left:.02em;right:0;top:0;bottom:0;background:currentColor;clip-path:polygon(0 57%,26% 52%,50% 71%,88% 20%,101% 20%,101% 25.5%,95% 25.5%,53% 83%,45% 83%,19% 59%,3% 62%)}
+.ra{background:linear-gradient(currentColor,currentColor) 0 21%/100% 1.4px no-repeat;padding:0 .08em 0 .06em}
+.opt.right.sel .bub{background:var(--ok);border-color:var(--ok);color:var(--bg)}
+.opt.wrong{background:light-dark(#fde8e8,#3d2023)}
+.opt.wrong .bub,.opt.wrong.sel .bub{background:light-dark(#c62f2f,#ff8a80);border-color:light-dark(#c62f2f,#ff8a80);color:var(--bg)}
+@media(max-width:600px){.passage{padding:14px 12px}.passage svg text[font-size="10"],.fig svg text[font-size="10"],.passage svg g[font-size="10"],.fig svg g[font-size="10"]{font-size:11px}}
+.nw,.passage u{white-space:nowrap}
+.ov{background:linear-gradient(currentColor,currentColor) 50% 37%/82% 1.3px no-repeat;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.ov.cap{background-position:60% 17%}
+.ra .ov:not(.cap){background-position:50% 40%}
+.ra{padding-right:.12em}.rt.hi .ra{padding-top:.24em}.rt.hi .rs::before{top:-.24em}.ra sup{vertical-align:.5em;font-size:.65em}
+/* 表格格子會繼承「隨處可斷」，數字會被拆成兩行 */
+.passage :is(td,th),.stem :is(td,th),.explain :is(td,th),.fig :is(td,th){overflow-wrap:normal;min-width:2.8em}
+.passage tr>:first-child,.fig tr>:first-child{min-width:4em}
+@media(max-width:600px){.passage :is(td,th),.stem :is(td,th),.fig :is(td,th){padding:4px 5px;font-size:14px}}
+/* 英文的彎引號用西文字型，中文字型會變成全形寬 */
+@font-face{font-family:"LatinQuote";src:local("Helvetica Neue"),local("Arial"),local("Roboto"),local("Segoe UI");unicode-range:U+2018-201D}
+@font-face{font-family:"LatinDash";src:local("Helvetica Neue"),local("Arial"),local("Roboto"),local("Segoe UI");unicode-range:U+2014}
+body[data-s=english] .passage{font-family:"LatinDash","LatinQuote","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+body[data-s=english]{font-family:"LatinQuote","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+.anshead{margin:26px 0 8px}
+@media print{
+  .psect,.psect+.small,.anshead,.passage h4{break-after:avoid}
+  .passage{margin-right:2px}.passage.tall{break-inside:auto}
+  .psect+.small{break-inside:avoid}
+  .passage p,.passage table,.passage svg,.passage tr{break-inside:avoid}
+}
+/* 圖裡的紅色是有意義的（圖說會寫「紅線」），不要被各科主題色蓋掉 */
+body[data-s] #app :is(.fig,.passage,.nfig,.stem,.explain) svg{--red:light-dark(#d32f4c,#ff6b81);--redsoft:light-dark(#fde3e8,#4a252d)}
+/* 答題卡的答錯一律是紅色，不跟著科目色 */
+#app .sheetgrid button.bad{background:light-dark(#c62f2f,#ff8a80);border-color:light-dark(#c62f2f,#ff8a80);color:var(--bg)}
+.explain .tag+.small,.explain .small.mute{display:inline-block}
+.wrow{gap:12px}.wrow>:last-child{flex:none;white-space:nowrap}

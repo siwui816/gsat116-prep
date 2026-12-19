@@ -605,7 +605,7 @@
         "It stops the steel bars from rusting."
       ],
       answer: 0,
-      explain: "第三段：When a crack forms and water gets in, the spores \"wake up\"——水讓休眠的細菌甦醒。(B) 石灰石是細菌在裂縫內產生的；(C) 食物是預先加入的 calcium lactate；(D) 首段說水會讓鋼筋生鏽，正好相反。"
+      explain: "第三段：When a crack forms and water gets in, however, the spores \"wake up\"——水讓休眠的細菌甦醒。(B) 石灰石是細菌在裂縫內產生的；(C) 食物是預先加入的 calcium lactate；(D) 首段說水會讓鋼筋生鏽，正好相反。"
     },
     {
       passage: "r1", points: 2, topic: "閱讀測驗", level: "中",

@@ -285,7 +285,7 @@ function wrongBook() {
     const t = typ(x.q);
     if (t === 'fill') {
       const labels = x.q.blanks || x.q.answer.map((_, j) => x.q.answer.length > 1 ? `第 ${j + 1} 格` : '答');
-      return `<div class="fills" style="margin-left:0">${x.q.answer.map((_, j) => `<label class="fill"><span>${labels[j]}</span><input data-wf="${j}" autocomplete="off" placeholder="例如 -3/4"></label>`).join('')}${x.q.unit ? `<span class="mute">${x.q.unit}</span>` : ''}</div>
+      return `<div class="fills" style="margin-left:0">${x.q.answer.map((_, j) => `<label class="fill"><span>${labels[j]}</span><input data-wf="${j}" autocomplete="off" placeholder="${fillHint(x.q)}"></label>`).join('')}${x.q.unit ? `<span class="mute">${x.q.unit}</span>` : ''}</div>
         <button class="wcheck" style="margin-top:10px">對答案</button>`;
     }
     return `<div class="opts ${x.q.options.length > 5 ? 'compact' : ''} ${t === 'multi' ? 'multi' : ''}" style="margin-left:0">${x.q.options.map((o, k) => `<button class="opt" data-k="${k}"><span class="bub">${L[k]}</span><span>${o}</span></button>`).join('')}</div>
@@ -581,7 +581,7 @@ function examView(s, box) {
       <ul class="rules">
         ${has('single') ? '<li><b>單選題</b>：點選項就像塗答題卷，再點別的選項可以改。</li>' : ''}
         ${has('multi') ? '<li><b>多選題</b>：可以選好幾個，再點一次取消。照大考中心規則部分給分：每題 n 個選項，答錯 k 個選項得 (n − 2k)/n 的分數，低於零以零分計；完全沒作答也是零分。</li>' : ''}
-        ${has('fill') ? '<li><b>選填題</b>：在框內輸入答案（負號打 -，分數打 3/4 並化為最簡）。每格都對才得分，沒有部分分數。</li>' : ''}
+        ${has('fill') ? `<li><b>選填題</b>：${s.id === 'english' ? '在框內填一個英文單詞' : '在框內輸入答案（負號打 -，分數打 3/4 並化為最簡）'}。每格都對才得分，沒有部分分數。</li>` : ''}
         ${has('open') ? '<li><b>混合題／非選擇題</b>：寫在框裡。交卷後對照評分原則與參考答案自己給分，系統再算總分。</li>' : ''}
         <li>右邊（手機在最下面）是答題卡，可以看哪些還沒寫、點號碼跳過去。時間到會自動交卷。</li>
         <li>交卷後換算「約略級分」，依近年級分對照表估計，<b>僅供參考</b>。</li>
@@ -658,7 +658,7 @@ function examView(s, box) {
   });
   qs.addEventListener('input', e => {
     const t = e.target;
-    if (t.dataset.o != null) { st.open[t.dataset.o] = t.value; act(); mark(+t.dataset.o); const c = box.querySelector('#wc' + t.dataset.o); if (c) c.textContent = `${t.value.replace(/\s/g, '').length} 字`; }
+    if (t.dataset.o != null) { st.open[t.dataset.o] = t.value; act(); mark(+t.dataset.o); const c = box.querySelector('#wc' + t.dataset.o); if (c) c.textContent = wc(t.value); }
     if (t.dataset.f != null) { const i = +t.dataset.f; (st.ans[i] = Array.isArray(st.ans[i]) ? st.ans[i] : [])[+t.dataset.b] = t.value; act(); mark(i); }
   });
   qs.addEventListener('change', e => {
@@ -730,11 +730,11 @@ function qHTML(q, i, st, done, wbtn, fk) {
     }).join('')}</div>`;
   } else if (t === 'fill') {
     const labels = q.blanks || q.answer.map((_, j) => q.answer.length > 1 ? `第 ${j + 1} 格` : '答');
-    body = `<div class="fills">${q.answer.map((_, j) => `<label class="fill"><span>${labels[j]}</span><input id="f-${i}-${j}" data-f="${i}" data-b="${j}" autocomplete="off" value="${esc(Array.isArray(a) ? a[j] || '' : '')}" ${done ? 'readonly' : ''} placeholder="例如 -3/4"></label>`).join('')}${q.unit ? `<span class="mute">${q.unit}</span>` : ''}</div>`;
+    body = `<div class="fills">${q.answer.map((_, j) => `<label class="fill"><span>${labels[j]}</span><input id="f-${i}-${j}" data-f="${i}" data-b="${j}" autocomplete="off" value="${esc(Array.isArray(a) ? a[j] || '' : '')}" ${done ? 'readonly' : ''} placeholder="${fillHint(q)}"></label>`).join('')}${q.unit ? `<span class="mute">${q.unit}</span>` : ''}</div>`;
   } else {
     body = `${q.tips ? `<details class="tips"><summary>下筆前想一想</summary><ul>${q.tips.map(x => `<li>${x}</li>`).join('')}</ul></details>` : ''}
-      <div class="wrow"><span class="small mute">${q.essay ? '稿紙' : '作答區'}${q.limit ? `（${q.limit}）` : ''}</span><span class="small mute" id="wc${i}">${(st.open[i] || '').replace(/\s/g, '').length} 字</span></div>
-      <textarea class="${q.essay ? 'essay' : ''}" id="open-${i}" data-o="${i}" ${done ? 'readonly' : ''} placeholder="${q.essay ? '在稿紙上寫作，會自動存在這台裝置。' : '寫下答案與理由'}">${esc(st.open[i] || '')}</textarea>
+      <div class="wrow"><span class="small mute">${q.essay ? '稿紙' : '作答區'}${q.limit ? `（${q.limit}）` : ''}</span><span class="small mute" id="wc${i}">${wc(st.open[i] || '')}</span></div>
+      <textarea class="${q.essay ? 'essay' : ''}" id="open-${i}" data-o="${i}" ${done ? 'readonly' : ''} placeholder="${q.essay ? '在稿紙上寫作，會自動存在這台裝置。' : location.hash.startsWith('#english') ? '寫下答案' : '寫下答案與理由'}">${esc(st.open[i] || '')}</textarea>
       ${wbtn ? `<button class="ghost wdone" data-wdone="${i}" id="wdone-${i}">完成寫作</button>` : ''}`;
   }
   let exp = '';
@@ -783,16 +783,19 @@ function paper(s, box) {
   ex.qs.forEach((q, i) => {
     const t = typ(q);
     if (q.section && q.section !== lastS) { body += `<h3 class="psect">${q.section}</h3>${q.sectionNote ? `<p class="small">${q.sectionNote}</p>` : ''}`; lastS = q.section; }
-    if (q.passage && q.passage !== lastP && ex.passages[q.passage]) { const p = ex.passages[q.passage]; body += `<div class="passage"><h4>${p.title || ''}</h4>${p.html || ''}</div>`; }
+    if (q.passage && q.passage !== lastP && ex.passages[q.passage]) { const p = ex.passages[q.passage]; const tx = (p.html || '').replace(/<svg.*?<\/svg>|<[^>]+>/gs, ''), cjk = (tx.match(/[\u4e00-\u9fff]/g) || []).length;
+      /* 估高度：一頁放得下的題組整塊不拆頁，太長的才允許跨頁 */
+      const tall = cjk / 40 * 30 + (tx.length - cjk) / 85 * 30 + (/<svg/.test(p.html) ? 260 : 0) + (p.html?.match(/<tr/g) || []).length * 40 > 620;
+      body += `<div class="passage ${tall ? 'tall' : ''}"><h4>${p.title || ''}</h4>${p.html || ''}</div>`; }
     lastP = q.passage || null;
     let b = '';
-    if (t === 'single' || t === 'multi') b = `<div class="opts ${q.options.length > 5 ? 'compact' : ''}">${q.options.map((o, k) => `<div class="opt"><span class="bub">${L[k]}</span><span>${o}</span></div>`).join('')}</div>`;
-    else if (t === 'fill') b = `<div class="fills">${q.answer.map((_, j) => `<span class="pbox">${(q.blanks || [])[j] || ''}　＿＿＿＿＿＿</span>`).join('')}</div>`;
-    else b = q.essay ? '<div class="lines tall"></div>' : '<div class="lines"></div>';
+    if (t === 'single' || t === 'multi') b = `<div class="opts ${q.options.length > 5 ? 'compact' : ''} ${t === 'multi' ? 'multi' : ''}">${q.options.map((o, k) => `<div class="opt"><span class="bub">${L[k]}</span><span>${o}</span></div>`).join('')}</div>`;
+    else if (t === 'fill') b = `<div class="fills">${q.answer.map((_, j) => `<span class="pbox">${(q.blanks || [])[j] || '答'}　＿＿＿＿＿＿</span>`).join('')}</div>`;
+    else b = q.essay ? '<div class="lines">' + '<i></i>'.repeat(20) + '</div>' : '<div class="lines">' + '<i></i>'.repeat(5) + '</div>';
     body += `<div class="q"><div class="stem"><span class="no">${i + 1}.</span><div><span class="qt t-${t}">${TYPE[t]}・${pts(q)} 分</span>${q.stem || ''}</div></div>${q.fig ? `<div class="fig">${q.fig}</div>` : ''}${b}</div>`;
   });
   let ans = `<div class="ans">${ex.qs.map((q, i) => typ(q) === 'open' ? '' : `<p><b>${i + 1}. ${ansText(q)}</b> <span class="small">${q.explain || ''}</span></p>`).join('')}</div>`;
-  ex.qs.forEach((q, i) => { if (typ(q) === 'open') ans += `<h3>第 ${i + 1} 題 參考答案與評分原則</h3><div>${q.sample || ''}</div><ul>${(q.rubric || []).map(r => `<li>${r}</li>`).join('')}</ul>`; });
+  ex.qs.forEach((q, i) => { if (typ(q) === 'open') ans += `<h3 class="anshead">第 ${i + 1} 題 參考答案與評分原則</h3><div>${q.sample || ''}</div><ul>${(q.rubric || []).map(r => `<li>${r}</li>`).join('')}</ul>`; });
   box.innerHTML = `<section class="band"><div class="wrap paper">${pchooser}
     <div class="noprint row" style="margin-bottom:18px"><button id="pr">列印試卷</button><label class="row"><input type="checkbox" id="withAns" style="width:22px;height:22px"> 一起印答案與詳解</label></div>
     <p class="noprint small mute">如果按了沒反應：在 Claude 網頁裡列印可能被擋，請改用網站版開啟再列印。</p>
@@ -839,6 +842,78 @@ function route() {
 const topEl = document.querySelector('.top');
 const setTop = () => document.documentElement.style.setProperty('--toph', topEl.offsetHeight + 'px');
 if (window.ResizeObserver) new ResizeObserver(setTop).observe(topEl); else setTop();
+
+/* 根號：字型裡的 √ 橫線蓋不到後面的數字，改成自己畫的根號加上橫線 */
+/* 英文作答數單詞，中文作答數字 */
+const wc = t => { const en = location.hash.startsWith('#english'); return en ? `${t.split(/\s+/).filter(x => /[a-z]/i.test(x)).length} 個單詞` : `${t.replace(/\s/g, '').length} 字`; };
+const fillHint = q => q.answer.some(a => /[a-z]{3}/i.test(a)) ? '填一個英文單詞' : '例如 -3/4';
+function radicals(root) {
+  if (!root.textContent.includes('√')) return;
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), list = [];
+  while (w.nextNode()) { const n = w.currentNode; if (n.data.includes('√') && !n.parentElement.closest('svg,textarea,.rs')) list.push(n); }
+  list.forEach(n => {
+    for (let at = n.data.lastIndexOf('√'); at >= 0; at = at ? n.data.lastIndexOf('√', at - 1) : -1) {
+      const rest = n.data.slice(at + 1), m = rest.match(/^(\d+(\.\d+)?|[a-zA-Z])/);
+      let end = n, off = m ? at + 1 + m[0].length : -1;
+      if (!m && /^[([]/.test(rest)) {
+        /* 括號可能跨過 <b>、<sub>，一路往後找到對應的右括號 */
+        let depth = 0;
+        for (let k = n; k && off < 0; k = k.nextSibling) {
+          const t = k.textContent;
+          for (let j = k === n ? at + 1 : 0; j < t.length; j++) {
+            if ('(['.includes(t[j])) depth++;
+            else if (')]'.includes(t[j]) && !--depth) { if (k.nodeType === 3) { end = k; off = j + 1; } break; }
+          }
+          if (!depth) break;
+        }
+      }
+      if (off < 0) continue;
+      const r = document.createRange(); r.setStart(n, at + 1); r.setEnd(end, off);
+      const ra = document.createElement('span'); ra.className = 'ra'; ra.append(r.extractContents());
+      if (!m && ra.firstChild.nodeType === 3 && ra.lastChild.nodeType === 3) { ra.firstChild.data = ra.firstChild.data.slice(1); ra.lastChild.data = ra.lastChild.data.slice(0, -1); }
+      const rs = document.createElement('span'); rs.className = 'rs'; rs.textContent = '√';
+      const rt = document.createElement('span'); rt.className = 'rt' + (ra.textContent.length <= 24 ? ' nw' : '') + (/[A-Z]\u0304|[¹²³ⁿ]/.test(ra.textContent) || ra.querySelector('sup') ? ' hi' : ''); rt.append(rs, ra);
+      const after = n.splitText(at); after.data = after.data.slice(1); after.before(rt);
+    }
+  });
+}
+/* 數學與標音排版：平均符號的橫線、上下標、算式和注音不要斷在中間 */
+const SUPS = {'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁺':'+','⁻':'−','ⁿ':'n','ʳ':'r','ᵗ':'t'};
+const TOK = /([A-Za-z])\u0304|ȳ|[⁰¹²³⁴-⁹⁺⁻ⁿʳᵗ]+|[₀-₉ₙᵢ]+|＿{2,}|_{2,}|[ㄅ-ㄯˊˇˋ˙]{2,}/g;
+function glue(s) {
+  return s
+    .replace(/([(（])([^()（）\u4e00-\u9fff]{1,16})(?=[)）])/g, (m, a, b) => /[\d+−=]|^[^,]{1,3}(, [^,]{1,3})+$/.test(b) ? a + b.replace(/ /g, '\u00a0') : m)
+    .replace(/([=<>≤≥≈+−×÷]) (?=[−\d(√A-Za-z|])/g, '$1\u00a0')
+    .replace(/([−/＋－×])(?=[(√\d]|$)/g, '$1\u2060')
+    .replace(/([\d⁰¹²³⁴-⁹]) (?=(?:%|℃|°C|mm|cm|km|m|s|g|kg|mL|L|M|Hz|J|kJ|W|MW|V|eV|A|N|mol)(?![A-Za-z])|[\u4e00-\u9fff])/g, '$1\u00a0')
+    .replace(/= (?=[_＿])/g, '=\u00a0')
+    .replace(/(\d)([–～：])(?=\d)/g, '$1\u2060$2\u2060')
+    .replace(/[A-Za-z\d.,%()＋－×÷＝]{3,14}/g, m => /[＋－＝]/.test(m) ? m.replace(/[＋－×÷＝]/g, '\u2060$&\u2060') : m)
+    /* 連在一起太長的算式，放開等號和加減前的換行點，否則會被硬拆在字中間 */
+    .replace(/[^ \u4e00-\u9fff，。、；：（）「」]{17,}/g, m => m.replace(/\u2060([＋－×÷＝])\u2060?/g, '$1').replace(/\u00a0(?=[=<>≤≥≈＝])/g, ' '))
+    .replace(/(\d) (?=(?:[A-Z][a-z]?)+(?:$|[₀-₉(]))/g, '$1\u00a0');
+}
+function typeset(root) {
+  radicals(root);
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), list = [];
+  while (w.nextNode()) { const p = w.currentNode.parentElement; if (!p.closest('svg,textarea,.rs,.ov,.nw:not(.rt)')) list.push(w.currentNode); }
+  list.forEach(n => {
+    let g = glue(n.data); if (n.previousSibling?.nodeName === 'SUP') g = g.replace(/^ (?=(?:M|m|s|kg|g|kJ|J|mol|eV)(?![A-Za-z])|[\u4e00-\u9fff])/, '\u00a0'); if (g !== n.data) n.data = g;
+    TOK.lastIndex = 0; if (!TOK.test(g)) return;
+    const f = document.createDocumentFragment(); let at = 0;
+    g.replace(TOK, (m, b, i) => {
+      f.append(g.slice(at, i)); at = i + m.length;
+      let e;
+      if (b || m === 'ȳ') { e = document.createElement('span'); e.className = 'ov' + (/[A-Z]/.test(b || '') ? ' cap' : ''); e.textContent = b || 'y'; }
+      else if (SUPS[m[0]]) { e = document.createElement('sup'); e.textContent = [...m].map(c => SUPS[c]).join(''); }
+      else if (/[₀-₉ₙᵢ]/.test(m[0])) { e = document.createElement('sub'); e.textContent = [...m].map(c => c === 'ₙ' ? 'n' : c === 'ᵢ' ? 'i' : c.charCodeAt(0) - 0x2080).join(''); }
+      else { e = document.createElement('span'); e.className = 'nw'; e.textContent = m; }
+      f.append(e);
+    });
+    f.append(g.slice(at)); n.replaceWith(f);
+  });
+}
+new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1 && n.isConnected && !n.closest('.rt,.ov,.nw,sup,sub')) typeset(n); }))).observe(app, {childList: true, subtree: true});
 
 /* 正解位置重排後，把舊作答紀錄的選項位置換到新位置（每個版本只套用一次） */
 function migrate() {
