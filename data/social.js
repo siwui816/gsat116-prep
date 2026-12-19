@@ -70,12 +70,12 @@
       ],
       mnemonic: "荷西搶港口，鄭氏忙屯田，清朝先防後建",
       trap: "新港文書是「羅馬字書寫原住民語」，不是漢字，也不是日治時期的產物。",
-      joke: "老師碎碎念：清朝前期治台像你放寒假的作業簿，被日本敲門（牡丹社事件）才開始熬夜趕工。"
+      joke: "清朝前期治台像你放寒假的作業簿，被日本敲門（牡丹社事件）才開始熬夜趕工。"
     },
     {
       topic: "台灣史二：開港通商與茶糖樟腦",
       hook: "1860 年後台灣接上世界市場，北部靠一杯茶翻身，南部繼續甜。",
-      fig: "<svg viewBox='0 0 340 200' width='340' role='img' aria-label='開港後四個港口與主要出口品示意圖'><text x='10' y='16' font-size='13' font-weight='700' style='fill:var(--ink)'>開港四口與出口品（示意）</text><polygon points='200,26 216,34 222,62 220,110 206,160 190,190 178,176 165,132 160,92 170,52 185,30' style='fill:var(--greensoft);stroke:var(--ink)'/><g style='fill:var(--red)'><circle cx='214' cy='32' r='4'/><circle cx='183' cy='34' r='4'/><circle cx='166' cy='140' r='4'/><circle cx='172' cy='162' r='4'/></g><g font-size='11' style='fill:var(--ink)'><text x='222' y='30'>雞籠</text><text x='176' y='50' text-anchor='end'>淡水</text><text x='158' y='142' text-anchor='end'>安平</text><text x='164' y='166' text-anchor='end'>打狗</text></g><rect x='232' y='52' width='100' height='44' rx='6' style='fill:var(--bluesoft);stroke:var(--blue)'/><text x='282' y='70' font-size='12' text-anchor='middle' style='fill:var(--ink)'>北：茶、樟腦</text><text x='282' y='88' font-size='11' text-anchor='middle' style='fill:var(--ink)'>經濟重心北移</text><rect x='12' y='100' width='100' height='44' rx='6' style='fill:var(--yellowsoft);stroke:var(--yellow)'/><text x='62' y='118' font-size='12' text-anchor='middle' style='fill:var(--ink)'>南：糖</text><text x='62' y='136' font-size='11' text-anchor='middle' style='fill:var(--ink)'>銷華北、日本</text></svg>",
+      fig: "<svg viewBox='0 0 340 200' width='340' role='img' aria-label='開港後四個港口與主要出口品示意圖'><text x='10' y='16' font-size='13' font-weight='700' style='fill:var(--ink)'>開港四口與出口品（示意）</text><polygon points='200,26 216,34 222,62 220,110 206,160 190,190 178,176 165,132 160,92 170,52 185,30' style='fill:var(--greensoft);stroke:var(--ink)'/><g style='fill:var(--red)'><circle cx='214' cy='32' r='4'/><circle cx='183' cy='34' r='4'/><circle cx='166' cy='140' r='4'/><circle cx='172' cy='162' r='4'/></g><g font-size='11' style='fill:var(--ink)'><text x='222' y='30'>雞籠</text><text x='174' y='36' text-anchor='end'>淡水</text><text x='158' y='142' text-anchor='end'>安平</text><text x='164' y='166' text-anchor='end'>打狗</text></g><rect x='232' y='52' width='100' height='44' rx='6' style='fill:var(--bluesoft);stroke:var(--blue)'/><text x='282' y='70' font-size='12' text-anchor='middle' style='fill:var(--ink)'>北：茶、樟腦</text><text x='282' y='88' font-size='11' text-anchor='middle' style='fill:var(--ink)'>經濟重心北移</text><rect x='12' y='100' width='100' height='44' rx='6' style='fill:var(--yellowsoft);stroke:var(--yellow)'/><text x='62' y='118' font-size='12' text-anchor='middle' style='fill:var(--ink)'>南：糖</text><text x='62' y='136' font-size='11' text-anchor='middle' style='fill:var(--ink)'>銷華北、日本</text></svg>",
       figcap: "茶從淡水出海、糖從打狗出海；錢往北流，臺北也跟著升官。",
       points: [
         "天津條約、北京條約後，<b>淡水、雞籠、安平、打狗</b>陸續開港（1860 年代）。",
@@ -84,7 +84,7 @@
       ],
       mnemonic: "北茶樟，南甜糖，錢北移，官跟上",
       trap: "問「開港後經濟重心」答北移；問「糖的主要出口港」答南部打狗、安平，不要被北移帶走。",
-      joke: "老師碎碎念：一杯烏龍茶賣到紐約，臺北就升格成府城，這是史上最成功的團購。"
+      joke: "一杯烏龍茶賣到紐約，臺北就升格成府城，這是史上最成功的團購。"
     },
     {
       topic: "台灣史三：日治三階段與戰後民主化",
@@ -99,7 +99,7 @@
       ],
       mnemonic: "先打後調查，中期辦請願，戰時改姓名；解嚴、終戡、國會、總統",
       trap: "「改日式姓名、國語家庭」一定是 1937 年後；「請願、文化協會」是 1920 年代。",
-      joke: "老師碎碎念：後藤新平像最嚴格的班長，先把座號、座位、零用錢全部登記，班費自然就收得到。"
+      joke: "後藤新平像最嚴格的班長，先把座號、座位、零用錢全部登記，班費自然就收得到。"
     },
     {
       topic: "東亞史一：東亞文化圈、朝貢與海禁",
@@ -114,12 +114,12 @@
       ],
       mnemonic: "唐打包文化，宋元乘風賺，明先關後開，清只開廣州",
       trap: "隆慶開關是「有限度」開放：民間可出海，但日本仍是禁區，選項寫「完全廢除海禁」就錯。",
-      joke: "老師碎碎念：季風就是古代的航班時刻表，錯過東北季風，只能在港口再等一年。"
+      joke: "季風就是古代的航班時刻表，錯過東北季風，只能在港口再等一年。"
     },
     {
       topic: "東亞史二：中國近代改革與明治維新",
       hook: "清末改革是一路升級裝備：先買武器，再改制度，最後連腦袋都要換。",
-      fig: "<svg viewBox='0 0 340 200' width='340' role='img' aria-label='中國近代改革階梯與日本對照'><defs><marker id='sA' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M0,0 L10,5 L0,10 z' style='fill:var(--ink)'/></marker></defs><text x='10' y='16' font-size='13' font-weight='700' style='fill:var(--ink)'>中國近代改革：越改越深</text><rect x='10' y='140' width='76' height='44' style='fill:var(--yellowsoft);stroke:var(--ink)'/><text x='48' y='158' font-size='11' text-anchor='middle' style='fill:var(--ink)'>自強運動</text><text x='48' y='175' font-size='11' text-anchor='middle' style='fill:var(--ink)'>器物</text><rect x='92' y='110' width='76' height='44' style='fill:var(--greensoft);stroke:var(--ink)'/><text x='130' y='128' font-size='11' text-anchor='middle' style='fill:var(--ink)'>戊戌・新政</text><text x='130' y='145' font-size='11' text-anchor='middle' style='fill:var(--ink)'>制度（立憲）</text><rect x='174' y='80' width='76' height='44' style='fill:var(--redsoft);stroke:var(--ink)'/><text x='212' y='98' font-size='11' text-anchor='middle' style='fill:var(--ink)'>辛亥革命</text><text x='212' y='115' font-size='11' text-anchor='middle' style='fill:var(--ink)'>推翻帝制</text><rect x='256' y='50' width='76' height='44' style='fill:var(--purplesoft);stroke:var(--ink)'/><text x='294' y='68' font-size='11' text-anchor='middle' style='fill:var(--ink)'>新文化・五四</text><text x='294' y='85' font-size='11' text-anchor='middle' style='fill:var(--ink)'>思想</text><text x='10' y='40' font-size='11' style='fill:var(--blue)'>日本明治維新（1868–）：器物、制度、教育同時改，</text><text x='10' y='55' font-size='11' style='fill:var(--blue)'>1889 頒布憲法，甲午（1894）、日俄（1904）連勝</text><line x1='48' y1='136' x2='92' y2='126' style='stroke:var(--ink)' marker-end='url(#sA)'/></svg>",
+      fig: "<svg viewBox='0 0 340 200' width='340' role='img' aria-label='中國近代改革階梯與日本對照'><defs><marker id='sA' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M0,0 L10,5 L0,10 z' style='fill:var(--ink)'/></marker></defs><text x='10' y='16' font-size='13' font-weight='700' style='fill:var(--ink)'>中國近代改革：越改越深</text><rect x='10' y='140' width='76' height='44' style='fill:var(--yellowsoft);stroke:var(--ink)'/><text x='48' y='158' font-size='11' text-anchor='middle' style='fill:var(--ink)'>自強運動</text><text x='48' y='175' font-size='11' text-anchor='middle' style='fill:var(--ink)'>器物</text><rect x='92' y='110' width='76' height='44' style='fill:var(--greensoft);stroke:var(--ink)'/><text x='130' y='128' font-size='11' text-anchor='middle' style='fill:var(--ink)'>戊戌・新政</text><text x='130' y='145' font-size='11' text-anchor='middle' style='fill:var(--ink)'>制度（立憲）</text><rect x='174' y='80' width='76' height='44' style='fill:var(--redsoft);stroke:var(--ink)'/><text x='212' y='98' font-size='11' text-anchor='middle' style='fill:var(--ink)'>辛亥革命</text><text x='212' y='115' font-size='11' text-anchor='middle' style='fill:var(--ink)'>推翻帝制</text><rect x='256' y='50' width='76' height='44' style='fill:var(--purplesoft);stroke:var(--ink)'/><text x='294' y='68' font-size='11' text-anchor='middle' style='fill:var(--ink)'>新文化・五四</text><text x='294' y='85' font-size='11' text-anchor='middle' style='fill:var(--ink)'>思想</text><text x='10' y='32' font-size='11' style='fill:var(--blue)'>日本明治維新（1868–）：器物、制度、教育同時改，</text><text x='10' y='46' font-size='11' style='fill:var(--blue)'>1889 頒布憲法，甲午（1894）、日俄（1904）連勝</text><g style='stroke:var(--ink)'><line x1='48' y1='140' x2='90' y2='126' marker-end='url(#sA)'/><line x1='130' y1='110' x2='172' y2='96' marker-end='url(#sA)'/><line x1='212' y1='80' x2='254' y2='66' marker-end='url(#sA)'/></g></svg>",
       figcap: "一階一階往上改；日本則是一次升級整套系統。",
       points: [
         "<b>自強運動（1860s–1894）</b>：「師夷長技」，設兵工廠、船政局、派留學生，不改政治制度；甲午戰敗宣告侷限。",
@@ -129,13 +129,13 @@
       ],
       mnemonic: "器物 → 制度 → 革命 → 思想",
       trap: "有「憲法、廢藩置縣、徵兵」的是日本；只有「船堅砲利、兵工廠」沒有政治改革的是自強運動。",
-      joke: "老師碎碎念：自強運動像只買電競鍵盤不練技術，明治維新是連作息都改，比賽結果大家都知道。"
+      joke: "自強運動像只買電競鍵盤不練技術，明治維新是連作息都改，比賽結果大家都知道。"
     },
     {
       topic: "世界史一：革命時代與近代憲政",
       hook: "17–18 世紀的歐美在做同一件事：把國王從「老闆」改成「員工」。",
-      fig: "<svg viewBox='0 0 340 190' width='340' role='img' aria-label='啟蒙思想與三場革命'><defs><marker id='sB' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M0,0 L10,5 L0,10 z' style='fill:var(--ink)'/></marker></defs><rect x='70' y='10' width='200' height='40' rx='6' style='fill:var(--yellowsoft);stroke:var(--ink)'/><text x='170' y='27' font-size='12' font-weight='700' text-anchor='middle' style='fill:var(--ink)'>啟蒙思想</text><text x='170' y='43' font-size='11' text-anchor='middle' style='fill:var(--ink)'>洛克・孟德斯鳩・盧梭</text><g style='stroke:var(--ink)'><line x1='130' y1='50' x2='60' y2='96' marker-end='url(#sB)'/><line x1='170' y1='50' x2='170' y2='96' marker-end='url(#sB)'/><line x1='210' y1='50' x2='280' y2='96' marker-end='url(#sB)'/></g><g style='stroke:var(--ink)'><rect x='10' y='100' width='100' height='80' rx='6' style='fill:var(--bluesoft)'/><rect x='120' y='100' width='100' height='80' rx='6' style='fill:var(--greensoft)'/><rect x='230' y='100' width='100' height='80' rx='6' style='fill:var(--redsoft)'/></g><g font-size='11' text-anchor='middle' style='fill:var(--ink)'><text x='60' y='120' font-weight='700'>英 1688</text><text x='60' y='138'>光榮革命</text><text x='60' y='156'>權利法案</text><text x='60' y='172'>君主立憲</text><text x='170' y='120' font-weight='700'>美 1776</text><text x='170' y='138'>獨立宣言</text><text x='170' y='156'>1787 憲法</text><text x='170' y='172'>三權分立</text><text x='280' y='120' font-weight='700'>法 1789</text><text x='280' y='138'>人權宣言</text><text x='280' y='156'>主權在民</text><text x='280' y='172'>天賦人權</text></g><text x='10' y='70' font-size='10' style='fill:var(--mute)'>（洛克影響英美；</text><text x='10' y='83' font-size='10' style='fill:var(--mute)'>光榮革命早於啟蒙高峰）</text></svg>",
-      figcap: "同一套思想，三種落地方式。",
+      fig: "<svg viewBox='0 0 340 204' width='340' role='img' aria-label='啟蒙思想與三場革命'><defs><marker id='sB' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M0,0 L10,5 L0,10 z' style='fill:var(--ink)'/></marker></defs><rect x='70' y='10' width='200' height='40' rx='6' style='fill:var(--yellowsoft);stroke:var(--ink)'/><text x='170' y='27' font-size='12' font-weight='700' text-anchor='middle' style='fill:var(--ink)'>啟蒙思想</text><text x='170' y='43' font-size='11' text-anchor='middle' style='fill:var(--ink)'>洛克・孟德斯鳩・盧梭</text><g style='stroke:var(--ink)'><line x1='60' y1='98' x2='128' y2='53' marker-end='url(#sB)'/><line x1='170' y1='50' x2='170' y2='96' marker-end='url(#sB)'/><line x1='210' y1='50' x2='280' y2='96' marker-end='url(#sB)'/></g><g style='stroke:var(--ink)'><rect x='10' y='100' width='100' height='80' rx='6' style='fill:var(--bluesoft)'/><rect x='120' y='100' width='100' height='80' rx='6' style='fill:var(--greensoft)'/><rect x='230' y='100' width='100' height='80' rx='6' style='fill:var(--redsoft)'/></g><g font-size='11' text-anchor='middle' style='fill:var(--ink)'><text x='60' y='120' font-weight='700'>英 1688</text><text x='60' y='138'>光榮革命</text><text x='60' y='156'>權利法案</text><text x='60' y='172'>君主立憲</text><text x='170' y='120' font-weight='700'>美 1776</text><text x='170' y='138'>獨立宣言</text><text x='170' y='156'>1787 憲法</text><text x='170' y='172'>三權分立</text><text x='280' y='120' font-weight='700'>法 1789</text><text x='280' y='138'>人權宣言</text><text x='280' y='156'>主權在民</text><text x='280' y='172'>天賦人權</text></g><text x='170' y='199' font-size='11' text-anchor='middle' style='fill:var(--mute)'>光榮革命在前，啟蒙思想再影響美、法</text></svg>",
+      figcap: "箭頭是先後順序：英國革命在先，啟蒙思想接著影響美國和法國。",
       points: [
         "<b>英國</b>：1688 光榮革命、1689《權利法案》，國會權力高於國王，奠定君主立憲。",
         "<b>美國</b>：1776《獨立宣言》（天賦人權、人民有權推翻暴政）；1787 憲法採三權分立與聯邦制。",
@@ -144,7 +144,7 @@
       ],
       mnemonic: "英國管國王，美國拆三權，法國喊人權",
       trap: "「三權分立」最早寫進成文憲法的是美國 1787 憲法，不是英國（英國沒有成文憲法典）。",
-      joke: "老師碎碎念：國王本來說「朕即國家」，三場革命後變成「朕是公務員」，還要打卡。"
+      joke: "國王本來說「朕即國家」，三場革命後變成「朕是公務員」，還要打卡。"
     },
     {
       topic: "世界史二：工業革命、帝國主義到冷戰",
@@ -159,13 +159,13 @@
       ],
       mnemonic: "機器吸人口，工廠法救童工，列強搶地盤，美蘇比冷臉",
       trap: "馬歇爾計畫是「經濟援助」，杜魯門主義是對希臘、土耳其的「軍經援助宣示」，兩者都為圍堵，但性質不同。",
-      joke: "老師碎碎念：冷戰就是兩位同學不打架，但各自拉小團體、比誰的科展大（太空競賽），比了四十年。"
+      joke: "冷戰就是兩位同學不打架，但各自拉小團體、比誰的科展大（太空競賽），比了四十年。"
     },
     {
       topic: "地理技能：等高線、比例尺與坡度",
       hook: "等高線越擠越陡，跟考前一週的行事曆一樣。",
-      fig: "<svg viewBox='0 0 340 190' width='340' role='img' aria-label='等高線疏密與坡度計算'><text x='10' y='16' font-size='13' font-weight='700' style='fill:var(--ink)'>密陡疏緩・坡度＝高差÷水平距離</text><g style='fill:none;stroke:var(--green)'><ellipse cx='90' cy='105' rx='70' ry='60'/><ellipse cx='80' cy='105' rx='50' ry='44'/><ellipse cx='72' cy='105' rx='32' ry='30'/><ellipse cx='66' cy='105' rx='16' ry='16'/></g><text x='62' y='109' font-size='10' style='fill:var(--ink)'>山頂</text><text x='20' y='182' font-size='11' style='fill:var(--mute)'>西側線密＝陡；東側線疏＝緩</text><polygon points='190,160 320,160 320,110' style='fill:var(--yellowsoft);stroke:var(--ink)'/><text x='255' y='176' font-size='11' text-anchor='middle' style='fill:var(--ink)'>水平 1000 m（圖上 4 cm）</text><text x='324' y='140' font-size='11' style='fill:var(--ink)'>100</text><text x='324' y='154' font-size='11' style='fill:var(--ink)'>m</text><text x='200' y='100' font-size='12' style='fill:var(--red)'>坡度 100÷1000＝10%</text><text x='200' y='60' font-size='11' style='fill:var(--ink)'>1:25,000：1 cm＝250 m</text><text x='200' y='78' font-size='11' style='fill:var(--ink)'>首曲線間距 10 m</text></svg>",
-      figcap: "先用比例尺把圖上距離換成真實距離，再算高差。",
+      fig: "<svg viewBox='0 0 340 190' width='340' role='img' aria-label='等高線疏密與坡度計算'><text x='10' y='16' font-size='13' font-weight='700' style='fill:var(--ink)'>密陡疏緩・坡度＝高差÷水平距離</text><g style='fill:none;stroke:var(--green)'><ellipse cx='90' cy='105' rx='70' ry='60'/><ellipse cx='80' cy='105' rx='50' ry='44'/><ellipse cx='72' cy='105' rx='32' ry='30'/><ellipse cx='66' cy='105' rx='16' ry='16'/></g><text x='66' y='109' font-size='10' text-anchor='middle' style='fill:var(--ink)'>山頂</text><text x='20' y='182' font-size='11' style='fill:var(--mute)'>西側線密＝陡；東側線疏＝緩</text><polygon points='190,160 320,160 320,110' style='fill:var(--yellowsoft);stroke:var(--ink)'/><text x='255' y='176' font-size='11' text-anchor='middle' style='fill:var(--ink)'>水平 1000 m（圖上 4 cm）</text><text x='315' y='152' font-size='11' text-anchor='end' style='fill:var(--ink)'>100 m</text><text x='200' y='100' font-size='12' style='fill:var(--red)'>坡度 100÷1000＝10%</text><text x='200' y='60' font-size='11' style='fill:var(--ink)'>1:25,000：1 cm＝250 m</text><text x='200' y='78' font-size='11' style='fill:var(--ink)'>首曲線間距 10 m</text></svg>",
+      figcap: "先用比例尺把圖上距離換成真實距離，再用高差除以它，就是坡度。",
       points: [
         "比例尺 1:25,000 → 圖上 1 cm＝實際 250 m；分母越小，比例尺越大、內容越詳細。",
         "臺灣常用經建版地形圖 1:25,000 首曲線間距 10 m、計曲線 50 m。",
@@ -174,12 +174,12 @@
       ],
       mnemonic: "密陡疏緩，V 尖朝上是河谷",
       trap: "單位要統一：圖上公分換成公尺再除；10% 坡度不是 10°。",
-      joke: "老師碎碎念：比例尺分母很大的地圖叫小比例尺，這是地理老師最愛的文字遊戲，請原諒我們。"
+      joke: "比例尺分母很大的地圖叫小比例尺，這是地理老師最愛的文字遊戲，請原諒我們。"
     },
     {
       topic: "地理技能：GIS 三招（環域、疊圖、網格與向量）",
       hook: "GIS 就是把地圖做成千層蛋糕，一層一層切，想吃哪塊就篩哪塊。",
-      fig: "<svg viewBox='0 0 340 180' width='340' role='img' aria-label='環域分析、疊圖分析、網格與向量資料示意'><text x='10' y='16' font-size='13' font-weight='700' style='fill:var(--ink)'>GIS 三招</text><circle cx='60' cy='90' r='40' style='fill:var(--bluesoft);stroke:var(--blue);stroke-dasharray:4 3'/><circle cx='60' cy='90' r='4' style='fill:var(--red)'/><text x='60' y='150' font-size='12' text-anchor='middle' style='fill:var(--ink)'>環域：畫距離圈</text><g style='stroke:var(--ink)'><polygon points='130,60 200,60 220,80 150,80' style='fill:var(--greensoft)'/><polygon points='130,90 200,90 220,110 150,110' style='fill:var(--yellowsoft)'/><polygon points='130,120 200,120 220,140 150,140' style='fill:var(--redsoft)'/></g><text x='175' y='162' font-size='12' text-anchor='middle' style='fill:var(--ink)'>疊圖：條件交集</text><g style='fill:var(--purplesoft);stroke:var(--ink)'><rect x='250' y='50' width='20' height='20'/><rect x='270' y='50' width='20' height='20'/><rect x='250' y='70' width='20' height='20'/><rect x='270' y='70' width='20' height='20' style='fill:var(--purple)'/></g><polyline points='250,130 270,110 300,124 325,100' style='fill:none;stroke:var(--blue);stroke-width:2'/><text x='287' y='105' font-size='10' text-anchor='middle' style='fill:var(--ink)'>網格</text><text x='287' y='162' font-size='12' text-anchor='middle' style='fill:var(--ink)'>向量：點線面</text></svg>",
+      fig: "<svg viewBox='0 0 340 180' width='340' role='img' aria-label='環域分析、疊圖分析、網格與向量資料示意'><text x='10' y='16' font-size='13' font-weight='700' style='fill:var(--ink)'>GIS 三招</text><circle cx='60' cy='90' r='40' style='fill:var(--bluesoft);stroke:var(--blue);stroke-dasharray:4 3'/><circle cx='60' cy='90' r='4' style='fill:var(--red)'/><text x='60' y='150' font-size='12' text-anchor='middle' style='fill:var(--ink)'>環域：畫距離圈</text><g style='stroke:var(--ink)'><polygon points='130,60 200,60 220,80 150,80' style='fill:var(--greensoft)'/><polygon points='130,90 200,90 220,110 150,110' style='fill:var(--yellowsoft)'/><polygon points='130,120 200,120 220,140 150,140' style='fill:var(--redsoft)'/></g><text x='175' y='162' font-size='12' text-anchor='middle' style='fill:var(--ink)'>疊圖：條件交集</text><g style='fill:var(--purplesoft);stroke:var(--ink)'><rect x='250' y='50' width='20' height='20'/><rect x='270' y='50' width='20' height='20'/><rect x='250' y='70' width='20' height='20'/><rect x='270' y='70' width='20' height='20' style='fill:var(--purple)'/></g><polyline points='250,130 270,110 300,124 325,100' style='fill:none;stroke:var(--blue);stroke-width:2'/><text x='296' y='74' font-size='11' style='fill:var(--ink)'>網格</text><text x='287' y='162' font-size='12' text-anchor='middle' style='fill:var(--ink)'>向量：點線面</text></svg>",
       figcap: "距離問題用環域，多條件篩選用疊圖，連續數值用網格。",
       points: [
         "<b>環域分析</b>：以點、線、面為中心畫出一定距離範圍，例如「距斷層 500 m 內」「捷運站 300 m 內」。",
@@ -189,12 +189,12 @@
       ],
       mnemonic: "距離畫圈、條件疊層、連續用格子",
       trap: "「距離某地多少公尺以內」不是疊圖而是環域；但「距離條件＋其他條件一起篩」就是先環域再疊圖。",
-      joke: "老師碎碎念：選宿舍也能用 GIS：環域（離學校 500 m）疊圖（有冷氣）再疊（房租低）——結果通常是空集合。"
+      joke: "選宿舍也能用 GIS：環域（離學校 500 m）疊圖（有冷氣）再疊（房租低）——結果通常是空集合。"
     },
     {
       topic: "自然地理：氣壓帶移動與氣候圖",
       hook: "氣壓帶會跟著太陽「搬家」，地中海型氣候就是夏天被高壓霸凌、冬天被西風澆水。",
-      fig: "<svg viewBox='0 0 340 200' width='340' role='img' aria-label='北半球一月與七月氣壓帶位置示意'><text x='10' y='16' font-size='13' font-weight='700' style='fill:var(--ink)'>北半球氣壓帶季節移動（示意）</text><g font-size='10' text-anchor='end' style='fill:var(--mute)'><text x='38' y='184'>0°</text><text x='38' y='134'>20°</text><text x='38' y='109'>30°</text><text x='38' y='84'>40°</text><text x='38' y='34'>60°</text></g><rect x='60' y='30' width='100' height='70' style='fill:var(--bluesoft);stroke:var(--ink)'/><rect x='60' y='100' width='100' height='30' style='fill:var(--yellowsoft);stroke:var(--ink)'/><rect x='60' y='130' width='100' height='50' style='fill:var(--greensoft);stroke:var(--ink)'/><text x='110' y='68' font-size='11' text-anchor='middle' style='fill:var(--ink)'>西風帶</text><text x='110' y='119' font-size='11' text-anchor='middle' style='fill:var(--ink)'>副熱帶高壓</text><text x='110' y='159' font-size='11' text-anchor='middle' style='fill:var(--ink)'>信風帶等</text><rect x='190' y='30' width='100' height='45' style='fill:var(--bluesoft);stroke:var(--ink)'/><rect x='190' y='75' width='100' height='35' style='fill:var(--yellowsoft);stroke:var(--ink)'/><rect x='190' y='110' width='100' height='70' style='fill:var(--greensoft);stroke:var(--ink)'/><text x='240' y='56' font-size='11' text-anchor='middle' style='fill:var(--ink)'>西風帶</text><text x='240' y='96' font-size='11' text-anchor='middle' style='fill:var(--ink)'>副熱帶高壓</text><text x='240' y='149' font-size='11' text-anchor='middle' style='fill:var(--ink)'>信風帶等</text><line x1='50' y1='85' x2='300' y2='85' style='stroke:var(--red);stroke-dasharray:5 3'/><text x='302' y='82' font-size='10' style='fill:var(--red)'>38°N</text><text x='110' y='196' font-size='12' text-anchor='middle' style='fill:var(--ink)'>1 月</text><text x='240' y='196' font-size='12' text-anchor='middle' style='fill:var(--ink)'>7 月</text></svg>",
+      fig: "<svg viewBox='0 0 340 200' width='340' role='img' aria-label='北半球一月與七月氣壓帶位置示意'><text x='10' y='16' font-size='13' font-weight='700' style='fill:var(--ink)'>北半球氣壓帶季節移動（示意）</text><g font-size='10' text-anchor='end' style='fill:var(--mute)'><text x='38' y='184'>0°</text><text x='38' y='134'>20°</text><text x='38' y='109'>30°</text><text x='38' y='84'>40°</text><text x='38' y='34'>60°</text></g><rect x='60' y='30' width='100' height='70' style='fill:var(--bluesoft);stroke:var(--ink)'/><rect x='60' y='100' width='100' height='30' style='fill:var(--yellowsoft);stroke:var(--ink)'/><rect x='60' y='130' width='100' height='50' style='fill:var(--greensoft);stroke:var(--ink)'/><text x='110' y='68' font-size='11' text-anchor='middle' style='fill:var(--ink)'>西風帶</text><text x='110' y='119' font-size='11' text-anchor='middle' style='fill:var(--ink)'>副熱帶高壓</text><text x='110' y='159' font-size='11' text-anchor='middle' style='fill:var(--ink)'>信風帶等</text><rect x='190' y='30' width='100' height='45' style='fill:var(--bluesoft);stroke:var(--ink)'/><rect x='190' y='75' width='100' height='35' style='fill:var(--yellowsoft);stroke:var(--ink)'/><rect x='190' y='110' width='100' height='70' style='fill:var(--greensoft);stroke:var(--ink)'/><text x='240' y='56' font-size='11' text-anchor='middle' style='fill:var(--ink)'>西風帶</text><text x='240' y='102' font-size='11' text-anchor='middle' style='fill:var(--ink)'>副熱帶高壓</text><text x='240' y='149' font-size='11' text-anchor='middle' style='fill:var(--ink)'>信風帶等</text><line x1='50' y1='85' x2='300' y2='85' style='stroke:var(--red);stroke-dasharray:5 3'/><text x='302' y='82' font-size='10' style='fill:var(--red)'>38°N</text><text x='110' y='196' font-size='12' text-anchor='middle' style='fill:var(--ink)'>1 月</text><text x='240' y='196' font-size='12' text-anchor='middle' style='fill:var(--ink)'>7 月</text></svg>",
       figcap: "紅線約在 38°N：1 月落在西風帶（雨），7 月落在副熱帶高壓（乾）。",
       points: [
         "氣壓帶與風帶隨太陽直射點<b>夏季北移、冬季南移</b>（北半球）。",
@@ -204,12 +204,12 @@
       ],
       mnemonic: "夏乾冬雨在西岸，三四十度地中海",
       trap: "南半球的地中海型氣候，雨季在 6–8 月（當地冬季），氣溫曲線呈 U 型，不要看到 7 月下雨就判成夏雨。",
-      joke: "老師碎碎念：副熱帶高壓是氣象界的冷氣團體？不，它是熱又乾的那種，夏天到地中海就賴著不走。"
+      joke: "副熱帶高壓是地中海夏天的房客：又熱又乾，一來就賴著不走。"
     },
     {
       topic: "人文地理：人口轉型與高齡化",
       hook: "人口轉型就是出生率和死亡率的賽跑，死亡率先起跑，出生率很晚才追上。",
-      fig: "<svg viewBox='0 0 340 190' width='340' role='img' aria-label='人口轉型模型示意圖'><text x='10' y='16' font-size='13' font-weight='700' style='fill:var(--ink)'>人口轉型模型（示意）</text><line x1='30' y1='160' x2='320' y2='160' style='stroke:var(--ink)'/><line x1='30' y1='30' x2='30' y2='160' style='stroke:var(--ink)'/><g style='stroke:var(--line);stroke-dasharray:3 3'><line x1='90' y1='30' x2='90' y2='160'/><line x1='170' y1='30' x2='170' y2='160'/><line x1='250' y1='30' x2='250' y2='160'/></g><polygon points='90,46 170,62 250,128 250,130 170,120 90,52' style='fill:var(--yellowsoft)'/><polyline points='30,44 90,46 170,62 250,128 320,138' style='fill:none;stroke:var(--red);stroke-width:2'/><polyline points='30,50 90,52 170,120 250,130 320,130' style='fill:none;stroke:var(--blue);stroke-width:2'/><text x='292' y='134' font-size='11' style='fill:var(--red)'>出生</text><text x='292' y='124' font-size='11' style='fill:var(--blue)'>死亡</text><g font-size='11' text-anchor='middle' style='fill:var(--ink)'><text x='60' y='176'>一 高高</text><text x='130' y='176'>二 死亡降</text><text x='210' y='176'>三 出生降</text><text x='285' y='176'>四 低低</text></g><text x='175' y='96' font-size='11' style='fill:var(--ink)'>快速成長</text></svg>",
+      fig: "<svg viewBox='0 0 340 190' width='340' role='img' aria-label='人口轉型模型示意圖'><text x='10' y='16' font-size='13' font-weight='700' style='fill:var(--ink)'>人口轉型模型（示意）</text><line x1='30' y1='160' x2='320' y2='160' style='stroke:var(--ink)'/><line x1='30' y1='30' x2='30' y2='160' style='stroke:var(--ink)'/><g style='stroke:var(--line);stroke-dasharray:3 3'><line x1='90' y1='30' x2='90' y2='160'/><line x1='170' y1='30' x2='170' y2='160'/><line x1='250' y1='30' x2='250' y2='160'/></g><polygon points='90,46 170,62 250,128 250,130 170,120 90,52' style='fill:var(--yellowsoft)'/><polyline points='30,44 90,46 170,62 250,128 320,138' style='fill:none;stroke:var(--red);stroke-width:2'/><polyline points='30,50 90,52 170,120 250,130 320,130' style='fill:none;stroke:var(--blue);stroke-width:2'/><text x='292' y='151' font-size='11' style='fill:var(--red)'>出生</text><text x='292' y='124' font-size='11' style='fill:var(--blue)'>死亡</text><g font-size='11' text-anchor='middle' style='fill:var(--ink)'><text x='60' y='176'>一 高高</text><text x='130' y='176'>二 死亡降</text><text x='210' y='176'>三 出生降</text><text x='285' y='176'>四 低低</text></g><text x='150' y='77' font-size='11' text-anchor='middle' style='fill:var(--ink)'>快速成長</text></svg>",
       figcap: "黃色區域＝出生率減死亡率，就是人口快速成長的時期。",
       points: [
         "<b>自然增加率</b>＝出生率－死亡率（‰）；35‰－8‰＝27‰＝2.7%。",
@@ -219,22 +219,22 @@
       ],
       mnemonic: "七高、十四高、二十超",
       trap: "扶養比的分母是 15–64 歲人口，不是總人口。",
-      joke: "老師碎碎念：人口金字塔從金字塔變成燈籠，再變成倒過來的花瓶，這是地理課最寫實的漫畫。"
+      joke: "人口金字塔從金字塔變成燈籠，再變成倒過來的花瓶，這是地理課最寫實的漫畫。"
     },
     {
       topic: "公民一：我國憲政體制與權力制衡",
       hook: "我國中央政府像一個五人小組，但總統、行政院、立法院三人最常吵架。",
-      fig: "<svg viewBox='0 0 340 200' width='340' role='img' aria-label='總統、行政院、立法院制衡關係圖'><defs><marker id='sC' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M0,0 L10,5 L0,10 z' style='fill:var(--ink)'/></marker></defs><rect x='120' y='10' width='100' height='34' rx='6' style='fill:var(--yellowsoft);stroke:var(--ink)'/><text x='170' y='32' font-size='13' font-weight='700' text-anchor='middle' style='fill:var(--ink)'>總統</text><rect x='20' y='140' width='100' height='34' rx='6' style='fill:var(--bluesoft);stroke:var(--ink)'/><text x='70' y='162' font-size='13' font-weight='700' text-anchor='middle' style='fill:var(--ink)'>行政院</text><rect x='220' y='140' width='100' height='34' rx='6' style='fill:var(--greensoft);stroke:var(--ink)'/><text x='270' y='162' font-size='13' font-weight='700' text-anchor='middle' style='fill:var(--ink)'>立法院</text><g style='stroke:var(--ink)'><line x1='140' y1='44' x2='80' y2='138' marker-end='url(#sC)'/><line x1='200' y1='44' x2='260' y2='138' marker-end='url(#sC)' style='stroke-dasharray:4 3'/><line x1='220' y1='150' x2='122' y2='150' marker-end='url(#sC)'/><line x1='120' y1='166' x2='218' y2='166' marker-end='url(#sC)'/></g><g font-size='10' style='fill:var(--ink)'><text x='20' y='90'>任命院長</text><text x='20' y='104'>（不須立院同意）</text><text x='238' y='84'>被動解散</text><text x='238' y='98'>（不信任案通過後）</text><text x='170' y='144' text-anchor='middle'>不信任案・質詢</text><text x='170' y='184' text-anchor='middle'>覆議（經總統核可）</text></g></svg>",
+      fig: "<svg viewBox='0 0 340 200' width='340' role='img' aria-label='總統、行政院、立法院制衡關係圖'><defs><marker id='sC' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M0,0 L10,5 L0,10 z' style='fill:var(--ink)'/></marker></defs><rect x='120' y='10' width='100' height='34' rx='6' style='fill:var(--yellowsoft);stroke:var(--ink)'/><text x='170' y='32' font-size='13' font-weight='700' text-anchor='middle' style='fill:var(--ink)'>總統</text><rect x='20' y='140' width='100' height='34' rx='6' style='fill:var(--bluesoft);stroke:var(--ink)'/><text x='70' y='162' font-size='13' font-weight='700' text-anchor='middle' style='fill:var(--ink)'>行政院</text><rect x='220' y='140' width='100' height='34' rx='6' style='fill:var(--greensoft);stroke:var(--ink)'/><text x='270' y='162' font-size='13' font-weight='700' text-anchor='middle' style='fill:var(--ink)'>立法院</text><g style='stroke:var(--ink)'><line x1='140' y1='44' x2='80' y2='138' marker-end='url(#sC)'/><line x1='200' y1='44' x2='260' y2='138' marker-end='url(#sC)' style='stroke-dasharray:4 3'/><line x1='220' y1='150' x2='122' y2='150' marker-end='url(#sC)'/><line x1='120' y1='166' x2='218' y2='166' marker-end='url(#sC)'/></g><g font-size='10' style='fill:var(--ink)'><text x='8' y='78'>任命院長</text><text x='2' y='92'>（不須立院同意）</text><text x='238' y='74'>被動解散</text><text x='232' y='88'>（不信任案通過後）</text><text x='170' y='144' text-anchor='middle'>不信任案・質詢</text><text x='170' y='189' text-anchor='middle'>覆議（經總統核可）</text></g></svg>",
       figcap: "實線是平常會用的權力，虛線是「不信任案通過後」才會發動的被動解散。",
       points: [
         "1997 修憲後，<b>行政院院長由總統任命</b>，不須立法院同意。",
         "立法院可對行政院院長提出<b>不信任案</b>；通過後院長應辭職，並得呈請總統<b>解散立法院</b>（被動解散）。",
-        "行政院對立法院議決的法律案、預算案、條約案認為窒礙難行，得經總統核可移請<b>覆議</b>；立法委員二分之一以上決議維持原案，行政院院長應即接受。",
+        "行政院對立法院議決的法律案、預算案、條約案認為窒礙難行，得經總統核可移請<b>覆議</b>；全體立法委員二分之一以上決議維持原案，行政院院長應即接受。",
         "總統、副總統的彈劾案由立法院提出，<b>憲法法庭</b>審理。"
       ],
       mnemonic: "總統任命不用問，立院倒閣換解散，行政覆議過半維持",
       trap: "覆議是「行政院」對立法院提出，不是立法院對行政院；總統不能主動解散立法院，只能在不信任案通過後被動解散。",
-      joke: "老師碎碎念：不信任案像在群組發起「退群投票」，通過了院長要走，但群主（總統）也可能順手把群組解散重開。"
+      joke: "不信任案像在群組發起「退群投票」，通過了院長要走，但群主（總統）也可能順手把群組解散重開。"
     },
     {
       topic: "公民二：比例原則與行政救濟",
@@ -249,7 +249,7 @@
       ],
       mnemonic: "有用、最輕、划算",
       trap: "「目的正當」只是起點；題目常給你一個有用但不是最輕的手段，那是違反必要性，不是適當性。",
-      joke: "老師碎碎念：為了不讓學生遲到就把校門焊死，有用（適當），但顯然不是最輕手段，必要性當場陣亡。"
+      joke: "為了不讓學生遲到就把校門焊死，有用（適當），但顯然不是最輕手段，必要性當場陣亡。"
     },
     {
       topic: "公民三：供需、外部性與比較利益",
@@ -264,7 +264,7 @@
       ],
       mnemonic: "成本外溢做太多，效益外溢做太少",
       trap: "比較利益比的是「機會成本」，不是誰產量大；絕對利益兩項全贏的國家，仍只在一項具比較利益。",
-      joke: "老師碎碎念：外部成本就像室友半夜打電動，他爽到了，你的睡眠被免費徵收了。"
+      joke: "外部成本就像室友半夜打電動，他爽到了，你的睡眠被免費徵收了。"
     }
   ],
 
@@ -389,9 +389,9 @@
     {
       points: 2, topic: "台灣史", level: "中",
       stem: "19 世紀後期，臺灣北部丘陵大量種植某種作物，經大稻埕加工後由淡水出口，主要銷往美國。這項產業的興盛，對臺灣最可能造成下列哪一項影響？",
-      options: ["南部取代北部，成為全臺經濟重心", "北部經濟地位提升，政治重心隨之北移", "清廷因此頒布限制人民渡臺的禁令", "臺灣糖業的主要產區由南部移往北部"],
+      options: ["臺灣停止對中國大陸的貿易，出口全部轉向美國", "漢人進一步往淺山丘陵開墾，與原住民族的衝突增加", "清廷因此頒布限制人民渡臺的禁令", "臺灣糖業的主要產區由南部移往北部"],
       answer: 1,
-      explain: "這項作物是茶。開港後茶、樟腦帶動北部經濟，1875 年設臺北府，建省後巡撫駐臺北，政治重心北移。(A) 方向相反；(C) 渡臺限制是清領初期的政策，且已於 1875 年廢除；(D) 糖業仍以南部為主。"
+      explain: "這項作物是茶。茶樹多種在丘陵坡地，茶園擴張使漢人進一步往淺山開墾，加上樟腦也在山區採製，與原住民族的衝突隨之增加。(A) 對中國大陸的貿易並未停止；(C) 渡臺限制是清領初期的政策，且已於 1875 年廢除；(D) 糖業仍以南部為主。"
     },
     {
       points: 2, topic: "經濟", level: "難",
@@ -403,10 +403,10 @@
     },
     {
       points: 2, topic: "地理技能與GIS", level: "易",
-      stem: "某市政府想找出「距離每一個捷運站 500 公尺範圍內」的所有便利商店。在 GIS 中，最先要使用的空間分析方法是：",
-      options: ["數值地形模型分析", "路網分析", "地圖投影轉換", "環域分析"],
+      stem: "某次強烈颱風過後，山區道路中斷，人員無法進入。研究團隊想盡快掌握大範圍內新增崩塌地的分布與面積，下列哪一種方法最適合？",
+      options: ["依颱風前的地形圖判讀等高線疏密", "以衛星定位接收器到現場逐點定位", "以路網分析找出最短的救援路線", "比對颱風前後兩期的衛星影像"],
       answer: 3,
-      explain: "以捷運站（點）為中心畫出 500 公尺的範圍，就是環域分析，再找出落在範圍內的超商。(A) 處理高程與坡度；(B) 處理沿道路的最短路徑；(C) 是不同座標系統間的轉換。"
+      explain: "衛星影像屬於遙測，不必到現場就能取得大範圍的地表資訊；比對颱風前後兩期影像，就能找出新增的崩塌地並估算面積。(A) 颱風前的地形圖無法呈現颱風後的變化；(B) 人員無法進入，且逐點定位難以涵蓋大範圍；(C) 處理的是道路通行問題，不能找出崩塌地。"
     },
     {
       points: 2, topic: "東亞史", level: "易",
@@ -760,14 +760,10 @@
     },
     {
       type: "open", passage: "p8", points: 3, topic: "自然地理", level: "中",
-      stem: "請從「氣壓帶與風帶的季節移動」說明這個城市為什麼夏季乾燥、冬季較多雨。（作答限 50 字內）",
+      stem: "請先依據氣候圖，指出這個城市降水的季節分配特徵，再從「氣壓帶與風帶的季節移動」說明形成原因。（作答限 50 字內）",
       limit: "50 字內",
-      rubric: [
-        "3 分：①夏季副熱帶高壓北移籠罩，盛行下沉氣流，乾燥少雨；②冬季氣壓帶南移，受西風帶（與鋒面、溫帶氣旋）影響而降雨。兩要件皆正確。",
-        "1–2 分：只答對一個要件；或方向寫反（如「冬季副熱帶高壓北移」）；或只寫「夏天熱所以乾」等未提氣壓帶、風帶。",
-        "0 分：皆錯或空白。"
-      ],
-      sample: "夏季副熱帶高壓北移籠罩，下沉氣流使天氣乾燥；冬季氣壓帶南移，受西風帶與溫帶氣旋影響而多雨。",
+      rubric: ["3 分：三個要件皆正確：①依圖指出降水特徵為夏季乾燥、冬季（或秋冬）多雨；②夏季副熱帶高壓北移籠罩，盛行下沉氣流，乾燥少雨；③冬季氣壓帶南移，受西風帶（與鋒面、溫帶氣旋）影響而降雨。", "1–2 分：每答對一個要件得 1 分；方向寫反（如「冬季副熱帶高壓北移」）的要件不給分；只寫「夏天熱所以乾」等未提氣壓帶、風帶者，原因部分不給分。", "0 分：皆錯或空白。"],
+      sample: "夏乾冬雨。夏季副熱帶高壓北移籠罩，氣流下沉而乾燥；冬季氣壓帶南移，受西風帶影響而多雨。",
       explain: "地中海型氣候分布在約南北緯 30°–40° 的大陸西岸，正好位在副熱帶高壓與西風帶季節交替的地帶。"
     },
     {

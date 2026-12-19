@@ -174,12 +174,12 @@
       ],
       "mnemonic": "圈動詞、數任務、一句話定江山",
       "trap": "題目說「依據甲、乙」，只用甲文，或只用乙圖、沒用乙表，材料運用就不完整。",
-      "joke": "老師碎碎念：題目問你「條件」，你寫了三百字「感受」，就像點了牛肉麵，店家送來一首關於牛的詩。"
+      "joke": "題目問你「條件」，你寫了三百字「感受」，就像點了牛肉麵，店家送來一首關於牛的詩。"
     },
     {
       "topic": "知性題資料判讀：圖表四步讀法",
       "hook": "圖表不會說話，但它很會陷害不看單位的人。",
-      "fig": "<svg viewBox='0 0 340 190' width='340' xmlns='http://www.w3.org/2000/svg' role='img' aria-label='圖表判讀四步驟：標題單位、比較、趨勢、算比例'><line x1='40' y1='150' x2='200' y2='150' style='stroke:var(--ink);stroke-width:1.5'/><line x1='40' y1='40' x2='40' y2='150' style='stroke:var(--ink);stroke-width:1.5'/><rect x='58' y='60' width='22' height='90' style='fill:var(--bluesoft);stroke:var(--blue);stroke-width:1.5'/><rect x='84' y='90' width='22' height='60' style='fill:var(--blue);stroke:var(--blue);stroke-width:1.5'/><rect x='130' y='115' width='22' height='35' style='fill:var(--bluesoft);stroke:var(--blue);stroke-width:1.5'/><rect x='156' y='88' width='22' height='62' style='fill:var(--blue);stroke:var(--blue);stroke-width:1.5'/><line x1='95' y1='62' x2='95' y2='84' style='stroke:var(--red);stroke-width:1.8'/><path d='M92 77.7 L95 84 L98 77.7' style='fill:none;stroke:var(--red);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round'/><line x1='167' y1='108' x2='167' y2='92' style='stroke:var(--green);stroke-width:1.8'/><path d='M170 98.3 L167 92 L164 98.3' style='fill:none;stroke:var(--green);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round'/><text x='40' y='30' font-size='12' text-anchor='start' font-weight='700' style='fill:var(--red)'>單位？</text><rect x='214' y='20' width='120' height='30' rx='6' style='fill:var(--bluesoft);stroke:var(--blue);stroke-width:1.5'/><text x='274' y='39.68' font-size='13' text-anchor='middle' style='fill:var(--ink)'>1 標題、單位</text><rect x='214' y='58' width='120' height='30' rx='6' style='fill:var(--yellowsoft);stroke:var(--yellow);stroke-width:1.5'/><text x='274' y='77.68' font-size='13' text-anchor='middle' style='fill:var(--ink)'>2 前後比較</text><rect x='214' y='96' width='120' height='30' rx='6' style='fill:var(--greensoft);stroke:var(--green);stroke-width:1.5'/><text x='274' y='115.68' font-size='13' text-anchor='middle' style='fill:var(--ink)'>3 找最大變化</text><rect x='214' y='134' width='120' height='30' rx='6' style='fill:var(--purplesoft);stroke:var(--purple);stroke-width:1.5'/><text x='274' y='153.68' font-size='13' text-anchor='middle' style='fill:var(--ink)'>4 算比例</text><text x='120' y='176' font-size='13' text-anchor='middle' font-weight='700' style='fill:var(--ink)'>數字 → 變化 → 意義</text></svg>",
+      "fig": "<svg viewBox='0 0 340 190' width='340' xmlns='http://www.w3.org/2000/svg' role='img' aria-label='圖表判讀四步驟：標題單位、比較、趨勢、算比例'><line x1='40' y1='150' x2='200' y2='150' style='stroke:var(--ink);stroke-width:1.5'/><line x1='40' y1='40' x2='40' y2='150' style='stroke:var(--ink);stroke-width:1.5'/><rect x='58' y='60' width='22' height='90' style='fill:var(--bluesoft);stroke:var(--blue);stroke-width:1.5'/><rect x='84' y='90' width='22' height='60' style='fill:var(--blue);stroke:var(--blue);stroke-width:1.5'/><rect x='130' y='115' width='22' height='35' style='fill:var(--bluesoft);stroke:var(--blue);stroke-width:1.5'/><rect x='156' y='88' width='22' height='62' style='fill:var(--blue);stroke:var(--blue);stroke-width:1.5'/><line x1='95' y1='62' x2='95' y2='84' style='stroke:var(--red);stroke-width:1.8'/><path d='M92 77.7 L95 84 L98 77.7' style='fill:none;stroke:var(--red);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round'/><line x1='141' y1='109' x2='141' y2='91' style='stroke:var(--green);stroke-width:1.8'/><path d='M144 97.3 L141 91 L138 97.3' style='fill:none;stroke:var(--green);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round'/><text x='40' y='30' font-size='12' text-anchor='start' font-weight='700' style='fill:var(--red)'>單位？</text><rect x='214' y='20' width='120' height='30' rx='6' style='fill:var(--bluesoft);stroke:var(--blue);stroke-width:1.5'/><text x='274' y='39.68' font-size='13' text-anchor='middle' style='fill:var(--ink)'>1 標題、單位</text><rect x='214' y='58' width='120' height='30' rx='6' style='fill:var(--yellowsoft);stroke:var(--yellow);stroke-width:1.5'/><text x='274' y='77.68' font-size='13' text-anchor='middle' style='fill:var(--ink)'>2 前後比較</text><rect x='214' y='96' width='120' height='30' rx='6' style='fill:var(--greensoft);stroke:var(--green);stroke-width:1.5'/><text x='274' y='115.68' font-size='13' text-anchor='middle' style='fill:var(--ink)'>3 找最大變化</text><rect x='214' y='134' width='120' height='30' rx='6' style='fill:var(--purplesoft);stroke:var(--purple);stroke-width:1.5'/><text x='274' y='153.68' font-size='13' text-anchor='middle' style='fill:var(--ink)'>4 算比例</text><text x='120' y='176' font-size='13' text-anchor='middle' font-weight='700' style='fill:var(--ink)'>數字 → 變化 → 意義</text></svg>",
       "figcap": "讀圖要從單位開始，最後一定要說出「這代表什麼」。",
       "points": [
         "先看<b>標題與單位</b>：「每日平均」和「每週總計」差七倍，「瓶」和「份」不能直接相加說成同一件事。",
@@ -190,7 +190,7 @@
       ],
       "mnemonic": "先看單位，再比前後；算出比例，說出意義",
       "trap": "把相關當因果：圖只說「調整後無糖飲料賣得多」，不一定能推論「學生更健康了」。",
-      "joke": "老師碎碎念：看到長條圖就寫「由圖可知，生命很可貴」的同學，請把圖表當朋友，不要當插畫。"
+      "joke": "看到長條圖就寫「由圖可知，生命很可貴」的同學，請把圖表當朋友，不要當插畫。"
     },
     {
       "topic": "論點—論據—論證：知性題的三角架",
@@ -205,7 +205,7 @@
       ],
       "mnemonic": "主張—證據—所以，缺一不可",
       "trap": "引用了數據卻沒有解釋，閱卷老師只會看到「搬運」，看不到「思考」。",
-      "joke": "老師碎碎念：論證就像男女朋友吵架時說的「所以呢？」——你得回答得出來。"
+      "joke": "論證就像男女朋友吵架時說的「所以呢？」——你得回答得出來。"
     },
     {
       "topic": "80 字短答術：4 分題不要寫成小說",
@@ -220,12 +220,12 @@
       ],
       "mnemonic": "一句概念，一句證據，八十字內收工",
       "trap": "只寫特點、忘了數據（或反過來），評分原則會直接落在 B 級 2 分。",
-      "joke": "老師碎碎念：80 字的題目寫了 120 字，就像搭電梯限重 80 公斤，你帶了一台冰箱進去還問為什麼響。"
+      "joke": "80 字的題目寫了 120 字，就像搭電梯限重 80 公斤，你帶了一台冰箱進去還問為什麼響。"
     },
     {
       "topic": "段落結構：400 字的四格漫畫",
       "hook": "400 字不是一篇作文，比較像四格漫畫：起、承、轉、合，每格只放一件事。",
-      "fig": "<svg viewBox='0 0 340 170' width='340' xmlns='http://www.w3.org/2000/svg' role='img' aria-label='400 字論述的四段配置長條圖'><rect x='10' y='40' width='40.5' height='50' rx='4' style='fill:var(--redsoft);stroke:var(--red);stroke-width:1.5'/><text x='31.25' y='30' font-size='12' text-anchor='middle' font-weight='700' style='fill:var(--ink)'>立場</text><text x='31.25' y='72' font-size='12' text-anchor='middle' style='fill:var(--ink)'>約50字</text><rect x='52.5' y='40' width='91.5' height='50' rx='4' style='fill:var(--bluesoft);stroke:var(--blue);stroke-width:1.5'/><text x='99.25' y='30' font-size='12' text-anchor='middle' font-weight='700' style='fill:var(--ink)'>論據一（效果）</text><text x='99.25' y='72' font-size='12' text-anchor='middle' style='fill:var(--ink)'>約110字</text><rect x='146' y='40' width='91.5' height='50' rx='4' style='fill:var(--yellowsoft);stroke:var(--yellow);stroke-width:1.5'/><text x='192.75' y='30' font-size='12' text-anchor='middle' font-weight='700' style='fill:var(--ink)'>論據二（疑慮）</text><text x='192.75' y='72' font-size='12' text-anchor='middle' style='fill:var(--ink)'>約110字</text><rect x='239.5' y='40' width='83' height='50' rx='4' style='fill:var(--greensoft);stroke:var(--green);stroke-width:1.5'/><text x='282' y='30' font-size='12' text-anchor='middle' font-weight='700' style='fill:var(--ink)'>條件＋結論</text><text x='282' y='72' font-size='12' text-anchor='middle' style='fill:var(--ink)'>約100字</text><text x='170' y='120' font-size='13' text-anchor='middle' font-weight='700' style='fill:var(--ink)'>第一段就表態，最後一段回扣題目</text><text x='170' y='142' font-size='12' text-anchor='middle' style='fill:var(--mute)'>每段開頭一句「主題句」，老師掃一眼就懂</text></svg>",
+      "fig": "<svg viewBox='0 0 340 170' width='340' xmlns='http://www.w3.org/2000/svg' role='img' aria-label='400 字論述的四段配置長條圖'><rect x='10' y='40' width='40.5' height='50' rx='4' style='fill:var(--redsoft);stroke:var(--red);stroke-width:1.5'/><text x='31.25' y='30' font-size='12' text-anchor='middle' font-weight='700' style='fill:var(--ink)'>立場</text><text x='31.25' y='72' font-size='12' text-anchor='middle' style='fill:var(--ink)'><tspan x='31.25' y='62'>約</tspan><tspan x='31.25' y='78'>50字</tspan></text><rect x='52.5' y='40' width='91.5' height='50' rx='4' style='fill:var(--bluesoft);stroke:var(--blue);stroke-width:1.5'/><text x='99.25' y='30' font-size='12' text-anchor='middle' font-weight='700' style='fill:var(--ink)'>論據一（效果）</text><text x='99.25' y='72' font-size='12' text-anchor='middle' style='fill:var(--ink)'>約110字</text><rect x='146' y='40' width='91.5' height='50' rx='4' style='fill:var(--yellowsoft);stroke:var(--yellow);stroke-width:1.5'/><text x='192.75' y='30' font-size='12' text-anchor='middle' font-weight='700' style='fill:var(--ink)'>論據二（疑慮）</text><text x='192.75' y='72' font-size='12' text-anchor='middle' style='fill:var(--ink)'>約110字</text><rect x='239.5' y='40' width='83' height='50' rx='4' style='fill:var(--greensoft);stroke:var(--green);stroke-width:1.5'/><text x='282' y='30' font-size='12' text-anchor='middle' font-weight='700' style='fill:var(--ink)'>條件＋結論</text><text x='282' y='72' font-size='12' text-anchor='middle' style='fill:var(--ink)'>約100字</text><text x='170' y='120' font-size='13' text-anchor='middle' font-weight='700' style='fill:var(--ink)'>第一段就表態，最後一段回扣題目</text><text x='170' y='142' font-size='12' text-anchor='middle' style='fill:var(--mute)'>每段開頭一句「主題句」，老師掃一眼就懂</text></svg>",
       "figcap": "四段、約 370 字，最後留一點空間修改。",
       "points": [
         "<b>第一段（約 50 字）</b>：直接表態，可帶一點題目的關鍵詞。",
@@ -235,12 +235,12 @@
       ],
       "mnemonic": "表態—撐住—轉個彎—收回來",
       "trap": "把 400 字寫成一大段不分段，內容再好也很難拿到「結構嚴謹」的評語。",
-      "joke": "老師碎碎念：不分段的 400 字就像沒有標點的 LINE 訊息，讀的人會先嘆氣再開始讀。"
+      "joke": "不分段的 400 字就像沒有標點的 LINE 訊息，讀的人會先嘆氣再開始讀。"
     },
     {
       "topic": "開頭五招與結尾三式",
       "hook": "開頭決定閱卷老師要不要坐直，結尾決定他手上的筆停在 A 還是 B+。",
-      "fig": "<svg viewBox='0 0 340 200' width='340' xmlns='http://www.w3.org/2000/svg' role='img' aria-label='開頭五招與結尾三式示意'><text x='10' y='18' font-size='14' text-anchor='start' font-weight='700' style='fill:var(--ink)'>開頭五招</text><rect x='10' y='28' width='60' height='30' rx='6' style='fill:var(--redsoft);stroke:var(--red);stroke-width:1.5'/><text x='40' y='46.96' font-size='11' text-anchor='middle' style='fill:var(--ink)'>開門見山</text><rect x='75' y='28' width='60' height='30' rx='6' style='fill:var(--bluesoft);stroke:var(--blue);stroke-width:1.5'/><text x='105' y='46.96' font-size='11' text-anchor='middle' style='fill:var(--ink)'>場景切入</text><rect x='140' y='28' width='60' height='30' rx='6' style='fill:var(--yellowsoft);stroke:var(--yellow);stroke-width:1.5'/><text x='170' y='46.96' font-size='11' text-anchor='middle' style='fill:var(--ink)'>提問</text><rect x='205' y='28' width='60' height='30' rx='6' style='fill:var(--greensoft);stroke:var(--green);stroke-width:1.5'/><text x='235' y='46.96' font-size='11' text-anchor='middle' style='fill:var(--ink)'>引言／數據</text><rect x='270' y='28' width='60' height='30' rx='6' style='fill:var(--purplesoft);stroke:var(--purple);stroke-width:1.5'/><text x='300' y='46.96' font-size='11' text-anchor='middle' style='fill:var(--ink)'>反差對比</text><text x='10' y='92' font-size='14' text-anchor='start' font-weight='700' style='fill:var(--ink)'>結尾三式</text><rect x='10' y='102' width='100' height='34' rx='6' style='fill:var(--bluesoft);stroke:var(--blue);stroke-width:1.5'/><text x='60' y='123.68' font-size='13' text-anchor='middle' style='fill:var(--ink)'>回扣題目</text><rect x='120' y='102' width='100' height='34' rx='6' style='fill:var(--greensoft);stroke:var(--green);stroke-width:1.5'/><text x='170' y='123.68' font-size='13' text-anchor='middle' style='fill:var(--ink)'>呼應開頭</text><rect x='230' y='102' width='100' height='34' rx='6' style='fill:var(--purplesoft);stroke:var(--purple);stroke-width:1.5'/><text x='280' y='123.68' font-size='13' text-anchor='middle' style='fill:var(--ink)'>昇華意象</text><path d='M170 150 C 260 190, 80 190, 170 150' style='fill:none;stroke:var(--mute);stroke-width:1.5;stroke-dasharray:4 3'/><text x='170' y='196' font-size='12' text-anchor='middle' style='fill:var(--mute)'>頭尾接起來，文章就成了一個圓</text></svg>",
+      "fig": "<svg viewBox='0 0 340 200' width='340' xmlns='http://www.w3.org/2000/svg' role='img' aria-label='開頭五招與結尾三式示意'><text x='10' y='18' font-size='14' text-anchor='start' font-weight='700' style='fill:var(--ink)'>開頭五招</text><rect x='10' y='28' width='60' height='30' rx='6' style='fill:var(--redsoft);stroke:var(--red);stroke-width:1.5'/><text x='40' y='46.96' font-size='11' text-anchor='middle' style='fill:var(--ink)'>開門見山</text><rect x='75' y='28' width='60' height='30' rx='6' style='fill:var(--bluesoft);stroke:var(--blue);stroke-width:1.5'/><text x='105' y='46.96' font-size='11' text-anchor='middle' style='fill:var(--ink)'>場景切入</text><rect x='140' y='28' width='50' height='30' rx='6' style='fill:var(--yellowsoft);stroke:var(--yellow);stroke-width:1.5'/><text x='165' y='46.96' font-size='11' text-anchor='middle' style='fill:var(--ink)'>提問</text><rect x='195' y='28' width='70' height='30' rx='6' style='fill:var(--greensoft);stroke:var(--green);stroke-width:1.5'/><text x='230' y='46.96' font-size='11' text-anchor='middle' style='fill:var(--ink)'>引言／數據</text><rect x='270' y='28' width='60' height='30' rx='6' style='fill:var(--purplesoft);stroke:var(--purple);stroke-width:1.5'/><text x='300' y='46.96' font-size='11' text-anchor='middle' style='fill:var(--ink)'>反差對比</text><text x='10' y='92' font-size='14' text-anchor='start' font-weight='700' style='fill:var(--ink)'>結尾三式</text><rect x='10' y='102' width='100' height='34' rx='6' style='fill:var(--bluesoft);stroke:var(--blue);stroke-width:1.5'/><text x='60' y='123.68' font-size='13' text-anchor='middle' style='fill:var(--ink)'>回扣題目</text><rect x='120' y='102' width='100' height='34' rx='6' style='fill:var(--greensoft);stroke:var(--green);stroke-width:1.5'/><text x='170' y='123.68' font-size='13' text-anchor='middle' style='fill:var(--ink)'>呼應開頭</text><rect x='230' y='102' width='100' height='34' rx='6' style='fill:var(--purplesoft);stroke:var(--purple);stroke-width:1.5'/><text x='280' y='123.68' font-size='13' text-anchor='middle' style='fill:var(--ink)'>昇華意象</text><circle cx='170' cy='161' r='17' style='fill:none;stroke:var(--mute);stroke-width:1.5;stroke-dasharray:4 3'/><text x='170' y='196' font-size='12' text-anchor='middle' style='fill:var(--mute)'>頭尾接起來，文章就成了一個圓</text></svg>",
       "figcap": "知性題偏好開門見山；情意題偏好場景切入、結尾呼應開頭。",
       "points": [
         "<b>開門見山</b>：知性題第一句就表態，最安全。",
@@ -251,7 +251,7 @@
       ],
       "mnemonic": "頭要快，尾要圓",
       "trap": "開頭繞了三段才進題，閱卷老師讀到第 150 字還不知道你要寫什麼。",
-      "joke": "老師碎碎念：開頭引用三句名人名言的文章，老師都懷疑是名人來考學測。"
+      "joke": "開頭引用三句名人名言的文章，老師都懷疑是名人來考學測。"
     },
     {
       "topic": "情意題取材：小事寫深",
@@ -266,7 +266,7 @@
       ],
       "mnemonic": "大題材縮小，小畫面放慢，慢鏡頭挖深",
       "trap": "一篇寫了三件事（爺爺、畢業、寵物），每件都點到為止，結果三件都不深。",
-      "joke": "老師碎碎念：閱卷老師一天看幾百篇「阿嬤過世」，能讓他記住的，是你阿嬤獨一無二的那個小習慣。"
+      "joke": "閱卷老師一天看幾百篇「阿嬤過世」，能讓他記住的，是你阿嬤獨一無二的那個小習慣。"
     },
     {
       "topic": "感官摹寫：五感全開",
@@ -281,7 +281,7 @@
       ],
       "mnemonic": "眼耳鼻手心，寫到讀者也在現場",
       "trap": "形容詞堆疊（美麗的、燦爛的、溫暖的陽光）不是摹寫，是形容詞展覽。",
-      "joke": "老師碎碎念：寫「空氣中瀰漫著幸福的味道」的同學，請具體說明幸福聞起來是滷肉飯還是洗衣精。"
+      "joke": "寫「空氣中瀰漫著幸福的味道」的同學，請具體說明幸福聞起來是滷肉飯還是洗衣精。"
     },
     {
       "topic": "轉化與象徵：讓物件替你說話",
@@ -296,12 +296,12 @@
       ],
       "mnemonic": "一物到底，首尾相連",
       "trap": "象徵用得太多太雜（一下是燈、一下是橋、一下是海），讀者會迷路。",
-      "joke": "老師碎碎念：象徵不是撒糖粉，撒一整罐只會讓文章變成蛋糕店的地板。"
+      "joke": "象徵不是撒糖粉，撒一整罐只會讓文章變成蛋糕店的地板。"
     },
     {
       "topic": "時間管理：90 分鐘怎麼分",
       "hook": "國寫最常見的結局：知性題寫得很漂亮，情意題寫到第三段時鐘聲響起。",
-      "fig": "<svg viewBox='0 0 340 182' width='340' xmlns='http://www.w3.org/2000/svg' role='img' aria-label='90 分鐘時間配置長條圖'><rect x='10' y='50' width='17' height='44' rx='3' style='fill:var(--purplesoft);stroke:var(--purple);stroke-width:1.5'/><rect x='28' y='50' width='27.8' height='44' rx='3' style='fill:var(--bluesoft);stroke:var(--blue);stroke-width:1.5'/><rect x='56.8' y='50' width='107' height='44' rx='3' style='fill:var(--greensoft);stroke:var(--green);stroke-width:1.5'/><rect x='164.8' y='50' width='150.20000000000002' height='44' rx='3' style='fill:var(--redsoft);stroke:var(--red);stroke-width:1.5'/><rect x='316' y='50' width='17' height='44' rx='3' style='fill:var(--yellowsoft);stroke:var(--yellow);stroke-width:1.5'/><text x='110.8' y='40' font-size='12' text-anchor='middle' style='fill:var(--ink)'>問題二</text><text x='110.8' y='77' font-size='12' text-anchor='middle' font-weight='700' style='fill:var(--ink)'>30分</text><text x='240.40000000000003' y='40' font-size='12' text-anchor='middle' style='fill:var(--ink)'>情意題</text><text x='240.40000000000003' y='77' font-size='12' text-anchor='middle' font-weight='700' style='fill:var(--ink)'>42分</text><text x='42.4' y='40' font-size='12' text-anchor='middle' style='fill:var(--ink)'>問題一 8分</text><text x='10' y='112' font-size='11' text-anchor='start' style='fill:var(--mute)'>審題 5分</text><text x='334' y='112' font-size='11' text-anchor='end' style='fill:var(--mute)'>檢查 5分</text></svg>",
+      "fig": "<svg viewBox='0 0 340 124' width='340' xmlns='http://www.w3.org/2000/svg' role='img' aria-label='90 分鐘時間配置長條圖'><rect x='10' y='50' width='17' height='44' rx='3' style='fill:var(--purplesoft);stroke:var(--purple);stroke-width:1.5'/><rect x='28' y='50' width='27.8' height='44' rx='3' style='fill:var(--bluesoft);stroke:var(--blue);stroke-width:1.5'/><rect x='56.8' y='50' width='107' height='44' rx='3' style='fill:var(--greensoft);stroke:var(--green);stroke-width:1.5'/><rect x='164.8' y='50' width='150.20000000000002' height='44' rx='3' style='fill:var(--redsoft);stroke:var(--red);stroke-width:1.5'/><rect x='316' y='50' width='17' height='44' rx='3' style='fill:var(--yellowsoft);stroke:var(--yellow);stroke-width:1.5'/><text x='110.8' y='40' font-size='12' text-anchor='middle' style='fill:var(--ink)'>問題二</text><text x='110.8' y='77' font-size='12' text-anchor='middle' font-weight='700' style='fill:var(--ink)'>30分</text><text x='240.40000000000003' y='40' font-size='12' text-anchor='middle' style='fill:var(--ink)'>情意題</text><text x='240.40000000000003' y='77' font-size='12' text-anchor='middle' font-weight='700' style='fill:var(--ink)'>42分</text><text x='42.4' y='40' font-size='12' text-anchor='middle' style='fill:var(--ink)'>問題一 8分</text><text x='10' y='112' font-size='11' text-anchor='start' style='fill:var(--mute)'>審題 5分</text><text x='334' y='112' font-size='11' text-anchor='end' style='fill:var(--mute)'>檢查 5分</text></svg>",
       "figcap": "兩大題各 25 分，時間也要接近對半。",
       "points": [
         "<b>審題 5 分</b>：兩大題一起看，先決定情意題要寫什麼，讓大腦背景運轉。",
@@ -311,7 +311,7 @@
       ],
       "mnemonic": "五八三十四二五，寫完還有時間補",
       "trap": "寫到另一大題的作答區會扣 1 分；交卷前一定要確認位置。",
-      "joke": "老師碎碎念：沒寫完的情意題，就像沒煮熟的泡麵——你很努力，但大家都覺得可惜。"
+      "joke": "沒寫完的情意題，就像沒煮熟的泡麵——你很努力，但大家都覺得可惜。"
     },
     {
       "topic": "常見扣分：離題、字數、錯字、標點",
@@ -327,13 +327,13 @@
       ],
       "mnemonic": "題不離、字不超、字要對、點要清",
       "trap": "用鉛筆或藍筆作答、字跡潦草到老師無法辨識，都可能吃虧；國寫要用黑色墨水筆。",
-      "joke": "老師碎碎念：「在接再厲」這種錯字，在閱卷現場的殺傷力大概等於在告白信上寫錯對方名字。"
+      "joke": "「在接再厲」這種錯字，在閱卷現場的殺傷力大概等於在告白信上寫錯對方名字。"
     },
     {
       "topic": "從 C 到 A 的改寫示範",
       "hook": "同一件事，C 級寫「發生了什麼」，A 級寫「為什麼忘不了」。",
-      "fig": "<svg viewBox='0 0 340 200' width='340' xmlns='http://www.w3.org/2000/svg' role='img' aria-label='同一段內容從 C 級改寫到 A 級的對照'><rect x='10' y='10' width='320' height='22' rx='4' style='fill:var(--redsoft);stroke:var(--red);stroke-width:1.5'/><text x='170' y='25.32' font-size='12' text-anchor='middle' style='fill:var(--ink)'>C：那天外婆幫我拉書包，我很感動，覺得很溫暖。</text><line x1='170' y1='36' x2='170' y2='52' style='stroke:var(--mute);stroke-width:1.8'/><path d='M167 45.7 L170 52 L173 45.7' style='fill:none;stroke:var(--mute);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round'/><rect x='10' y='54' width='320' height='22' rx='4' style='fill:var(--yellowsoft);stroke:var(--yellow);stroke-width:1.5'/><text x='170' y='69.32' font-size='12' text-anchor='middle' style='fill:var(--ink)'>B：外婆認不出我，卻幫我拉正肩帶，我很想哭。</text><line x1='170' y1='80' x2='170' y2='96' style='stroke:var(--mute);stroke-width:1.8'/><path d='M167 89.7 L170 96 L173 89.7' style='fill:none;stroke:var(--mute);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round'/><rect x='10' y='98' width='320' height='58' rx='4' style='fill:var(--greensoft);stroke:var(--green);stroke-width:1.5'/><text x='18' y='118' font-size='12' text-anchor='start' style='fill:var(--ink)'>A：她指節冰涼，卻用同樣的力道輕扯兩下——</text><text x='18' y='136' font-size='12' text-anchor='start' style='fill:var(--ink)'>一個幾乎忘了我名字的人，身體卻還記得</text><text x='18' y='152' font-size='12' text-anchor='start' style='fill:var(--ink)'>怎麼照顧我。</text><text x='170' y='182' font-size='14' text-anchor='middle' font-weight='700' style='fill:var(--ink)'>加細節 → 加對比 → 加意義</text></svg>",
-      "figcap": "每升一級，只多做一件事。",
+      "fig": "<svg viewBox='0 0 340 200' width='340' xmlns='http://www.w3.org/2000/svg' role='img' aria-label='同一段內容從 C 級改寫到 A 級的對照'><rect x='10' y='10' width='320' height='22' rx='4' style='fill:var(--redsoft);stroke:var(--red);stroke-width:1.5'/><text x='170' y='25.32' font-size='12' text-anchor='middle' style='fill:var(--ink)'>C：那天外婆幫我拉書包，我很感動，覺得很溫暖。</text><line x1='170' y1='36' x2='170' y2='52' style='stroke:var(--mute);stroke-width:1.8'/><path d='M167 45.7 L170 52 L173 45.7' style='fill:none;stroke:var(--mute);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round'/><rect x='10' y='54' width='320' height='22' rx='4' style='fill:var(--yellowsoft);stroke:var(--yellow);stroke-width:1.5'/><text x='170' y='69.32' font-size='12' text-anchor='middle' style='fill:var(--ink)'>B：外婆認不出我，卻幫我拉正肩帶，我很想哭。</text><line x1='170' y1='80' x2='170' y2='96' style='stroke:var(--mute);stroke-width:1.8'/><path d='M167 89.7 L170 96 L173 89.7' style='fill:none;stroke:var(--mute);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round'/><rect x='10' y='98' width='320' height='62' rx='4' style='fill:var(--greensoft);stroke:var(--green);stroke-width:1.5'/><text x='18' y='116' font-size='12' text-anchor='start' style='fill:var(--ink)'>A：她指節冰涼，卻用同樣的力道輕扯兩下——</text><text x='18' y='134' font-size='12' text-anchor='start' style='fill:var(--ink)'>一個幾乎忘了我名字的人，身體卻還記得</text><text x='18' y='152' font-size='12' text-anchor='start' style='fill:var(--ink)'>怎麼照顧我。</text><text x='170' y='182' font-size='14' text-anchor='middle' font-weight='700' style='fill:var(--ink)'>加細節 → 加對比 → 加意義</text></svg>",
+      "figcap": "每升一級，就多做一點：細節、對比、意義。",
       "points": [
         "<b>C → B</b>：把抽象感受換成具體事件（「認不出我」「拉正肩帶」）。",
         "<b>B → A</b>：加入<b>對比</b>（忘了名字／記得照顧）與<b>細節</b>（冰涼、兩下），讓讀者自己感受到，而不是你告訴他「我很感動」。",
@@ -342,7 +342,7 @@
       ],
       "mnemonic": "少說感動，多給畫面；少給結論，多給理由",
       "trap": "以為加很多成語、修辭就會升級，其實閱卷老師看的是「具體」和「深度」。",
-      "joke": "老師碎碎念：「我很感動」四個字是作文界的免洗筷，方便，但沒有人會記得它。"
+      "joke": "「我很感動」四個字是作文界的免洗筷，方便，但沒有人會記得它。"
     }
   ],
   "passages": {

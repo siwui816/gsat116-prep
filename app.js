@@ -878,8 +878,8 @@ function radicals(root) {
   });
 }
 /* 數學與標音排版：平均符號的橫線、上下標、算式和注音不要斷在中間 */
-const SUPS = {'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁺':'+','⁻':'−','ⁿ':'n','ʳ':'r','ᵗ':'t'};
-const TOK = /([A-Za-z])\u0304|ȳ|[⁰¹²³⁴-⁹⁺⁻ⁿʳᵗ]+|[₀-₉ₙᵢ]+|＿{2,}|_{2,}|[ㄅ-ㄯˊˇˋ˙]{2,}/g;
+const SUPS = {'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁺':'+','⁻':'−','ⁿ':'n','ʳ':'r','ᵗ':'t','ˣ':'x'};
+const TOK = /([A-Za-z])\u0304|ȳ|[⁰¹²³⁴-⁹⁺⁻ⁿʳᵗˣ]+|[₀-₉ₙᵢ]+|＿{2,}|_{2,}|[ㄅ-ㄯˊˇˋ˙]{2,}/g;
 function glue(s) {
   return s
     .replace(/([(（])([^()（）\u4e00-\u9fff]{1,16})(?=[)）])/g, (m, a, b) => /[\d+−=]|^[^,]{1,3}(, [^,]{1,3})+$/.test(b) ? a + b.replace(/ /g, '\u00a0') : m)
@@ -893,7 +893,26 @@ function glue(s) {
     .replace(/[^ \u4e00-\u9fff，。、；：（）「」]{17,}/g, m => m.replace(/\u2060([＋－×÷＝])\u2060?/g, '$1').replace(/\u00a0(?=[=<>≤≥≈＝])/g, ' '))
     .replace(/(\d) (?=(?:[A-Z][a-z]?)+(?:$|[₀-₉(]))/g, '$1\u00a0');
 }
+/* 圖裡的上下標：Unicode 小字太細，改用 tspan 抬高、放低 */
+const SUBN = {'ₙ':'n','ᵢ':'i','ₐ':'a','ₓ':'x'};
+function svgType(root) {
+  root.querySelectorAll('svg text').forEach(t => [...t.childNodes].forEach(n => {
+    if (n.nodeType !== 3 || !/[⁰¹²³⁴-⁹⁺⁻ⁿʳᵗˣ₀-₉ₙᵢₐₓ]/.test(n.data)) return;
+    const f = document.createDocumentFragment(); let back = 0;
+    n.data.split(/([⁰¹²³⁴-⁹⁺⁻ⁿʳᵗˣ]+|[₀-₉ₙᵢₐₓ]+)/).filter(Boolean).forEach(s => {
+      const e = document.createElementNS('http://www.w3.org/2000/svg', 'tspan'), up = SUPS[s[0]], dn = /[₀-₉ₙᵢₐₓ]/.test(s[0]);
+      const fs = parseFloat(getComputedStyle(t).fontSize) || 12;
+      const to = up ? -fs * .34 : dn ? fs * .2 : 0;
+      if (to !== back) e.setAttribute('dy', (to - back).toFixed(2));
+      if (up || dn) e.setAttribute('font-size', (fs * .78).toFixed(1));
+      e.textContent = [...s].map(c => up ? SUPS[c] : dn ? SUBN[c] || c.charCodeAt(0) - 0x2080 : c).join('');
+      back = to; f.append(e);
+    });
+    n.replaceWith(f);
+  }));
+}
 function typeset(root) {
+  svgType(root);
   radicals(root);
   const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), list = [];
   while (w.nextNode()) { const p = w.currentNode.parentElement; if (!p.closest('svg,textarea,.rs,.ov,.nw:not(.rt)')) list.push(w.currentNode); }

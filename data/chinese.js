@@ -82,17 +82,17 @@
         "形聲字的聲旁只是「古代大概的音」，今天常常對不上，<b>湍</b>急（ㄊㄨㄢ）、<b>揣</b>測（ㄔㄨㄞˇ）就是經典對照。",
         "同音組要背：<b>棧</b>道／<b>綻</b>放（ㄓㄢˋ）；不同音組也要背：<b>贍</b>養（ㄕㄢˋ）／<b>瞻</b>仰（ㄓㄢ）、<b>縝</b>密（ㄓㄣˇ）／<b>慎</b>重（ㄕㄣˋ）。",
         "破音字看意思：天地<b>曾</b>不能以一瞬（ㄗㄥ，竟然）／<b>曾</b>經（ㄘㄥˊ）；<b>樂</b>山樂水（ㄧㄠˋ，喜愛）。",
-        "比對時連聲調一起比，ㄔㄨㄞˇ 和 ㄔㄨㄢˇ 差一個介音就是兩個世界。"
+        "比對時連聲調一起比，ㄔㄨㄞˇ 和 ㄔㄨㄢˇ 只差一個韻母（ㄞ／ㄢ）就是兩個世界。"
       ],
       mnemonic: "聲旁只是參考，字典才是法律",
       trap: "題目問「讀音相同」時，常放一組「韻母相同、聲調不同」的選項，專門收割看太快的人。",
-      joke: "老師碎碎念：你把「揣測」念成「ㄊㄨㄢ測」，揣字本人在字典裡揣測了半天，還是想不通你從哪裡學的。"
+      joke: "你把「揣測」念成「ㄊㄨㄢ測」，揣字本人在字典裡揣測了半天，還是想不通你從哪裡學的。"
     },
     {
       topic: "字形：成語錯字黑名單",
       hook: "成語的字是祖傳的，不能因為你覺得「勵」比較勵志就換掉。",
-      fig: "<svg viewBox='0 0 340 210' width='340' role='img' aria-label='常見成語錯字與正確寫法對照'><text x='80' y='20' font-size='14' text-anchor='middle' font-weight='700' style='fill:var(--red)'>常見錯法</text><text x='255' y='20' font-size='14' text-anchor='middle' font-weight='700' style='fill:var(--green)'>正確寫法</text><g font-size='15'><rect x='20' y='32' width='120' height='30' rx='6' style='fill:var(--redsoft);stroke:var(--red);stroke-width:1.2'/><text x='80' y='52' text-anchor='middle' style='fill:var(--ink)'>按步就班</text><rect x='195' y='32' width='120' height='30' rx='6' style='fill:var(--greensoft);stroke:var(--green);stroke-width:1.2'/><text x='255' y='52' text-anchor='middle' style='fill:var(--ink)'>按部就班</text><rect x='20' y='70' width='120' height='30' rx='6' style='fill:var(--redsoft);stroke:var(--red);stroke-width:1.2'/><text x='80' y='90' text-anchor='middle' style='fill:var(--ink)'>一股作氣</text><rect x='195' y='70' width='120' height='30' rx='6' style='fill:var(--greensoft);stroke:var(--green);stroke-width:1.2'/><text x='255' y='90' text-anchor='middle' style='fill:var(--ink)'>一鼓作氣</text><rect x='20' y='108' width='120' height='30' rx='6' style='fill:var(--redsoft);stroke:var(--red);stroke-width:1.2'/><text x='80' y='128' text-anchor='middle' style='fill:var(--ink)'>再接再勵</text><rect x='195' y='108' width='120' height='30' rx='6' style='fill:var(--greensoft);stroke:var(--green);stroke-width:1.2'/><text x='255' y='128' text-anchor='middle' style='fill:var(--ink)'>再接再厲</text><rect x='20' y='146' width='120' height='30' rx='6' style='fill:var(--redsoft);stroke:var(--red);stroke-width:1.2'/><text x='80' y='166' text-anchor='middle' style='fill:var(--ink)'>迫不急待</text><rect x='195' y='146' width='120' height='30' rx='6' style='fill:var(--greensoft);stroke:var(--green);stroke-width:1.2'/><text x='255' y='166' text-anchor='middle' style='fill:var(--ink)'>迫不及待</text></g><g style='stroke:var(--mute);stroke-width:1.5;fill:none'><path d='M148 47 h38 l-6 -5 M186 47 l-6 5'/><path d='M148 85 h38 l-6 -5 M186 85 l-6 5'/><path d='M148 123 h38 l-6 -5 M186 123 l-6 5'/><path d='M148 161 h38 l-6 -5 M186 161 l-6 5'/></g><text x='170' y='200' font-size='12' text-anchor='middle' style='fill:var(--mute)'>部＝部署；鼓＝擊鼓；厲＝磨利；及＝趕上</text></svg>",
-      figcap: "每個正確字背後都有一個典故，記意思比死背字形牢靠。",
+      fig: "<svg viewBox='0 0 340 210' width='340' role='img' aria-label='常見成語錯字與正確寫法對照'><text x='80' y='20' font-size='14' text-anchor='middle' font-weight='700' style='fill:var(--red)'>常見錯法</text><text x='255' y='20' font-size='14' text-anchor='middle' font-weight='700' style='fill:var(--green)'>正確寫法</text><g font-size='15'><rect x='20' y='32' width='120' height='30' rx='6' style='fill:var(--redsoft);stroke:var(--red);stroke-width:1.2'/><text x='80' y='52' text-anchor='middle' style='fill:var(--ink)'>按步就班</text><rect x='195' y='32' width='120' height='30' rx='6' style='fill:var(--greensoft);stroke:var(--green);stroke-width:1.2'/><text x='255' y='52' text-anchor='middle' style='fill:var(--ink)'>按部就班</text><rect x='20' y='70' width='120' height='30' rx='6' style='fill:var(--redsoft);stroke:var(--red);stroke-width:1.2'/><text x='80' y='90' text-anchor='middle' style='fill:var(--ink)'>一股作氣</text><rect x='195' y='70' width='120' height='30' rx='6' style='fill:var(--greensoft);stroke:var(--green);stroke-width:1.2'/><text x='255' y='90' text-anchor='middle' style='fill:var(--ink)'>一鼓作氣</text><rect x='20' y='108' width='120' height='30' rx='6' style='fill:var(--redsoft);stroke:var(--red);stroke-width:1.2'/><text x='80' y='128' text-anchor='middle' style='fill:var(--ink)'>再接再勵</text><rect x='195' y='108' width='120' height='30' rx='6' style='fill:var(--greensoft);stroke:var(--green);stroke-width:1.2'/><text x='255' y='128' text-anchor='middle' style='fill:var(--ink)'>再接再厲</text><rect x='20' y='146' width='120' height='30' rx='6' style='fill:var(--redsoft);stroke:var(--red);stroke-width:1.2'/><text x='80' y='166' text-anchor='middle' style='fill:var(--ink)'>迫不急待</text><rect x='195' y='146' width='120' height='30' rx='6' style='fill:var(--greensoft);stroke:var(--green);stroke-width:1.2'/><text x='255' y='166' text-anchor='middle' style='fill:var(--ink)'>迫不及待</text></g><g style='stroke:var(--mute);stroke-width:1.5;fill:none'><path d='M148 47 h38 l-6 -5 M186 47 l-6 5'/><path d='M148 85 h38 l-6 -5 M186 85 l-6 5'/><path d='M148 123 h38 l-6 -5 M186 123 l-6 5'/><path d='M148 161 h38 l-6 -5 M186 161 l-6 5'/></g><text x='170' y='200' font-size='12' text-anchor='middle' style='fill:var(--mute)'>部＝門類；鼓＝擊鼓；厲＝磨利；及＝趕上</text></svg>",
+      figcap: "每個正確字都有它的道理，記意思比死背字形牢靠。",
       points: [
         "按<b>部</b>就班：部是門類、班是次序，依門類次序行事，不是「一步一步」。",
         "一<b>鼓</b>作氣：出自《左傳》曹劌論戰，擊第一通鼓時士氣最盛。",
@@ -101,12 +101,12 @@
       ],
       mnemonic: "成語錯字先問「這個字在這裡是什麼意思」",
       trap: "學測愛把錯字放在第二個成語，第一個成語寫對讓你放鬆戒心。",
-      joke: "老師碎碎念：「迫不急待」的人真的很急，急到連「及」都來不及寫。"
+      joke: "「迫不急待」的人真的很急，急到連「及」都來不及寫。"
     },
     {
       topic: "成語：先看褒貶，再看對象",
       hook: "成語就像流行語，用錯場合的尷尬程度跟在喪禮上說「恭喜」差不多。",
-      fig: "<svg viewBox='0 0 340 190' width='340' role='img' aria-label='成語褒貶光譜'><defs><marker id='ar3' markerWidth='8' markerHeight='8' refX='6' refY='4' orient='auto'><path d='M0 0 L8 4 L0 8 z' style='fill:var(--mute)'/></marker></defs><line x1='20' y1='100' x2='320' y2='100' style='stroke:var(--mute);stroke-width:2' marker-end='url(#ar3)'/><line x1='320' y1='100' x2='20' y2='100' style='stroke:var(--mute);stroke-width:2' marker-end='url(#ar3)'/><text x='24' y='124' font-size='14' font-weight='700' style='fill:var(--red)'>貶義</text><text x='170' y='124' font-size='14' text-anchor='middle' font-weight='700' style='fill:var(--mute)'>中性</text><text x='316' y='124' font-size='14' text-anchor='end' font-weight='700' style='fill:var(--green)'>褒義</text><rect x='14' y='40' width='92' height='30' rx='6' style='fill:var(--redsoft);stroke:var(--red);stroke-width:1.2'/><text x='60' y='60' font-size='14' text-anchor='middle' style='fill:var(--ink)'>無所不至</text><rect x='124' y='40' width='92' height='30' rx='6' style='fill:var(--yellowsoft);stroke:var(--yellow);stroke-width:1.2'/><text x='170' y='60' font-size='14' text-anchor='middle' style='fill:var(--ink)'>首當其衝</text><rect x='234' y='40' width='92' height='30' rx='6' style='fill:var(--greensoft);stroke:var(--green);stroke-width:1.2'/><text x='280' y='60' font-size='14' text-anchor='middle' style='fill:var(--ink)'>言簡意賅</text><rect x='74' y='140' width='92' height='30' rx='6' style='fill:var(--yellowsoft);stroke:var(--yellow);stroke-width:1.2'/><text x='120' y='160' font-size='14' text-anchor='middle' style='fill:var(--ink)'>鱗次櫛比</text><rect x='184' y='140' width='92' height='30' rx='6' style='fill:var(--bluesoft);stroke:var(--blue);stroke-width:1.2'/><text x='230' y='160' font-size='14' text-anchor='middle' style='fill:var(--ink)'>差強人意</text><text x='230' y='184' font-size='11' text-anchor='middle' style='fill:var(--mute)'>＝大致還可以</text></svg>",
+      fig: "<svg viewBox='0 0 340 190' width='340' role='img' aria-label='成語褒貶光譜'><defs><marker id='ar3' markerWidth='8' markerHeight='8' refX='6' refY='4' orient='auto'><path d='M0 0 L8 4 L0 8 z' style='fill:var(--mute)'/></marker></defs><line x1='20' y1='100' x2='320' y2='100' style='stroke:var(--mute);stroke-width:2' marker-end='url(#ar3)'/><line x1='320' y1='100' x2='20' y2='100' style='stroke:var(--mute);stroke-width:2' marker-end='url(#ar3)'/><text x='24' y='124' font-size='14' font-weight='700' style='fill:var(--red)'>貶義</text><text x='170' y='124' font-size='14' text-anchor='middle' font-weight='700' style='fill:var(--mute)'>中性</text><text x='316' y='124' font-size='14' text-anchor='end' font-weight='700' style='fill:var(--green)'>褒義</text><rect x='14' y='40' width='92' height='30' rx='6' style='fill:var(--redsoft);stroke:var(--red);stroke-width:1.2'/><text x='60' y='60' font-size='14' text-anchor='middle' style='fill:var(--ink)'>無所不至</text><rect x='124' y='40' width='92' height='30' rx='6' style='fill:var(--yellowsoft);stroke:var(--yellow);stroke-width:1.2'/><text x='170' y='60' font-size='14' text-anchor='middle' style='fill:var(--ink)'>首當其衝</text><rect x='234' y='40' width='92' height='30' rx='6' style='fill:var(--greensoft);stroke:var(--green);stroke-width:1.2'/><text x='280' y='60' font-size='14' text-anchor='middle' style='fill:var(--ink)'>言簡意賅</text><rect x='124' y='140' width='92' height='30' rx='6' style='fill:var(--yellowsoft);stroke:var(--yellow);stroke-width:1.2'/><text x='170' y='160' font-size='14' text-anchor='middle' style='fill:var(--ink)'>鱗次櫛比</text><rect x='226' y='140' width='92' height='30' rx='6' style='fill:var(--bluesoft);stroke:var(--blue);stroke-width:1.2'/><text x='272' y='160' font-size='14' text-anchor='middle' style='fill:var(--ink)'>差強人意</text><text x='272' y='184' font-size='11' text-anchor='middle' style='fill:var(--mute)'>＝大致還可以</text></svg>",
       figcap: "先把成語放上褒貶光譜，再檢查它能不能用在這個對象身上。",
       points: [
         "<b>首當其衝</b>：最先受到攻擊或災害，不是「第一個衝上去」。",
@@ -116,7 +116,7 @@
       ],
       mnemonic: "一查褒貶、二查對象、三查前後文有沒有打架",
       trap: "選項常把褒義成語放在負面語境，或把謙詞用在稱讚別人。",
-      joke: "老師碎碎念：同學說他的作文「差強人意」，我說很好啊，他說不是，他是說「超強」。我們都沉默了。"
+      joke: "同學說他的作文「差強人意」，我說很好啊，他說不是，他是說「超強」。我們都沉默了。"
     },
     {
       topic: "修辭：看穿句子的變裝",
@@ -131,7 +131,7 @@
       ],
       mnemonic: "像是譬喻，人是轉化，大是誇飾，變身是轉品",
       trap: "「感時花濺淚」這類句子有不同解讀，學測多半避開爭議句，選項要找「最典型」的那一個。",
-      joke: "老師碎碎念：你說你的成績「一落千丈」是誇飾，老師看了成績單，覺得是寫實。"
+      joke: "你說你的成績「一落千丈」是誇飾，老師看了成績單，覺得是寫實。"
     },
     {
       topic: "文意判讀：三步驟抓作者真心話",
@@ -141,12 +141,12 @@
       points: [
         "<b>人物觀點 ≠ 作者觀點</b>：文中「有人批評……」只是轉述，作者未必同意。",
         "<b>轉折詞後面是重點</b>：「但」「其實」「換句話說」常接作者的主張。",
-        "<b>過度推論</b>：原文「未必縮短」，選項寫「有效縮短」，方向相反直接刪。",
+        "<b>說得太滿</b>：原文「未必縮短」，選項寫「有效縮短」，把不確定說成確定，直接刪。",
         "<b>偷換範圍</b>：原文「有些博物館」，選項寫「博物館都」，一字之差就錯。"
       ],
       mnemonic: "主語、轉折、對原文；看到「必然」要警覺",
       trap: "選項常把文中兩個不同段落的資訊拼在一起，每半句都對，合起來卻錯。",
-      joke: "老師碎碎念：作者說「也許」，你在選項看到「一定」還選它，這叫替作者發言，作者沒有授權。"
+      joke: "作者說「也許」，你在選項看到「一定」還選它，這叫替作者發言，作者沒有授權。"
     },
     {
       topic: "文言虛詞：之、而、於、以、所以",
@@ -161,7 +161,7 @@
       ],
       mnemonic: "之代的到，而順轉修，於在從比，以用因來",
       trap: "題目常問「意義相同的一組」，兩句看起來都很熟，偏偏一句是「從」、一句是「比」。",
-      joke: "老師碎碎念：「之乎者也」被你一起當成「的」，古人在九泉之下集體搖頭，搖得「然」了。"
+      joke: "「之乎者也」被你一起當成「的」，古人在九泉之下集體搖頭，搖得「然」了。"
     },
     {
       topic: "核心古文：課內選文的大局觀",
@@ -177,7 +177,7 @@
       ],
       mnemonic: "一篇一句主張，對讀題靠它拆",
       trap: "對讀題的錯誤選項，常把甲文的觀點硬套到乙文，或把乙文人物的話當成甲文作者的主張。",
-      joke: "老師碎碎念：你把〈赤壁賦〉的作者寫成蘇洵，蘇洵很高興，因為他兒子的作品掛到他名下了。蘇軾不太高興。"
+      joke: "你把〈赤壁賦〉的作者寫成蘇洵，蘇洵很高興，因為他兒子的作品掛到他名下了。蘇軾不太高興。"
     },
     {
       topic: "詩詞格律：律詩的身體檢查",
@@ -192,27 +192,27 @@
       ],
       mnemonic: "八句四聯，中間成對，偶數押韻，一韻到底",
       trap: "選項說「首聯不對仗」時要親自檢查，有些律詩首聯也對得整整齊齊。",
-      joke: "老師碎碎念：你說杜甫的「天地一沙鷗」是在海邊度假，杜甫表示他在漂泊，不是在打卡。"
+      joke: "你說杜甫的「天地一沙鷗」是在海邊度假，杜甫表示他在漂泊，不是在打卡。"
     },
     {
       topic: "應用文：題辭與書信不要送錯",
       hook: "題辭送錯場合的殺傷力，大概等於在朋友婚禮上致贈「教澤長存」。",
-      fig: "<svg viewBox='0 0 340 220' width='340' role='img' aria-label='常見題辭與使用場合配對'><g font-size='13'><text x='80' y='18' text-anchor='middle' font-weight='700' style='fill:var(--mute)'>場合</text><text x='255' y='18' text-anchor='middle' font-weight='700' style='fill:var(--mute)'>題辭</text></g><g font-size='14'><rect x='20' y='28' width='120' height='28' rx='6' style='fill:var(--yellowsoft);stroke:var(--yellow)'/><text x='80' y='47' text-anchor='middle' style='fill:var(--ink)'>新居落成</text><rect x='195' y='28' width='120' height='28' rx='6' style='fill:var(--greensoft);stroke:var(--green)'/><text x='255' y='47' text-anchor='middle' style='fill:var(--ink)'>美輪美奐</text><rect x='20' y='62' width='120' height='28' rx='6' style='fill:var(--yellowsoft);stroke:var(--yellow)'/><text x='80' y='81' text-anchor='middle' style='fill:var(--ink)'>醫院開業</text><rect x='195' y='62' width='120' height='28' rx='6' style='fill:var(--greensoft);stroke:var(--green)'/><text x='255' y='81' text-anchor='middle' style='fill:var(--ink)'>杏林春暖</text><rect x='20' y='96' width='120' height='28' rx='6' style='fill:var(--yellowsoft);stroke:var(--yellow)'/><text x='80' y='115' text-anchor='middle' style='fill:var(--ink)'>結婚</text><rect x='195' y='96' width='120' height='28' rx='6' style='fill:var(--greensoft);stroke:var(--green)'/><text x='255' y='115' text-anchor='middle' style='fill:var(--ink)'>鴻案相莊</text><rect x='20' y='130' width='120' height='28' rx='6' style='fill:var(--yellowsoft);stroke:var(--yellow)'/><text x='80' y='149' text-anchor='middle' style='fill:var(--ink)'>生男／生女</text><rect x='195' y='130' width='120' height='28' rx='6' style='fill:var(--greensoft);stroke:var(--green)'/><text x='255' y='149' text-anchor='middle' style='fill:var(--ink)'>弄璋／弄瓦</text><rect x='20' y='164' width='120' height='28' rx='6' style='fill:var(--yellowsoft);stroke:var(--yellow)'/><text x='80' y='183' text-anchor='middle' style='fill:var(--ink)'>男喪／女喪</text><rect x='195' y='164' width='120' height='28' rx='6' style='fill:var(--purplesoft);stroke:var(--purple)'/><text x='255' y='183' text-anchor='middle' style='fill:var(--ink)'>福壽全歸／駕返瑤池</text></g><g style='stroke:var(--mute);stroke-width:1.4'><line x1='142' y1='42' x2='193' y2='42'/><line x1='142' y1='76' x2='193' y2='76'/><line x1='142' y1='110' x2='193' y2='110'/><line x1='142' y1='144' x2='193' y2='144'/><line x1='142' y1='178' x2='193' y2='178'/></g><text x='170' y='212' font-size='12' text-anchor='middle' style='fill:var(--mute)'>璋是玉器（男），瓦是紡錘（女）</text></svg>",
+      fig: "<svg viewBox='0 0 340 220' width='340' role='img' aria-label='常見題辭與使用場合配對'><g font-size='13'><text x='80' y='18' text-anchor='middle' font-weight='700' style='fill:var(--mute)'>場合</text><text x='255' y='18' text-anchor='middle' font-weight='700' style='fill:var(--mute)'>題辭</text></g><g font-size='14'><rect x='20' y='28' width='120' height='28' rx='6' style='fill:var(--yellowsoft);stroke:var(--yellow)'/><text x='80' y='47' text-anchor='middle' style='fill:var(--ink)'>新居落成</text><rect x='195' y='28' width='120' height='28' rx='6' style='fill:var(--greensoft);stroke:var(--green)'/><text x='255' y='47' text-anchor='middle' style='fill:var(--ink)'>美輪美奐</text><rect x='20' y='62' width='120' height='28' rx='6' style='fill:var(--yellowsoft);stroke:var(--yellow)'/><text x='80' y='81' text-anchor='middle' style='fill:var(--ink)'>醫院開業</text><rect x='195' y='62' width='120' height='28' rx='6' style='fill:var(--greensoft);stroke:var(--green)'/><text x='255' y='81' text-anchor='middle' style='fill:var(--ink)'>杏林春暖</text><rect x='20' y='96' width='120' height='28' rx='6' style='fill:var(--yellowsoft);stroke:var(--yellow)'/><text x='80' y='115' text-anchor='middle' style='fill:var(--ink)'>結婚</text><rect x='195' y='96' width='120' height='28' rx='6' style='fill:var(--greensoft);stroke:var(--green)'/><text x='255' y='115' text-anchor='middle' style='fill:var(--ink)'>鴻案相莊</text><rect x='20' y='130' width='120' height='28' rx='6' style='fill:var(--yellowsoft);stroke:var(--yellow)'/><text x='80' y='149' text-anchor='middle' style='fill:var(--ink)'>生男／生女</text><rect x='195' y='130' width='120' height='28' rx='6' style='fill:var(--greensoft);stroke:var(--green)'/><text x='255' y='149' text-anchor='middle' style='fill:var(--ink)'>弄璋／弄瓦</text><rect x='20' y='164' width='120' height='28' rx='6' style='fill:var(--yellowsoft);stroke:var(--yellow)'/><text x='80' y='183' text-anchor='middle' style='fill:var(--ink)'>喪事／老年女喪</text><rect x='195' y='164' width='120' height='28' rx='6' style='fill:var(--purplesoft);stroke:var(--purple)'/><text x='255' y='182' font-size='12' text-anchor='middle' style='fill:var(--ink)'>福壽全歸／駕返瑤池</text></g><g style='stroke:var(--mute);stroke-width:1.4'><line x1='142' y1='42' x2='193' y2='42'/><line x1='142' y1='76' x2='193' y2='76'/><line x1='142' y1='110' x2='193' y2='110'/><line x1='142' y1='144' x2='193' y2='144'/><line x1='142' y1='178' x2='193' y2='178'/></g><text x='170' y='212' font-size='12' text-anchor='middle' style='fill:var(--mute)'>璋是玉器（男），瓦是紡錘（女）</text></svg>",
       figcap: "題辭配對：先分喜慶、哀輓，再分對象性別與身分。",
       points: [
         "喜慶：喬遷「鶯遷喬木」、新居「美輪美奐」、開業「鴻圖大展」、醫界「杏林春暖」「懸壺濟世」、婚嫁「鴻案相莊」「宜室宜家」。",
-        "生子「弄璋之喜」、生女「弄瓦之喜」；哀輓：男喪「福壽全歸」、女喪「駕返瑤池」、師長「教澤長存」。",
+        "生子「弄璋之喜」、生女「弄瓦之喜」；哀輓：男女通用「福壽全歸」、老年女喪「駕返瑤池」、師長「教澤長存」。",
         "書信提稱語：父母「膝下」、師長「函丈」、平輩「台鑒」；啟事敬辭：對尊長「敬稟者」，對平輩「敬啟者」。",
         "信封中路的稱呼是寫給郵差看的，寫「王大明先生」，不寫「爸爸」「恩師」；啟封詞對尊長用「安啟」，對平輩用「大啟」，對晚輩用「收啟」。"
       ],
       mnemonic: "先分喜喪、再分男女、最後看身分",
-      trap: "選項常把「弄璋」用在千金，或把男喪題辭用在女性長輩。",
-      joke: "老師碎碎念：送醫院「鴻案相莊」，院長會以為你要介紹對象給他。"
+      trap: "選項常把「弄璋」用在千金，或把祝壽的「瑤池益算」用在喪事。",
+      joke: "送醫院「鴻案相莊」，院長會以為你要介紹對象給他。"
     },
     {
       topic: "文學史：一條時間軸串到底",
       hook: "文學史不是背名單，是看每個朝代流行什麼「格式」，就像看手機從翻蓋機演化到智慧型手機。",
-      fig: "<svg viewBox='0 0 340 200' width='340' role='img' aria-label='中國文學主流文體演變時間軸'><defs><marker id='ar10' markerWidth='8' markerHeight='8' refX='6' refY='4' orient='auto'><path d='M0 0 L8 4 L0 8 z' style='fill:var(--mute)'/></marker></defs><line x1='14' y1='96' x2='330' y2='96' style='stroke:var(--mute);stroke-width:2' marker-end='url(#ar10)'/><g font-size='13' text-anchor='middle'><rect x='8' y='40' width='68' height='40' rx='8' style='fill:var(--bluesoft);stroke:var(--blue)'/><text x='42' y='58' font-weight='700' style='fill:var(--ink)'>詩經</text><text x='42' y='74' font-size='11' style='fill:var(--mute)'>先秦・四言</text><rect x='86' y='112' width='68' height='40' rx='8' style='fill:var(--greensoft);stroke:var(--green)'/><text x='120' y='130' font-weight='700' style='fill:var(--ink)'>楚辭</text><text x='120' y='146' font-size='11' style='fill:var(--mute)'>戰國・騷體</text><rect x='86' y='40' width='68' height='40' rx='8' style='fill:var(--yellowsoft);stroke:var(--yellow)'/><text x='120' y='58' font-weight='700' style='fill:var(--ink)'>漢賦樂府</text><text x='120' y='74' font-size='11' style='fill:var(--mute)'>兩漢</text><rect x='164' y='112' width='68' height='40' rx='8' style='fill:var(--redsoft);stroke:var(--red)'/><text x='198' y='130' font-weight='700' style='fill:var(--ink)'>唐詩</text><text x='198' y='146' font-size='11' style='fill:var(--mute)'>近體成熟</text><rect x='164' y='40' width='68' height='40' rx='8' style='fill:var(--purplesoft);stroke:var(--purple)'/><text x='198' y='58' font-weight='700' style='fill:var(--ink)'>宋詞</text><text x='198' y='74' font-size='11' style='fill:var(--mute)'>長短句</text><rect x='242' y='112' width='68' height='40' rx='8' style='fill:var(--bluesoft);stroke:var(--blue)'/><text x='276' y='130' font-weight='700' style='fill:var(--ink)'>元曲</text><text x='276' y='146' font-size='11' style='fill:var(--mute)'>散曲＋雜劇</text><rect x='242' y='40' width='84' height='40' rx='8' style='fill:var(--greensoft);stroke:var(--green)'/><text x='284' y='58' font-weight='700' style='fill:var(--ink)'>明清小說</text><text x='284' y='74' font-size='11' style='fill:var(--mute)'>章回</text></g><text x='170' y='186' font-size='12' text-anchor='middle' style='fill:var(--mute)'>史書另一條線：《左傳》編年、《史記》紀傳</text></svg>",
+      fig: "<svg viewBox='0 0 340 200' width='340' role='img' aria-label='中國文學主流文體演變時間軸'><defs><marker id='ar10' markerWidth='8' markerHeight='8' refX='6' refY='4' orient='auto'><path d='M0 0 L8 4 L0 8 z' style='fill:var(--mute)'/></marker></defs><line x1='14' y1='96' x2='330' y2='96' style='stroke:var(--mute);stroke-width:2' marker-end='url(#ar10)'/><g font-size='13' text-anchor='middle'><rect x='8' y='40' width='68' height='40' rx='8' style='fill:var(--bluesoft);stroke:var(--blue)'/><text x='42' y='58' font-weight='700' style='fill:var(--ink)'>詩經</text><text x='42' y='74' font-size='11' style='fill:var(--mute)'>先秦・四言</text><rect x='47' y='112' width='68' height='40' rx='8' style='fill:var(--greensoft);stroke:var(--green)'/><text x='81' y='130' font-weight='700' style='fill:var(--ink)'>楚辭</text><text x='81' y='146' font-size='11' style='fill:var(--mute)'>戰國・騷體</text><rect x='86' y='40' width='68' height='40' rx='8' style='fill:var(--yellowsoft);stroke:var(--yellow)'/><text x='120' y='58' font-weight='700' style='fill:var(--ink)'>漢賦樂府</text><text x='120' y='74' font-size='11' style='fill:var(--mute)'>兩漢</text><rect x='125' y='112' width='68' height='40' rx='8' style='fill:var(--redsoft);stroke:var(--red)'/><text x='159' y='130' font-weight='700' style='fill:var(--ink)'>唐詩</text><text x='159' y='146' font-size='11' style='fill:var(--mute)'>近體成熟</text><rect x='164' y='40' width='68' height='40' rx='8' style='fill:var(--purplesoft);stroke:var(--purple)'/><text x='198' y='58' font-weight='700' style='fill:var(--ink)'>宋詞</text><text x='198' y='74' font-size='11' style='fill:var(--mute)'>長短句</text><rect x='207' y='112' width='68' height='40' rx='8' style='fill:var(--bluesoft);stroke:var(--blue)'/><text x='241' y='130' font-weight='700' style='fill:var(--ink)'>元曲</text><text x='241' y='146' font-size='11' style='fill:var(--mute)'>散曲＋雜劇</text><rect x='242' y='40' width='84' height='40' rx='8' style='fill:var(--greensoft);stroke:var(--green)'/><text x='284' y='58' font-weight='700' style='fill:var(--ink)'>明清小說</text><text x='284' y='74' font-size='11' style='fill:var(--mute)'>章回</text></g><text x='170' y='186' font-size='12' text-anchor='middle' style='fill:var(--mute)'>史書另一條線：《左傳》編年、《史記》紀傳</text></svg>",
       figcap: "主流文體一路往前換代；史書體例另外記：編年看時間、紀傳看人物。",
       points: [
         "《詩經》：現存最早的詩歌總集，四言為主，分風、雅、頌。《楚辭》：屈原等人作品，多用「兮」字。",
@@ -222,12 +222,12 @@
       ],
       mnemonic: "詩騷賦樂府，唐詩宋詞元曲，明清看小說",
       trap: "選項愛把人換掉：古文運動換成歐陽脩領導、〈赤壁賦〉換成蘇洵，或把散曲說成有科白。",
-      joke: "老師碎碎念：你說《史記》是編年體，司馬遷在牢裡寫了一百三十篇人物傳記，聽到會想再上訴。"
+      joke: "你說《史記》是編年體，司馬遷在牢裡寫了一百三十篇人物傳記，聽到會想再上訴。"
     },
     {
       topic: "圖表與跨領域閱讀：先看單位再看高度",
       hook: "圖表最會騙人的地方不是數字，是縱軸。",
-      fig: "<svg viewBox='0 0 340 200' width='340' role='img' aria-label='同一組數據，縱軸從零開始與從四十開始的視覺差異'><g font-size='12'><text x='85' y='16' text-anchor='middle' font-weight='700' style='fill:var(--green)'>縱軸從 0 開始</text><text x='255' y='16' text-anchor='middle' font-weight='700' style='fill:var(--red)'>縱軸從 40 開始</text><line x1='30' y1='160' x2='150' y2='160' style='stroke:var(--ink);stroke-width:1.2'/><line x1='30' y1='30' x2='30' y2='160' style='stroke:var(--ink);stroke-width:1.2'/><rect x='50' y='68' width='36' height='92' style='fill:var(--blue)'/><rect x='100' y='60' width='36' height='100' style='fill:var(--green)'/><text x='68' y='62' text-anchor='middle' style='fill:var(--ink)'>46</text><text x='118' y='54' text-anchor='middle' style='fill:var(--ink)'>50</text><text x='24' y='164' text-anchor='end' style='fill:var(--mute)'>0</text><line x1='200' y1='160' x2='320' y2='160' style='stroke:var(--ink);stroke-width:1.2'/><line x1='200' y1='30' x2='200' y2='160' style='stroke:var(--ink);stroke-width:1.2'/><rect x='220' y='112' width='36' height='48' style='fill:var(--blue)'/><rect x='270' y='40' width='36' height='120' style='fill:var(--green)'/><text x='238' y='106' text-anchor='middle' style='fill:var(--ink)'>46</text><text x='288' y='34' text-anchor='middle' style='fill:var(--ink)'>50</text><text x='194' y='164' text-anchor='end' style='fill:var(--mute)'>40</text><text x='170' y='186' text-anchor='middle' style='fill:var(--mute)'>同樣差 4，右圖看起來像差了兩倍多</text></g></svg>",
+      fig: "<svg viewBox='0 0 340 200' width='340' role='img' aria-label='同一組數據，縱軸從零開始與從四十開始的視覺差異'><g font-size='12'><text x='85' y='16' text-anchor='middle' font-weight='700' style='fill:var(--green)'>縱軸從 0 開始</text><text x='255' y='16' text-anchor='middle' font-weight='700' style='fill:var(--red)'>縱軸從 40 開始</text><line x1='30' y1='160' x2='150' y2='160' style='stroke:var(--ink);stroke-width:1.2'/><line x1='30' y1='30' x2='30' y2='160' style='stroke:var(--ink);stroke-width:1.2'/><rect x='50' y='68' width='36' height='92' style='fill:var(--blue)'/><rect x='100' y='60' width='36' height='100' style='fill:var(--green)'/><text x='68' y='62' text-anchor='middle' style='fill:var(--ink)'>46</text><text x='118' y='54' text-anchor='middle' style='fill:var(--ink)'>50</text><text x='24' y='164' text-anchor='end' style='fill:var(--mute)'>0</text><line x1='200' y1='160' x2='320' y2='160' style='stroke:var(--ink);stroke-width:1.2'/><line x1='200' y1='30' x2='200' y2='160' style='stroke:var(--ink);stroke-width:1.2'/><rect x='220' y='88' width='36' height='72' style='fill:var(--blue)'/><rect x='270' y='40' width='36' height='120' style='fill:var(--green)'/><text x='238' y='82' text-anchor='middle' style='fill:var(--ink)'>46</text><text x='288' y='34' text-anchor='middle' style='fill:var(--ink)'>50</text><text x='194' y='164' text-anchor='end' style='fill:var(--mute)'>40</text><text x='170' y='186' text-anchor='middle' style='fill:var(--mute)'>同樣差 4，右圖看起來卻像多了快七成</text></g></svg>",
       figcap: "先看縱軸起點、單位、總數，再比較高低。",
       points: [
         "讀圖四步：<b>標題</b>（調查誰、什麼時候）→ <b>單位</b>（人、%、千冊）→ <b>軸線起點</b> → 再比數字。",
@@ -237,12 +237,12 @@
       ],
       mnemonic: "標題、單位、起點、再比較",
       trap: "選項常偷換「比例」與「數量」，或把單一年級的現象推論成「隨年級增加」。",
-      joke: "老師碎碎念：你看到長條很高就選「大幅成長」，縱軸在旁邊默默從 40 開始，它覺得你很好騙。"
+      joke: "你看到長條很高就選「大幅成長」，縱軸在旁邊默默從 40 開始，它覺得你很好騙。"
     },
     {
       topic: "混合題簡答作答術：短短幾十字的生存法則",
       hook: "混合題 20 分的非選，是學測國綜最貴的格子，一個格子比你的手搖飲還貴。",
-      fig: "<svg viewBox='0 0 340 210' width='340' role='img' aria-label='簡答題作答四步驟與字數格'><g font-size='13'><rect x='6' y='8' width='160' height='36' rx='8' style='fill:var(--bluesoft);stroke:var(--blue)'/><text x='86' y='31' text-anchor='middle' style='fill:var(--ink)'>1 圈動詞：說明／抄錄</text><rect x='174' y='8' width='160' height='36' rx='8' style='fill:var(--greensoft);stroke:var(--green)'/><text x='254' y='31' text-anchor='middle' style='fill:var(--ink)'>2 找原文證據</text><rect x='6' y='52' width='160' height='36' rx='8' style='fill:var(--yellowsoft);stroke:var(--yellow)'/><text x='86' y='75' text-anchor='middle' style='fill:var(--ink)'>3 關鍵詞放最前面</text><rect x='174' y='52' width='160' height='36' rx='8' style='fill:var(--redsoft);stroke:var(--red)'/><text x='254' y='75' text-anchor='middle' style='fill:var(--ink)'>4 數字數、查錯字</text></g><g style='fill:var(--paper);stroke:var(--line);stroke-width:1'><rect x='20' y='110' width='30' height='30'/><rect x='50' y='110' width='30' height='30'/><rect x='80' y='110' width='30' height='30'/><rect x='110' y='110' width='30' height='30'/><rect x='140' y='110' width='30' height='30'/><rect x='170' y='110' width='30' height='30'/><rect x='200' y='110' width='30' height='30'/><rect x='230' y='110' width='30' height='30'/><rect x='260' y='110' width='30' height='30'/><rect x='290' y='110' width='30' height='30'/></g><g font-size='17' text-anchor='middle' style='fill:var(--ink)'><text x='35' y='132'>兩</text><text x='65' y='132'>板</text><text x='95' y='132'>輪</text><text x='125' y='132'>替</text><text x='155' y='132'>，</text><text x='185' y='132'>排</text><text x='215' y='132'>印</text><text x='245' y='132'>同</text><text x='275' y='132'>時</text><text x='305' y='132'>。</text></g><text x='170' y='166' font-size='12' text-anchor='middle' style='fill:var(--mute)'>標點也算一格；關鍵詞「兩板輪替」先寫，閱卷老師第一眼就看到</text><text x='170' y='190' font-size='12' text-anchor='middle' style='fill:var(--red)'>超過字數限制，寫得再好也可能被扣分</text></svg>",
+      fig: "<svg viewBox='0 0 340 210' width='340' role='img' aria-label='簡答題作答四步驟與字數格'><g font-size='13'><rect x='6' y='8' width='160' height='36' rx='8' style='fill:var(--bluesoft);stroke:var(--blue)'/><text x='86' y='31' text-anchor='middle' style='fill:var(--ink)'>1 圈動詞：說明／抄錄</text><rect x='174' y='8' width='160' height='36' rx='8' style='fill:var(--greensoft);stroke:var(--green)'/><text x='254' y='31' text-anchor='middle' style='fill:var(--ink)'>2 找原文證據</text><rect x='6' y='52' width='160' height='36' rx='8' style='fill:var(--yellowsoft);stroke:var(--yellow)'/><text x='86' y='75' text-anchor='middle' style='fill:var(--ink)'>3 關鍵詞放最前面</text><rect x='174' y='52' width='160' height='36' rx='8' style='fill:var(--redsoft);stroke:var(--red)'/><text x='254' y='75' text-anchor='middle' style='fill:var(--ink)'>4 數字數、查錯字</text></g><g style='fill:var(--paper);stroke:var(--line);stroke-width:1'><rect x='20' y='110' width='30' height='30'/><rect x='50' y='110' width='30' height='30'/><rect x='80' y='110' width='30' height='30'/><rect x='110' y='110' width='30' height='30'/><rect x='140' y='110' width='30' height='30'/><rect x='170' y='110' width='30' height='30'/><rect x='200' y='110' width='30' height='30'/><rect x='230' y='110' width='30' height='30'/><rect x='260' y='110' width='30' height='30'/><rect x='290' y='110' width='30' height='30'/></g><g font-size='17' text-anchor='middle' style='fill:var(--ink)'><text x='35' y='132'>兩</text><text x='65' y='132'>板</text><text x='95' y='132'>輪</text><text x='125' y='132'>替</text><text x='155' y='132'>，</text><text x='185' y='132'>排</text><text x='215' y='132'>印</text><text x='245' y='132'>同</text><text x='275' y='132'>時</text><text x='305' y='132'>。</text></g><text x='170' y='166' font-size='12' text-anchor='middle' style='fill:var(--mute)'>標點也算一格；關鍵詞「兩板輪替」先寫，老師一眼看到</text><text x='170' y='190' font-size='12' text-anchor='middle' style='fill:var(--red)'>超過字數限制，寫得再好也可能被扣分</text></svg>",
       figcap: "簡答像寫推文：字數有限，重點放最前面。",
       points: [
         "<b>看清題目動詞</b>：「抄錄原文」就一字不改地抄；「說明」要用自己的話；「不可抄錄原文」就換句話說。",
@@ -252,7 +252,7 @@
       ],
       mnemonic: "圈動詞、找證據、關鍵在前、數字查錯",
       trap: "題目要你「說明作用」，你卻只把原文翻成白話；翻譯不是說明，要講出「它造成了什麼效果」。",
-      joke: "老師碎碎念：30 字的題目你寫了 80 字，閱卷老師只想問：你是不是把國寫的字數借來這裡用了？"
+      joke: "30 字的題目你寫了 80 字，閱卷老師只想問：你是不是把國寫的字數借來這裡用了？"
     }
   ],
 
@@ -340,9 +340,9 @@
     {
       points: 2, topic: "應用文", level: "易",
       stem: "下列題辭與使用場合的搭配，最恰當的是：",
-      options: ["賀醫院開業：鴻案相莊", "賀友人喜獲千金：弄璋之喜", "輓女性長輩：福壽全歸", "賀友人新居落成：美輪美奐"],
+      options: ["賀醫院開業：鴻案相莊", "賀友人喜獲千金：弄璋之喜", "輓女性長輩：萱堂日永", "賀友人新居落成：美輪美奐"],
       answer: 3,
-      explain: "(D) 美輪美奐形容房屋高大華美，可賀新居落成。(A) 鴻案相莊出自梁鴻、孟光夫妻相敬，用於賀婚；賀醫院開業宜用「杏林春暖」「懸壺濟世」。(B) 璋為玉器，古人生男孩給他玩玉，「弄璋」賀生男；生女應用「弄瓦之喜」。(C) 福壽全歸用於男性長輩之喪；女喪宜用「駕返瑤池」「懿德長昭」等。"
+      explain: "(D) 美輪美奐形容房屋高大華美，可賀新居落成。(A) 鴻案相莊出自梁鴻、孟光夫妻相敬，用於賀婚；賀醫院開業宜用「杏林春暖」「懸壺濟世」。(B) 璋為玉器，古人生男孩給他玩玉，「弄璋」賀生男；生女應用「弄瓦之喜」。(C)「萱堂日永」用於祝賀女性壽誕，祝福長壽，不可用於喪事；哀輓老年女性宜用「駕返瑤池」等（依教育部《成語典》常用題辭表）。"
     },
     {
       points: 2, topic: "文學與國學常識", level: "易",
@@ -542,7 +542,7 @@
     {
       passage: "p11", type: "open", points: 6, topic: "混合題", level: "中",
       stem: "依據甲文，將活板印刷的流程整理如下表。請完成表中（1）（2）（3）三個空格，用自己的話寫出該步驟的做法。<b>（每格 10 字以內，共 6 分）</b>",
-      fig: "<table><thead><tr><th>步驟</th><th>做法</th></tr></thead><tbody><tr><td>製字</td><td>（1）</td></tr><tr><td>備版</td><td>鐵板上覆蓋松脂、蠟和紙灰</td></tr><tr><td>排字</td><td>（2）</td></tr><tr><td>固定</td><td>（3）</td></tr><tr><td>印刷</td><td>兩塊鐵板輪替，一印一排</td></tr><tr><td>拆版</td><td>再加熱使藥熔，以手拂落字印</td></tr></tbody></table>",
+      fig: "<table><thead><tr><th>步驟</th><th>做法</th></tr></thead><tbody><tr><td>製字</td><td>（1）</td></tr><tr><td>備版</td><td>鐵板上覆蓋松脂、蠟和紙灰</td></tr><tr><td>排字</td><td>（2）</td></tr><tr><td>固定</td><td>（3）</td></tr><tr><td>印刷</td><td>（本題省略）</td></tr><tr><td>拆版</td><td>再加熱使藥熔，以手拂落字印</td></tr></tbody></table>",
       limit: "每格 10 字以內",
       tips: ["三個空格都要找到原文對應句：「其法用膠泥刻字……」「欲印，則以一鐵範置鐵板上……」「滿鐵範為一板，持就火煬之……」", "題目要求用自己的話，關鍵動作（刻、燒、放框、排、加熱、壓平）不能漏"],
       rubric: [
@@ -558,7 +558,7 @@
       passage: "p11", type: "open", points: 6, topic: "混合題", level: "中",
       stem: "乙文老師傅說：「還字還錯一個，下一個撿字的人就會撿錯一個。」請回答：<br>（1）說明「還字」在整個鉛字印刷流程中的作用。（15 字以內，2 分）<br>（2）甲文中有一句話說明暫時不用的字印如何分類收存，以便日後取用，目的與「還字」相近。請抄錄該句原文。（2 分）<br>（3）綜合以上兩種做法，說明它們共同反映的工作原則。（15 字以內，2 分）",
       limit: "（1）（3）各 15 字以內；（2）抄錄原文",
-      tips: ["（1）問「作用」：還字是為了下一次的撿字，不是為了這一次的印刷", "（2）找甲文中「不用」的字怎麼處理，抄錄要一字不差", "（3）把兩者的共同點抽象成一個原則：分類、歸位、方便取用、避免錯誤"],
+      tips: ["（1）題目問的是「作用」，只描述動作本身不算作答", "（2）先在甲文找到談「收存」的地方，再抄錄；抄完逐字核對，不要漏字或改字", "（3）先各用一句話寫下兩種做法的目的，再找共同點；要寫「原則」，不是重述動作"],
       rubric: [
         "（1）2 分：答出「讓鉛字歸回原位，使下次能撿到正確的字」之意；只寫「把字放回去」而未說明對下次撿字的作用，或答案錯誤，得 0 分。",
         "（2）2 分：正確抄錄「不用，則以紙帖之，每韻為一帖，木格貯之」（未抄「不用，則」亦可；「帖」作「貼」亦可，二字相通）；有錯字、漏字或抄成拆版句（用訖再火令藥鎔……其印自落）得 0 分。",
@@ -571,7 +571,7 @@
       passage: "p11", type: "open", points: 8, topic: "混合題", level: "難",
       stem: "請回答下列問題：<br>（1）乙文老師傅說「不是我們快，是我們不讓機器等人」。請依據甲文，說明活板印刷在什麼情況下才顯得「神速」，以及這種快的關鍵做法。（30 字以內，4 分）<br>（2）乙文末句「溫度不是字給你的，是你花時間給字的」，請說明這句話的意涵，並指出乙文中一個可以作為佐證的具體細節。（40 字以內，4 分）",
       limit: "（1）30 字以內；（2）40 字以內",
-      tips: ["（1）要有兩個部分：情況（印量多寡）＋關鍵做法（兩板輪替）", "（2）也要兩個部分：意涵（溫度來自人的投入）＋證據（文中具體細節）", "證據要用乙文的細節，不要拿甲文來佐證"],
+      tips: ["（1）題目問了兩件事：「情況」和「做法」，兩件都要寫到，並各在甲文找到依據", "（2）先用自己的話解釋這個比喻，再舉一個細節；細節要能支持你的解釋", "證據要用乙文的細節，不要拿甲文來佐證"],
       rubric: [
         "（1）4 分：同時寫出「印數多（數十百千本）時才神速」與「二板輪替、排字與印刷同時進行」兩個要點，敘述完整。",
         "（1）2 分：只答出其中一個要點，或敘述不完整（如只寫「用兩塊板」未說明輪流使用）。",
